@@ -152,6 +152,7 @@ import me.him188.ani.app.ui.search.LoadErrorCard
 import me.him188.ani.app.ui.subject.AiringLabelState
 import me.him188.ani.app.ui.subject.SubjectProgressState
 import me.him188.ani.app.ui.subject.collection.components.EditableSubjectCollectionTypeButton
+import me.him188.ani.app.ui.subject.details.autodownload.AutoDownloadSheet
 import me.him188.ani.app.ui.subject.details.components.CollectionData
 import me.him188.ani.app.ui.subject.details.components.SeasonTag
 import me.him188.ani.app.ui.subject.details.components.SelectEpisodeButtons
@@ -316,6 +317,7 @@ private fun SubjectDetailsPage(
     val openLinkFailedPrefix = stringResource(Lang.foundation_richtext_open_failed_prefix)
 
     var showSelectEpisode by rememberSaveable { mutableStateOf(false) }
+    var showAutoDownload by rememberSaveable { mutableStateOf(false) }
 
     // image viewer
     val imageViewer = rememberImageViewerHandler()
@@ -379,6 +381,10 @@ private fun SubjectDetailsPage(
             )
         }
 
+        if (showAutoDownload && state.info != null) {
+            AutoDownloadSheet(state.info, onDismissRequest = { showAutoDownload = false })
+        }
+
         // 页面级唯一 Host: 评论 sheet 提交后立即关闭也能收到举报结果提示
         state.subjectCommentReportState?.let { CommentReportHost(it) }
 
@@ -410,6 +416,7 @@ private fun SubjectDetailsPage(
                     onClickLogin = onClickLogin,
                     onShowComments = { showComments = true },
                     onClickCache = { navigator.navigateSubjectCaches(uiState.subjectId) },
+                    onClickAutoDownload = { showAutoDownload = true },
                     modifier = modifier,
                     showTopBar = showTopBar,
                     windowInsets = windowInsets,
@@ -505,6 +512,7 @@ private fun SubjectDetailsPage(
                         onClickTag = onClickTag,
                         onShowEpisodeList = { showSelectEpisode = true },
                         onClickCache = { navigator.navigateSubjectCaches(uiState.subjectId) },
+                        onClickAutoDownload = { showAutoDownload = true },
                         modifier = Modifier
                             .nestedScrollWorkaround(state.detailsTabLazyListState),
                         listState = state.detailsTabLazyListState,

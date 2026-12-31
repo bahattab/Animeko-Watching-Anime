@@ -25,6 +25,7 @@ import me.him188.ani.app.data.models.danmaku.DanmakuFilterConfig
 import me.him188.ani.app.data.models.danmaku.DanmakuTextConversionOverrides
 import me.him188.ani.app.data.models.preference.AnalyticsSettings
 import me.him188.ani.app.data.models.preference.AnitorrentConfig
+import me.him188.ani.app.data.models.preference.AutoBangumiConfig
 import me.him188.ani.app.data.models.preference.DanmakuSettings
 import me.him188.ani.app.data.models.preference.DebugSettings
 import me.him188.ani.app.data.models.preference.MediaCacheSettings
@@ -104,6 +105,7 @@ interface SettingsRepository {
     val debugSettings: Settings<DebugSettings>
     val watchTogetherSettings: Settings<WatchTogetherSettings>
     val notificationSettings: Settings<NotificationSettings>
+    val autoBangumiConfig: Settings<AutoBangumiConfig>
 }
 
 @Stable
@@ -298,6 +300,12 @@ class PreferencesRepositoryImpl(
         "notificationSettings",
         NotificationSettings.serializer(),
         default = { NotificationSettings.Default },
+    )
+
+    override val autoBangumiConfig: Settings<AutoBangumiConfig> = SerializablePreference(
+        "autoBangumiConfig",
+        AutoBangumiConfig.serializer(),
+        default = { AutoBangumiConfig.Default },
     )
 
     private companion object {

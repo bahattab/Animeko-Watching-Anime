@@ -58,6 +58,7 @@ import me.him188.ani.app.data.models.danmaku.DanmakuQualityFilter
 import me.him188.ani.app.data.models.danmaku.DanmakuTextConversionOverrides
 import me.him188.ani.app.data.models.preference.AnalyticsSettings
 import me.him188.ani.app.data.models.preference.AnitorrentConfig
+import me.him188.ani.app.data.models.preference.AutoBangumiConfig
 import me.him188.ani.app.data.models.preference.DanmakuCacheStrategy
 import me.him188.ani.app.data.models.preference.DanmakuSettings
 import me.him188.ani.app.data.models.preference.DebugSettings
@@ -827,6 +828,7 @@ class DanmakuCacheTest {
         override val debugSettings: Settings<DebugSettings> by lazy { error("no implemented") }
         override val watchTogetherSettings: Settings<WatchTogetherSettings> by lazy { error("no implemented") }
         override val notificationSettings: Settings<NotificationSettings> by lazy { error("no implemented") }
+        override val autoBangumiConfig: Settings<AutoBangumiConfig> by lazy { error("no implemented") }
     }
 
     @Test

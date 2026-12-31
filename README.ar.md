@@ -82,6 +82,7 @@
 ### المشاهدة دون اتصال
 
 - يمكن تنزيل الحلقات من جميع المصادر.
+- زر «تنزيل تلقائي» في صفحة العمل يضيفه إلى خادم [Auto-Bangumi](https://github.com/EstrellaXD/Auto_Bangumi) 4 الخاص بك، فينزّل الحلقات الصادرة ثم كل حلقة جديدة. أدخل في المرة الأولى عنوان الخادم ورمز API تنشئه في Auto-Bangumi.
 
 | <img src=".readme/images/ar/cache-list.png" alt="" width="200"/> |
 |:---:|

@@ -37,6 +37,7 @@ import me.him188.ani.app.data.models.danmaku.DanmakuFilterConfig
 import me.him188.ani.app.data.models.danmaku.DanmakuTextConversionOverrides
 import me.him188.ani.app.data.models.preference.AnalyticsSettings
 import me.him188.ani.app.data.models.preference.AnitorrentConfig
+import me.him188.ani.app.data.models.preference.AutoBangumiConfig
 import me.him188.ani.app.data.models.preference.DanmakuSettings
 import me.him188.ani.app.data.models.preference.DebugSettings
 import me.him188.ani.app.data.models.preference.MediaCacheSettings
@@ -219,6 +220,7 @@ class UserCollectionsViewModelTest {
         override val debugSettings: Settings<DebugSettings> by lazy { error("not implemented") }
         override val watchTogetherSettings: Settings<WatchTogetherSettings> by lazy { error("not implemented") }
         override val notificationSettings: Settings<NotificationSettings> by lazy { error("not implemented") }
+        override val autoBangumiConfig: Settings<AutoBangumiConfig> by lazy { error("not implemented") }
     }
 
     @OptIn(UnsafeScopedHttpClientApi::class)

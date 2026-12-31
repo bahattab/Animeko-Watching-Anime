@@ -17,6 +17,7 @@ import me.him188.ani.app.data.network.RecommendationRepository
 import me.him188.ani.app.data.network.TrendsRepository
 import me.him188.ani.app.data.persistent.dataStores
 import me.him188.ani.app.data.persistent.database.AniDatabase
+import me.him188.ani.app.data.repository.autobangumi.AutoBangumiRepository
 import me.him188.ani.app.data.repository.episode.AnimeScheduleRepository
 import me.him188.ani.app.data.repository.episode.BangumiCommentRepository
 import me.him188.ani.app.data.repository.episode.EpisodeCollectionRepository
@@ -287,6 +288,10 @@ fun KoinApplication.repositoryModules(
             settingsRepository = get(),
             serverPoolEnabled = { featureFlags.config(FeatureFlag.DANMAKU_SERVER_POOL).boolean("enabled", false) },
         )
+    }
+
+    single<AutoBangumiRepository> {
+        AutoBangumiRepository(get<SettingsRepository>().autoBangumiConfig, get<HttpClientProvider>().get())
     }
 
     single<SettingsRepository> { PreferencesRepositoryImpl(getContext().dataStores.preferencesStore) }
