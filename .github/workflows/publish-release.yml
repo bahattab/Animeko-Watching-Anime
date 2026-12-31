@@ -5,8 +5,11 @@
 #
 #  https://github.com/open-ani/ani/blob/main/LICENSE
 
-# Publishes a GitHub release from the packages of a successful Build run on main. Nothing is built or signed here.
-# The release stays a draft until the digest of every attached file matches the digest of its build artifact.
+# Publishes a GitHub release from the packages of a successful Build run on main. Nothing is built here.
+# Every downloaded package must match the digest of its build artifact. The APK is then signed with the permanent key
+# from the repository secrets, because each Build run signs it with a throwaway debug key and Android only installs an
+# update that has the same signer. See docs/contributing/android-signing.md.
+# The release stays a draft until the digest of every attached file matches the checked local file.
 name: Publish release
 
 on:
@@ -42,10 +45,13 @@ jobs:
       REPO: ${{ github.repository }}
       TAG: ${{ inputs.tag }}
       TITLE: ${{ inputs.title }}
-      RUN_ID: ${{ inputs.run_id }}
     steps:
-      - name: Publish
+      - name: Collect packages
+        id: collect
         shell: bash
+        env:
+          RUN_ID: ${{ inputs.run_id }}
+          HAS_SIGNING_KEY: ${{ secrets.ANDROID_SIGNING_KEY != '' && secrets.ANDROID_SIGNING_PASSWORD != '' }}
         run: |
           set -euo pipefail
           fail() { echo "::error::$1"; exit 1; }
@@ -53,6 +59,8 @@ jobs:
           [[ "$TAG" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || fail "Invalid tag"
           [[ "$TAG" != v* ]] || fail "The tag must not start with v"
           [[ "$RUN_ID" =~ ^[0-9]*$ ]] || fail "The run ID must be a number"
+          [[ "$HAS_SIGNING_KEY" == true ]] \
+            || fail "Add the secrets ANDROID_SIGNING_KEY and ANDROID_SIGNING_PASSWORD first. See docs/contributing/android-signing.md"
 
           gh api --paginate "repos/$REPO/releases?per_page=100" --jq '.[].tag_name' > existing.txt
           gh api --paginate "repos/$REPO/tags?per_page=100" --jq '.[].name' >> existing.txt
@@ -67,6 +75,7 @@ jobs:
           [[ "$run" == ".github/workflows/build.yml main push success" ]] || fail "Run $RUN_ID is not a successful Build on main: $run"
           sha=$(gh api "repos/$REPO/actions/runs/$RUN_ID" --jq .head_sha)
           echo "Using Build run $RUN_ID of commit $sha"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
           gh api "repos/$REPO/actions/runs/$RUN_ID/artifacts?per_page=100" > artifacts.json
           mkdir files
@@ -84,6 +93,41 @@ jobs:
           FILES
           (cd files && sha256sum --check --strict ../files.sha256)
 
+      - name: Sign the APK
+        id: sign
+        shell: bash
+        env:
+          SIGNING_KEY: ${{ secrets.ANDROID_SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.ANDROID_SIGNING_PASSWORD }}
+        run: |
+          set -euo pipefail
+          fail() { echo "::error::$1"; exit 1; }
+          tools=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 | sort -V | tail -1)
+          umask 077
+          keystore="$RUNNER_TEMP/android-signing.p12"
+          trap 'rm -f "$keystore"' EXIT
+          printf '%s' "$SIGNING_KEY" | tr -d '[:space:]' | base64 --decode > "$keystore" \
+            || fail "ANDROID_SIGNING_KEY is not valid Base64"
+          # The key store holds a single key, so apksigner needs no alias.
+          "$tools/apksigner" sign --ks "$keystore" --ks-type PKCS12 --ks-pass env:SIGNING_PASSWORD \
+            --v4-signing-enabled false files/Animeko-android.apk \
+            || fail "Signing failed. Check ANDROID_SIGNING_KEY and ANDROID_SIGNING_PASSWORD"
+          "$tools/zipalign" -c -P 16 4 files/Animeko-android.apk || fail "The signed APK is not aligned"
+          "$tools/apksigner" verify --print-certs files/Animeko-android.apk > certs.txt
+          signer=$(sed -n 's/.*certificate SHA-256 digest: //p' certs.txt | sort -u)
+          [[ "$signer" =~ ^[0-9a-f]{64}$ ]] || fail "Expected exactly one signer"
+          echo "APK signer (SHA-256): $signer" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "signer=$signer" >> "$GITHUB_OUTPUT"
+
+      - name: Publish
+        shell: bash
+        env:
+          SHA: ${{ steps.collect.outputs.sha }}
+          SIGNER: ${{ steps.sign.outputs.signer }}
+        run: |
+          set -euo pipefail
+          (cd files && sha256sum -- *) > files.sha256
+
           cat > notes.md <<'NOTES'
           Unofficial build of Animeko with a complete English and Arabic interface.
 
@@ -100,6 +144,8 @@ jobs:
           | Android phone | `Animeko-android.apk` | Install the APK (debug build) |
           | Linux (x64) | `Animeko-linux-x64.AppImage` | Make it executable, then run it |
 
+          **Android:** a new APK installs over an earlier one with the same signer (below). Uninstall an app with another signer first; this deletes its data.
+
           <div dir="rtl">
 
           نسخة غير رسمية من Animeko بواجهة كاملة بالإنجليزية والعربية.
@@ -112,12 +158,15 @@ jobs:
 
           **Windows:** فك ضغط الملف كاملًا، ثم شغّل `Animeko.exe` من داخل مجلد `Animeko`.
 
+          **Android:** يُثبَّت الملف الجديد فوق نسخة سابقة لها التوقيع نفسه (أدناه). إن اختلف التوقيع فاحذف التطبيق القديم أولًا، وسيمحو ذلك بياناته.
+
           </div>
           NOTES
+          printf '\nAPK signer (SHA-256): `%s`\n' "$SIGNER" >> notes.md
 
           # A draft left by a failed attempt would block the next one.
           trap 'gh release delete "$TAG" --repo "$REPO" --yes || true' ERR
-          gh release create "$TAG" files/* --repo "$REPO" --target "$sha" --title "$TITLE" --notes-file notes.md --draft
+          gh release create "$TAG" files/* --repo "$REPO" --target "$SHA" --title "$TITLE" --notes-file notes.md --draft
 
           gh api "repos/$REPO/releases?per_page=100" \
             | jq -r --arg tag "$TAG" '.[] | select(.draft and .tag_name == $tag) | .assets[] | "\(.digest | ltrimstr("sha256:"))  \(.name)"' \
