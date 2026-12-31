@@ -66,7 +66,7 @@ internal fun TvSettingsItems.about(
     }
     when (page) {
         TvSettingsAboutPage.Overview -> {
-            val version = currentAniBuildConfig.versionName
+            val version = currentAniBuildConfig.releaseVersion
             val title = stringResource(Lang.settings_about_app_name)
             val description = stringResource(Lang.settings_about_app_description)
             action("version", stringResource(Lang.settings_about_version), "$title $version") {

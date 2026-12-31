@@ -128,6 +128,7 @@ buildConfig {
 
     platform("desktop") {
         stringField("versionName", project.version.toString())
+        stringField("releaseVersion", getProperty("app.release.version"))
         expressionField(
             "isDebug",
             "System.getenv(\"ANI_DEBUG\") == \"true\" || System.getProperty(\"ani.debug\") == \"true\"",
@@ -145,6 +146,7 @@ buildConfig {
     // Android platform configuration
     platform("android") {
         stringField("versionName", project.version.toString())
+        stringField("releaseVersion", getProperty("app.release.version"))
         expressionField("isDebug", "me.him188.ani.buildconfig.AndroidBuildConfig.DEBUG")
         stringField("dandanplayAppId", dandanplayAppId)
         stringField("dandanplayAppSecret", dandanplayAppSecret)
@@ -160,6 +162,7 @@ buildConfig {
     if (enableIos) {
         platform("ios") {
             stringField("versionName", project.version.toString())
+            stringField("releaseVersion", getProperty("app.release.version"))
             booleanField("isDebug", false)
             stringField("dandanplayAppId", dandanplayAppId)
             stringField("dandanplayAppSecret", dandanplayAppSecret)

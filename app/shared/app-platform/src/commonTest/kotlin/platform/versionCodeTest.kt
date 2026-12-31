@@ -10,7 +10,10 @@
 package me.him188.ani.app.platform
 
 import kotlin.test.Test
+import kotlin.test.assertContains
 import kotlin.test.assertEquals
+import kotlin.test.assertNotEquals
+import kotlin.test.assertTrue
 
 class VersionCodeTest {
     @Test
@@ -22,5 +25,14 @@ class VersionCodeTest {
             versionCode matches Regex("""[345][0-9]{3}"""),
             message = "$versionCode is not a valid version code",
         )
+    }
+
+    @Test
+    fun `release version is a plain number independent of the upstream version`() {
+        val config = currentAniBuildConfig
+        assertTrue(config.releaseVersion matches Regex("""\d+(\.\d+){1,2}"""), message = config.releaseVersion)
+        // The server decides compatibility from the upstream version in the user agent.
+        assertContains(getAniUserAgent(), "/${config.versionName} ")
+        assertNotEquals(config.versionName, config.releaseVersion)
     }
 }
