@@ -19,8 +19,9 @@
 3. [代码风格与代码规范](code-style.md)
 4. [项目架构](architecture.md)
 5. [构建和打包](building.md): 如何编译, 如何打包 APK
-6. [编写和运行测试](testing.md)
-7. [常见开发任务](common-tasks.md): 预览 Compose UI, 找到想修改的页面, 增加新页面模块
+6. [Android signing / توقيع Android](android-signing.md)
+7. [编写和运行测试](testing.md)
+8. [常见开发任务](common-tasks.md): 预览 Compose UI, 找到想修改的页面, 增加新页面模块
 
 ## 开发文档
 
