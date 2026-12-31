@@ -105,6 +105,7 @@ import me.him188.ani.app.ui.subject.details.sections.PagedEpisodesGrid
 import me.him188.ani.app.ui.subject.details.sections.ReviewsPreviewSection
 import me.him188.ani.app.ui.subject.details.sections.SectionHeader
 import me.him188.ani.app.ui.subject.details.sections.SectionHeaderRelationGraphButton
+import me.him188.ani.app.ui.subject.details.sections.SectionHeaderAutoDownloadButton
 import me.him188.ani.app.ui.subject.details.sections.SectionHeaderCacheButton
 import me.him188.ani.app.ui.subject.details.sections.StaffSection
 import me.him188.ani.app.ui.subject.details.sections.SubjectCollectionStatsRow
@@ -138,6 +139,7 @@ internal fun SubjectDetailsMultiColumnPage(
     onClickLogin: () -> Unit,
     onShowComments: () -> Unit,
     onClickCache: () -> Unit,
+    onClickAutoDownload: () -> Unit,
     modifier: Modifier = Modifier,
     showTopBar: Boolean = true,
     windowInsets: WindowInsets = TopAppBarDefaults.windowInsets,
@@ -228,6 +230,7 @@ internal fun SubjectDetailsMultiColumnPage(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
+                            SectionHeaderAutoDownloadButton(onClickAutoDownload, showLabel = layoutParams.showCacheButtonLabel)
                             SectionHeaderCacheButton(onClickCache, showLabel = layoutParams.showCacheButtonLabel)
                             // 分页时分页控件替代集数文案; 不足一页时恢复 (定稿 1610:1003)
                             pager?.invoke() ?: ProvideContentColor(MaterialTheme.colorScheme.onSurfaceVariant) {

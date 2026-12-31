@@ -14,9 +14,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.CloudDownload
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -36,6 +41,7 @@ import me.him188.ani.app.data.models.subject.SubjectInfo
 import me.him188.ani.app.data.models.subject.Tag
 import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
+import me.him188.ani.app.ui.lang.subject_auto_download
 import me.him188.ani.app.ui.lang.subject_details_episodes
 import me.him188.ani.app.ui.lang.subject_details_info
 import me.him188.ani.app.ui.lang.subject_details_related_subjects
@@ -77,6 +83,7 @@ internal fun CompactDetailsTabContent(
     onClickTag: (Tag) -> Unit,
     onShowEpisodeList: () -> Unit,
     onClickCache: () -> Unit,
+    onClickAutoDownload: () -> Unit,
     modifier: Modifier = Modifier,
     listState: LazyListState = rememberLazyListState(),
     contentPadding: PaddingValues = PaddingValues(0.dp),
@@ -130,6 +137,13 @@ internal fun CompactDetailsTabContent(
                         contentPadding = horizontalPaddingValues,
                     )
                 }
+            }
+        }
+
+        item("auto-download") {
+            FilledTonalButton(onClickAutoDownload, horizontalPaddingModifier.fillMaxWidth()) {
+                Icon(Icons.Rounded.CloudDownload, contentDescription = null, Modifier.size(18.dp))
+                Text(stringResource(Lang.subject_auto_download), Modifier.padding(start = 8.dp))
             }
         }
 

@@ -83,6 +83,7 @@ with [Bangumi][Bangumi], combines many video sources, and supports downloads and
 ### Offline viewing
 
 - Episodes from every source can be downloaded.
+- "Auto download" on a show's page subscribes to it on your own [Auto-Bangumi](https://github.com/EstrellaXD/Auto_Bangumi) 4 server, which downloads the released episodes and then each new one. The first time, enter the server address and an API token created in Auto-Bangumi.
 
 | <img src=".readme/images/en/cache-list.png" alt="" width="200"/> |
 |:---:|

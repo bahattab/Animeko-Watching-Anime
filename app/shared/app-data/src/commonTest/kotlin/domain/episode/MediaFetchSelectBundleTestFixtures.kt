@@ -80,6 +80,7 @@ internal class BundleTestSettingsRepository : SettingsRepository {
     override val debugSettings get() = error("not used")
     override val watchTogetherSettings get() = error("not used")
     override val notificationSettings get() = error("not used")
+    override val autoBangumiConfig get() = error("not used")
 
     private fun <T> staticSettings(value: T): Settings<T> = object : Settings<T> {
         override val flow: Flow<T> = MutableStateFlow(value)

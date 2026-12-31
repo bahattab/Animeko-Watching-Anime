@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.AccountTree
+import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -44,6 +45,7 @@ import me.him188.ani.app.data.models.subject.Tag
 import me.him188.ani.app.ui.foundation.OutlinedTag
 import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
+import me.him188.ani.app.ui.lang.subject_auto_download
 import me.him188.ani.app.ui.lang.subject_details_air_date
 import me.him188.ani.app.ui.lang.subject_details_air_date_format
 import me.him188.ani.app.ui.lang.subject_details_aliases
@@ -155,6 +157,29 @@ fun SectionHeaderCacheButton(
             Icon(
                 Icons.Rounded.Download,
                 contentDescription = stringResource(Lang.subject_details_manage_cache),
+                tint = MaterialTheme.colorScheme.primary,
+            )
+        }
+    }
+}
+
+/** 选集区块标题行的 "自动下载" 入口, [showLabel] 同 [SectionHeaderCacheButton]. */
+@Composable
+fun SectionHeaderAutoDownloadButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    showLabel: Boolean = true,
+) {
+    if (showLabel) {
+        TextButton(onClick, modifier) {
+            Icon(Icons.Rounded.CloudDownload, contentDescription = null, Modifier.size(18.dp))
+            Text(stringResource(Lang.subject_auto_download), Modifier.padding(start = 4.dp))
+        }
+    } else {
+        IconButton(onClick, modifier) {
+            Icon(
+                Icons.Rounded.CloudDownload,
+                contentDescription = stringResource(Lang.subject_auto_download),
                 tint = MaterialTheme.colorScheme.primary,
             )
         }
