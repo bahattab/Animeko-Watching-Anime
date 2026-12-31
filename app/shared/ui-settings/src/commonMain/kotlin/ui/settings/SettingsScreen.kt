@@ -333,7 +333,7 @@ fun SettingsScreen(
                         onClickReleaseNotes = {
                             browserNavigator.openBrowser(
                                 context,
-                                AniHelperDestination.RELEASE_PREFIX + vm.aboutTabInfo.version,
+                                AniHelperDestination.RELEASES,
                             )
                         },
                         onClickWebsite = { browserNavigator.openBrowser(context, AniHelperDestination.ANI_WEBSITE) },

@@ -28,7 +28,11 @@ object AniHelperDestination {
     const val GITHUB_CONTRIBUTORS = "https://github.com/open-ani/animeko/graphs/contributors"
     const val ANI_WEBSITE = "https://myani.org"
     const val ISSUE_TRACKER = "https://github.com/open-ani/animeko/issues"
-    const val RELEASE_PREFIX = "https://github.com/open-ani/animeko/releases/tag/v"
+
+    /**
+     * 本仓库的发布页, 所有下载和更新日志的链接都指向它.
+     */
+    const val RELEASES = "https://github.com/bahattab/Animeko-Watching-Anime/releases"
 
     const val GITHUB_REPO = "https://github.com/him188/ani"
     const val BANGUMI = "https://bangumi.tv"

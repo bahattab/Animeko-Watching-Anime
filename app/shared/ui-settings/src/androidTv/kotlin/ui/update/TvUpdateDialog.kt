@@ -62,6 +62,7 @@ fun TvUpdateDialog(
     LaunchedEffect(state.phase) { focus.request(TvUpdateFocus.Primary) }
 
     val status = when (state.phase) {
+        TvUpdatePhase.Unavailable -> null
         TvUpdatePhase.Checking -> stringResource(Lang.settings_update_checking)
         TvUpdatePhase.CheckFailed -> stringResource(Lang.settings_update_check_failed)
         TvUpdatePhase.UpToDate -> stringResource(Lang.settings_update_up_to_date)
@@ -88,7 +89,7 @@ fun TvUpdateDialog(
         TvUpdateIntent.Dismiss,
     )
     val primary = when (state.phase) {
-        TvUpdatePhase.Checking, TvUpdatePhase.Installing -> null
+        TvUpdatePhase.Unavailable, TvUpdatePhase.Checking, TvUpdatePhase.Installing -> null
         TvUpdatePhase.CheckFailed -> TvUpdateAction("retry-check", retry, TvUpdateIntent.Check)
         TvUpdatePhase.UpToDate -> if (state.expired) TvUpdateAction("retry-check", retry, TvUpdateIntent.Check) else null
         TvUpdatePhase.Available ->
@@ -127,7 +128,7 @@ fun TvUpdateDialog(
                 }
             },
         ) {
-            if (state.expired) {
+            if (state.expired && status != null) {
                 Text(status, style = MaterialTheme.typography.bodyMedium, color = TvOptionDefaults.Content)
             }
             if (state.phase != TvUpdatePhase.UpToDate) {

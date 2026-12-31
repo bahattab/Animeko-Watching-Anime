@@ -90,6 +90,15 @@ class TvUpdateDialogUiTest {
         awaitFocus("tv-update-download")
     }
 
+    @Test
+    fun expiredVersionWithoutUpdateServerOffersNoAction() = runAniComposeUiTest {
+        state = TvUpdateUiState(visible = true, expired = true, phase = TvUpdatePhase.Unavailable)
+        mount()
+        onNodeWithTag("tv-update-dialog").assertIsDisplayed()
+        onNodeWithTag("tv-update-retry-check").assertDoesNotExist()
+        onNodeWithTag("tv-update-dismiss").assertDoesNotExist()
+    }
+
     private fun AniComposeUiTest.key(key: Key) {
         onAllNodes(isRoot() and hasAnyDescendant(isFocused())).onLast().performKeyInput { pressKey(key) }
         mainClock.advanceTimeByFrame()

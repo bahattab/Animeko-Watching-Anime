@@ -143,6 +143,11 @@ open class AppUpdateViewModel(
         initialValue = AppUpdatePresentation.Placeholder,
     )
 
+    /**
+     * 是否支持检查更新. 为 `false` 时不显示检查更新的入口.
+     */
+    val isUpdateCheckAvailable: Boolean get() = updateChecker.isAvailable
+
     val isChecking get() = autoCheckTasker.isRunning.value
     private val downloadTasker = MonoTasker(backgroundScope)
 
@@ -166,6 +171,7 @@ open class AppUpdateViewModel(
     fun startCheckLatestVersion(
         uriHandler: UriHandler?
     ) {
+        if (!updateChecker.isAvailable) return
         autoCheckTasker.launch {
             val updateSettings = updateSettings.first()
 

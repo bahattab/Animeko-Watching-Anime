@@ -89,6 +89,20 @@ class TvUpdateUiStateTest {
     }
 
     @Test
+    fun `without an update server only an expired version shows the dialog`() {
+        val unchecked = presentation(AppUpdateState.ClickToCheck, newVersion = null)
+        assertFalse(
+            unchecked.toTvUpdateUiState(null, requested = false, dismissedVersion = null, checkAvailable = false).visible,
+        )
+
+        val expired = unchecked.toTvUpdateUiState(
+            VersionExpiryState(null), requested = false, dismissedVersion = null, checkAvailable = false,
+        )
+        assertTrue(expired.visible)
+        assertEquals(TvUpdatePhase.Unavailable, expired.phase)
+    }
+
+    @Test
     fun `download progress takes precedence over check state`() {
         val downloading = presentation(
             AppUpdateState.Downloading(version, FileDownloaderStats(.4f, FileDownloaderState.Downloading)),

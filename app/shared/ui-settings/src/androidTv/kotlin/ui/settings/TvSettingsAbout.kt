@@ -56,7 +56,7 @@ internal fun TvSettingsAboutPage.title(): String = stringResource(when (this) {
 internal fun TvSettingsItems.about(
     page: TvSettingsAboutPage,
     navigate: (TvSettingsAboutPage) -> Unit,
-    onCheckUpdate: () -> Unit,
+    onCheckUpdate: (() -> Unit)?,
 ) {
     fun link(id: String, title: String, url: String, description: String? = null, artwork: DrawableResource? = null,
              artworkShape: Shape = RectangleShape) {
@@ -72,8 +72,8 @@ internal fun TvSettingsItems.about(
             action("version", stringResource(Lang.settings_about_version), "$title $version") {
                 open(TvSettingsDialog.Info("version", title, "$description\n\n$version"))
             }
-            action("check-update", stringResource(Lang.settings_update_check), onClick = onCheckUpdate)
-            link("releases", stringResource(Lang.settings_about_release_notes), AniHelperDestination.RELEASE_PREFIX + version)
+            if (onCheckUpdate != null) action("check-update", stringResource(Lang.settings_update_check), onClick = onCheckUpdate)
+            link("releases", stringResource(Lang.settings_about_release_notes), AniHelperDestination.RELEASES)
             link("website", stringResource(Lang.settings_about_website), AniHelperDestination.ANI_WEBSITE)
             link("feedback", stringResource(Lang.settings_about_feedback), AniHelperDestination.ISSUE_TRACKER)
             link("source-code", stringResource(Lang.settings_about_source_code), AniHelperDestination.GITHUB_HOME)

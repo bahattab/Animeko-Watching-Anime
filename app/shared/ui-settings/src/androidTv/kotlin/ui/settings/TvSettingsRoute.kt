@@ -32,7 +32,7 @@ import org.jetbrains.compose.resources.stringResource
 fun TvSettingsRoute(
     viewModel: TvSettingsViewModel,
     modifier: Modifier = Modifier,
-    onCheckUpdate: () -> Unit = {},
+    onCheckUpdate: (() -> Unit)? = null,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current

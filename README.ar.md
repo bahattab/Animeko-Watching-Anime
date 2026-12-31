@@ -117,7 +117,12 @@
 
 يعمل Animeko على Android (الهاتف والجهاز اللوحي والتلفاز) وiOS وWindows وmacOS وLinux.
 
-[الإصدارات الرسمية المستقرة والتجريبية](https://animeko.org/downloads/) يبنيها المشروع الأصلي ولا تتضمن تعديلات هذا المستودع. لاستخدام هذه النسخة [ابنِها بنفسك](docs/contributing/building.md) (الدليل بالصينية). لنظام Android:
+**[نزّل هذه النسخة](https://github.com/bahattab/Animeko-Watching-Anime/releases/latest)** لأنظمة Windows وهواتف Android وLinux.
+لا يحدّث البرنامج نفسه: تُنشر الإصدارات الجديدة في [صفحة الإصدارات](https://github.com/bahattab/Animeko-Watching-Anime/releases).
+
+[الإصدارات الرسمية المستقرة والتجريبية](https://animeko.org/downloads/) يبنيها المشروع الأصلي ولا تتضمن تعديلات هذا المستودع.
+
+للأنظمة الأخرى [ابنِها بنفسك](docs/contributing/building.md) (الدليل بالصينية). لنظام Android:
 
 ```bash
 ./gradlew :app:android:assembleDefaultDebug
