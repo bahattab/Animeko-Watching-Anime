@@ -1,0 +1,124 @@
+#  Copyright (C) 2024-2026 OpenAni and contributors.
+#
+#  此源代码的使用受 GNU AFFERO GENERAL PUBLIC LICENSE version 3 许可证的约束, 可以在以下链接找到该许可证.
+#  Use of this source code is governed by the GNU AGPLv3 license, which can be found at the following link.
+#
+#  https://github.com/open-ani/ani/blob/main/LICENSE
+
+# Publishes a GitHub release from the packages of a successful Build run on main. Nothing is built or signed here.
+# The release stays a draft until the digest of every attached file matches the digest of its build artifact.
+name: Publish release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag. It must not start with "v": those tags start release.yml'
+        required: true
+        default: 'en-ar-1.0'
+      title:
+        description: 'Release title'
+        required: true
+        default: 'Animeko English + Arabic 1.0'
+      run_id:
+        description: 'Build run ID. Empty: the latest successful Build on main'
+        required: false
+
+permissions: {}
+
+concurrency:
+  group: publish-release
+
+jobs:
+  publish:
+    name: Publish release
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag }}
+      TITLE: ${{ inputs.title }}
+      RUN_ID: ${{ inputs.run_id }}
+    steps:
+      - name: Publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          fail() { echo "::error::$1"; exit 1; }
+
+          [[ "$TAG" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || fail "Invalid tag"
+          [[ "$TAG" != v* ]] || fail "The tag must not start with v"
+          [[ "$RUN_ID" =~ ^[0-9]*$ ]] || fail "The run ID must be a number"
+
+          gh api --paginate "repos/$REPO/releases?per_page=100" --jq '.[].tag_name' > existing.txt
+          gh api --paginate "repos/$REPO/tags?per_page=100" --jq '.[].name' >> existing.txt
+          if grep -Fxq -- "$TAG" existing.txt; then fail "The release or tag $TAG already exists"; fi
+
+          if [[ -z "$RUN_ID" ]]; then
+            RUN_ID=$(gh api "repos/$REPO/actions/workflows/build.yml/runs?branch=main&event=push&status=success&per_page=1" \
+              --jq '.workflow_runs[0].id // empty')
+            [[ -n "$RUN_ID" ]] || fail "No successful Build run on main"
+          fi
+          run=$(gh api "repos/$REPO/actions/runs/$RUN_ID" --jq '[.path, .head_branch, .event, .conclusion] | join(" ")')
+          [[ "$run" == ".github/workflows/build.yml main push success" ]] || fail "Run $RUN_ID is not a successful Build on main: $run"
+          sha=$(gh api "repos/$REPO/actions/runs/$RUN_ID" --jq .head_sha)
+          echo "Using Build run $RUN_ID of commit $sha"
+
+          gh api "repos/$REPO/actions/runs/$RUN_ID/artifacts?per_page=100" > artifacts.json
+          mkdir files
+          while read -r artifact file; do
+            read -r id digest < <(jq -r --arg name "$artifact" \
+              '[.artifacts[] | select(.name == $name and (.expired | not))] | sort_by(.id) | last | select(.) | "\(.id) \(.digest)"' artifacts.json) \
+              || fail "Artifact $artifact is missing or expired"
+            gh api "repos/$REPO/actions/artifacts/$id/zip" > "files/$file"
+            echo "${digest#sha256:}  $file" >> files.sha256
+          done <<'FILES'
+          ani-windows-x64.zip Animeko-windows-x64.zip
+          ani-windows-aarch64.zip Animeko-windows-arm64.zip
+          ani-android-universal-debug.apk Animeko-android.apk
+          ani-linux-x64.AppImage Animeko-linux-x64.AppImage
+          FILES
+          (cd files && sha256sum --check --strict ../files.sha256)
+
+          cat > notes.md <<'NOTES'
+          Unofficial build of Animeko with a complete English and Arabic interface.
+
+          - English is the default language.
+          - Online content is translated automatically into the interface language.
+          - Adult content is always hidden.
+
+          | System | File | How to run |
+          |---|---|---|
+          | Windows (x64) | `Animeko-windows-x64.zip` | Extract everything, then run `Animeko\Animeko.exe` |
+          | Windows (ARM64) | `Animeko-windows-arm64.zip` | Extract everything, then run `Animeko\Animeko.exe` |
+          | Android phone | `Animeko-android.apk` | Install the APK (debug build) |
+          | Linux (x64) | `Animeko-linux-x64.AppImage` | Make it executable, then run it |
+
+          <div dir="rtl">
+
+          نسخة غير رسمية من Animeko بواجهة كاملة بالإنجليزية والعربية.
+
+          - الإنجليزية هي اللغة الافتراضية.
+          - يُترجم محتوى الإنترنت آليًا إلى لغة الواجهة.
+          - محتوى البالغين مخفي دائمًا.
+
+          **Windows:** فك ضغط الملف كاملًا، ثم شغّل `Animeko.exe` من داخل مجلد `Animeko`.
+
+          </div>
+          NOTES
+
+          # A draft left by a failed attempt would block the next one.
+          trap 'gh release delete "$TAG" --repo "$REPO" --yes || true' ERR
+          gh release create "$TAG" files/* --repo "$REPO" --target "$sha" --title "$TITLE" --notes-file notes.md --draft
+
+          gh api "repos/$REPO/releases?per_page=100" \
+            | jq -r --arg tag "$TAG" '.[] | select(.draft and .tag_name == $tag) | .assets[] | "\(.digest | ltrimstr("sha256:"))  \(.name)"' \
+            | sort > uploaded.sha256
+          sort files.sha256 | diff - uploaded.sha256
+          gh release edit "$TAG" --repo "$REPO" --draft=false --latest
+          trap - ERR
+          echo "Published https://github.com/$REPO/releases/tag/$TAG" | tee -a "$GITHUB_STEP_SUMMARY"
