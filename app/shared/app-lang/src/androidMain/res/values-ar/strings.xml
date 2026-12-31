@@ -1388,7 +1388,7 @@
     <string name="subject_episode_share_open_source_page">فتح صفحة المصدر</string>
     <string name="subject_episode_episode_list">قائمة الحلقات</string>
     <string name="subject_episode_view_more_episodes">عرض مزيد من الحلقات</string>
-    <string name="subject_progress_continue_watching">متابعة مشاهدة %1$s</string>
+    <string name="subject_progress_continue_watching">متابعة %1$s</string>
     <string name="subject_progress_done">تمت المشاهدة</string>
     <string name="subject_progress_not_on_air">لم يُعرض بعد</string>
     <string name="subject_progress_starts_on">يبدأ عرضه %1$s</string>

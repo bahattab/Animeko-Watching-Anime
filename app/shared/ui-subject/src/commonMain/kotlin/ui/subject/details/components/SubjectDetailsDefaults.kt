@@ -25,7 +25,7 @@ import me.him188.ani.app.ui.subject.renderSubjectSeason
 import me.him188.ani.datasources.api.PackedDate
 
 object SubjectDetailsDefaults {
-    val TabRowWidth = 80.dp * 3 // 240.dp, 三个 Tab 的宽度
+    val TabRowWidth = 320.dp // 三个 Tab 的宽度, 足够完整显示英文标签
     val MaximumContentWidth = 1300.dp
 }
 

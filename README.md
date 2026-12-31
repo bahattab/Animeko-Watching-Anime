@@ -1,8 +1,10 @@
 <div align="center">
 
-![Animeko](https://socialify.git.ci/open-ani/animeko/image?description=1&descriptionEditable=%E9%9B%86%E6%89%BE%E7%95%AA%E3%80%81%E8%BF%BD%E7%95%AA%E3%80%81%E7%9C%8B%E7%95%AA%E7%9A%84%E4%B8%80%E7%AB%99%E5%BC%8F%E5%BC%B9%E5%B9%95%E8%BF%BD%E7%95%AA%E5%B9%B3%E5%8F%B0&font=Jost&logo=https%3A%2F%2Fraw.githubusercontent.com%2Fopen-ani%2Fanimeko%2Frefs%2Fheads%2Fmain%2F.github%2Fassets%2Flogo.png&name=1&owner=1&pattern=Plus&theme=Light)
+<img src=".github/assets/logo.png" alt="Animeko" width="128"/>
 
-**English** · [العربية](README.ar.md) · [简体中文](README.zh-CN.md)
+# Animeko
+
+**English** · [العربية](README.ar.md)
 
 | Stable | Beta | Community |
 |:---:|:---:|:---:|
@@ -38,8 +40,6 @@ with [Bangumi][Bangumi], combines many video sources, and supports downloads and
 > This repository is a fork of [open-ani/animeko](https://github.com/open-ani/animeko). It adds a complete English and
 > Arabic interface, automatic translation of online content, and permanent hiding of adult content.
 
-https://github.com/user-attachments/assets/e63636c9-30b7-411c-aa6b-e5b78b900726
-
 ## Features
 
 ### Your language
@@ -56,12 +56,12 @@ https://github.com/user-attachments/assets/e63636c9-30b7-411c-aa6b-e5b78b900726
 
 ### Browse titles and community ratings from [Bangumi][Bangumi]
 
-| <img src=".readme/images/features/subject-details.png" alt="" width="200"/> | <img src=".readme/images/features/subject-rating.png" alt="" width="200"/> |
+| <img src=".readme/images/en/subject-details.png" alt="" width="200"/> | <img src=".readme/images/en/subject-rating.png" alt="" width="200"/> |
 |:---:|:---:|
 
 ### Find shows by airing schedule or tag
 
-| <img src=".readme/images/features/anime-schedule.png" alt="" width="200"/> | <img src=".readme/images/features/search-by-tag.png" alt="" width="200"/> |
+| <img src=".readme/images/en/anime-schedule.png" alt="" width="200"/> | <img src=".readme/images/en/search-by-tag.png" alt="" width="200"/> |
 |:---:|:---:|
 
 ### Synced watch progress
@@ -69,7 +69,7 @@ https://github.com/user-attachments/assets/e63636c9-30b7-411c-aa6b-e5b78b900726
 - Progress updates by itself when you finish an episode.
 - Open the app and continue where you stopped.
 
-| <img src=".readme/images/features/subject-collection.png" alt="" width="200"/> | <img src=".readme/images/features/home.png" alt="" width="200"/> |
+| <img src=".readme/images/en/subject-collection.png" alt="" width="200"/> | <img src=".readme/images/en/home.png" alt="" width="200"/> |
 |:---:|:---:|
 
 ### Many sources in one place
@@ -77,42 +77,42 @@ https://github.com/user-attachments/assets/e63636c9-30b7-411c-aa6b-e5b78b900726
 - [Video sources](https://github.com/creamycake-anime/ani-subs) are combined and picked automatically. BitTorrent, Jellyfin, Emby and custom sources are supported too.
 - Danmaku come from [DanDanPlay][ddplay] and from Animeko's own [danmaku service](https://danmaku-cn.myani.org/swagger/index.html).
 
-| <img src=".readme/images/features/mediaselector-simple.png" alt="" width="200"/> | <img src=".readme/images/features/mediaselector-detailed.png" alt="" width="200"/> |
-|:---:|:---:|
-
-| <img src=".readme/images/features/episode.png" alt="" width="200"/> | <img src=".readme/images/features/episode-scrolled.png" alt="" width="200"/> |
-|:---:|:---:|
+| <img src=".readme/images/en/mediaselector-simple.png" alt="" width="200"/> | <img src=".readme/images/en/mediaselector-detailed.png" alt="" width="200"/> | <img src=".readme/images/en/episode.png" alt="" width="200"/> |
+|:---:|:---:|:---:|
 
 ### Offline viewing
 
 - Episodes from every source can be downloaded.
 
-| <img src=".readme/images/features/cache-episode.png" alt="" width="200"/> | <img src=".readme/images/features/cache-list.png" alt="" width="200"/> |
-|:---:|:---:|
+| <img src=".readme/images/en/cache-list.png" alt="" width="200"/> |
+|:---:|
+
+| <img src=".readme/images/en/pc-downloads.png" alt="" width="600"/> |
+|:---:|
 
 ### Phones, tablets, TVs and desktops
 
-| <img src=".readme/images/features/player-fullscreen.png" alt="" width="600"/> |
+| <img src=".readme/images/en/player-fullscreen.png" alt="" width="600"/> |
 |:---:|
 
-| <img src=".readme/images/features/pc-home.png" alt="" width="600"/> |
+| <img src=".readme/images/en/pc-home.png" alt="" width="600"/> |
 |:---:|
 
-| <img src=".readme/images/features/pc-search.png" alt="" width="600"/> |
+| <img src=".readme/images/en/pc-search.png" alt="" width="600"/> |
 |:---:|
 
-| <img src=".readme/images/features/pc-search-detail.png" alt="" width="600"/> |
+| <img src=".readme/images/en/pc-subject-details.png" alt="" width="600"/> |
 |:---:|
 
 ### Personal settings
 
-| <img src=".readme/images/features/danmaku-settings.png" alt="" width="600"/> |
+| <img src=".readme/images/en/danmaku-settings.png" alt="" width="600"/> |
 |:---:|
 
-| <img src=".readme/images/features/theme-settings.png" alt="" width="200"/> | <img src=".readme/images/features/media-preferences.png" alt="" width="200"/> |
+| <img src=".readme/images/en/theme-settings.png" alt="" width="200"/> | <img src=".readme/images/en/media-preferences.png" alt="" width="200"/> |
 |:---:|:---:|
 
-> The screenshots come from the upstream project and show the Chinese interface.
+> The screenshots are rendered from this app's own interface with sample data. Titles are fictional and covers are generated placeholders.
 
 ## Download
 

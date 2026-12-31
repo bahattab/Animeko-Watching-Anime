@@ -1388,7 +1388,7 @@
     <string name="subject_episode_share_open_source_page">Open source page</string>
     <string name="subject_episode_episode_list">Episode list</string>
     <string name="subject_episode_view_more_episodes">View more episodes</string>
-    <string name="subject_progress_continue_watching">Continue watching %1$s</string>
+    <string name="subject_progress_continue_watching">Continue %1$s</string>
     <string name="subject_progress_done">Finished</string>
     <string name="subject_progress_not_on_air">Not yet aired</string>
     <string name="subject_progress_starts_on">Starts %1$s</string>

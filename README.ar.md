@@ -1,8 +1,10 @@
 <div align="center">
 
-![Animeko](https://socialify.git.ci/open-ani/animeko/image?description=1&descriptionEditable=%E9%9B%86%E6%89%BE%E7%95%AA%E3%80%81%E8%BF%BD%E7%95%AA%E3%80%81%E7%9C%8B%E7%95%AA%E7%9A%84%E4%B8%80%E7%AB%99%E5%BC%8F%E5%BC%B9%E5%B9%95%E8%BF%BD%E7%95%AA%E5%B9%B3%E5%8F%B0&font=Jost&logo=https%3A%2F%2Fraw.githubusercontent.com%2Fopen-ani%2Fanimeko%2Frefs%2Fheads%2Fmain%2F.github%2Fassets%2Flogo.png&name=1&owner=1&pattern=Plus&theme=Light)
+<img src=".github/assets/logo.png" alt="Animeko" width="128"/>
 
-[English](README.md) · **العربية** · [简体中文](README.zh-CN.md)
+# Animeko
+
+[English](README.md) · **العربية**
 
 | الإصدار المستقر | الإصدار التجريبي | المجتمع |
 |:---:|:---:|:---:|
@@ -38,8 +40,6 @@
 
 > هذا المستودع متفرّع من [open-ani/animeko](https://github.com/open-ani/animeko)، ويضيف واجهة كاملة بالإنجليزية والعربية، وترجمة آلية لمحتوى الإنترنت، وإخفاءً دائمًا لمحتوى البالغين.
 
-https://github.com/user-attachments/assets/e63636c9-30b7-411c-aa6b-e5b78b900726
-
 ## المزايا
 
 ### بلغتك
@@ -55,12 +55,12 @@ https://github.com/user-attachments/assets/e63636c9-30b7-411c-aa6b-e5b78b900726
 
 ### تصفح الأعمال وتقييمات المجتمع من [Bangumi][Bangumi]
 
-| <img src=".readme/images/features/subject-details.png" alt="" width="200"/> | <img src=".readme/images/features/subject-rating.png" alt="" width="200"/> |
+| <img src=".readme/images/ar/subject-details.png" alt="" width="200"/> | <img src=".readme/images/ar/subject-rating.png" alt="" width="200"/> |
 |:---:|:---:|
 
 ### البحث بجدول العرض أو الوسوم
 
-| <img src=".readme/images/features/anime-schedule.png" alt="" width="200"/> | <img src=".readme/images/features/search-by-tag.png" alt="" width="200"/> |
+| <img src=".readme/images/ar/anime-schedule.png" alt="" width="200"/> | <img src=".readme/images/ar/search-by-tag.png" alt="" width="200"/> |
 |:---:|:---:|
 
 ### مزامنة تقدم المشاهدة
@@ -68,7 +68,7 @@ https://github.com/user-attachments/assets/e63636c9-30b7-411c-aa6b-e5b78b900726
 - يتحدّث التقدم تلقائيًا عند إنهاء الحلقة.
 - افتح التطبيق وأكمل من حيث توقفت.
 
-| <img src=".readme/images/features/subject-collection.png" alt="" width="200"/> | <img src=".readme/images/features/home.png" alt="" width="200"/> |
+| <img src=".readme/images/ar/subject-collection.png" alt="" width="200"/> | <img src=".readme/images/ar/home.png" alt="" width="200"/> |
 |:---:|:---:|
 
 ### مصادر كثيرة في مكان واحد
@@ -76,42 +76,42 @@ https://github.com/user-attachments/assets/e63636c9-30b7-411c-aa6b-e5b78b900726
 - تُجمع [مصادر الفيديو](https://github.com/creamycake-anime/ani-subs) ويُختار المناسب منها تلقائيًا، مع دعم BitTorrent وJellyfin وEmby والمصادر المخصصة.
 - تأتي الدانماكو من [DanDanPlay][ddplay] ومن [خدمة Animeko](https://danmaku-cn.myani.org/swagger/index.html).
 
-| <img src=".readme/images/features/mediaselector-simple.png" alt="" width="200"/> | <img src=".readme/images/features/mediaselector-detailed.png" alt="" width="200"/> |
-|:---:|:---:|
-
-| <img src=".readme/images/features/episode.png" alt="" width="200"/> | <img src=".readme/images/features/episode-scrolled.png" alt="" width="200"/> |
-|:---:|:---:|
+| <img src=".readme/images/ar/mediaselector-simple.png" alt="" width="200"/> | <img src=".readme/images/ar/mediaselector-detailed.png" alt="" width="200"/> | <img src=".readme/images/ar/episode.png" alt="" width="200"/> |
+|:---:|:---:|:---:|
 
 ### المشاهدة دون اتصال
 
 - يمكن تنزيل الحلقات من جميع المصادر.
 
-| <img src=".readme/images/features/cache-episode.png" alt="" width="200"/> | <img src=".readme/images/features/cache-list.png" alt="" width="200"/> |
-|:---:|:---:|
+| <img src=".readme/images/ar/cache-list.png" alt="" width="200"/> |
+|:---:|
+
+| <img src=".readme/images/ar/pc-downloads.png" alt="" width="600"/> |
+|:---:|
 
 ### للهاتف والجهاز اللوحي والتلفاز والحاسوب
 
-| <img src=".readme/images/features/player-fullscreen.png" alt="" width="600"/> |
+| <img src=".readme/images/ar/player-fullscreen.png" alt="" width="600"/> |
 |:---:|
 
-| <img src=".readme/images/features/pc-home.png" alt="" width="600"/> |
+| <img src=".readme/images/ar/pc-home.png" alt="" width="600"/> |
 |:---:|
 
-| <img src=".readme/images/features/pc-search.png" alt="" width="600"/> |
+| <img src=".readme/images/ar/pc-search.png" alt="" width="600"/> |
 |:---:|
 
-| <img src=".readme/images/features/pc-search-detail.png" alt="" width="600"/> |
+| <img src=".readme/images/ar/pc-subject-details.png" alt="" width="600"/> |
 |:---:|
 
 ### إعدادات شخصية
 
-| <img src=".readme/images/features/danmaku-settings.png" alt="" width="600"/> |
+| <img src=".readme/images/ar/danmaku-settings.png" alt="" width="600"/> |
 |:---:|
 
-| <img src=".readme/images/features/theme-settings.png" alt="" width="200"/> | <img src=".readme/images/features/media-preferences.png" alt="" width="200"/> |
+| <img src=".readme/images/ar/theme-settings.png" alt="" width="200"/> | <img src=".readme/images/ar/media-preferences.png" alt="" width="200"/> |
 |:---:|:---:|
 
-> الصور من المشروع الأصلي وتظهر فيها الواجهة الصينية.
+> الصور مولّدة من واجهة التطبيق نفسها ببيانات توضيحية: العناوين خيالية والأغلفة رسوم بديلة مولّدة.
 
 ## التنزيل
 
