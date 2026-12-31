@@ -49,6 +49,7 @@ import me.him188.ani.app.data.repository.subject.BangumiSyncCommandRepository
 import me.him188.ani.app.data.repository.subject.DefaultBangumiMergeRepository
 import me.him188.ani.app.data.repository.subject.DefaultSubjectRelationsRepository
 import me.him188.ani.app.data.repository.subject.FollowedSubjectsRepository
+import me.him188.ani.app.data.repository.subject.RestrictedSubjectIds
 import me.him188.ani.app.data.repository.subject.SubjectCollectionRepository
 import me.him188.ani.app.data.repository.subject.SubjectCollectionRepositoryImpl
 import me.him188.ani.app.data.repository.subject.SubjectRelationGraphRepository
@@ -132,6 +133,10 @@ fun KoinApplication.repositoryModules(
         )
     }
 
+    single<RestrictedSubjectIds> {
+        RestrictedSubjectIds { database.subjectCollection().nsfwSubjectIds().toSet() }
+    }
+
     single<SubjectCollectionRepository> {
         SubjectCollectionRepositoryImpl(
             subjectService = get(),
@@ -147,7 +152,6 @@ fun KoinApplication.repositoryModules(
             episodeService = get(),
             episodeCollectionDao = database.episodeCollection(),
             sessionManager = get(),
-            nsfwModeSettingsFlow = settingsRepository.uiSettings.flow.map { it.searchSettings.nsfwMode },
             getEpisodeTypeFiltersUseCase = get(),
         )
     }
@@ -157,7 +161,6 @@ fun KoinApplication.repositoryModules(
             subjectCollectionRepository = get(),
             animeScheduleRepository = get(),
             episodeCollectionRepository = get(),
-            settingsRepository = get(),
             sessionManager = get(),
         )
     }
@@ -191,17 +194,18 @@ fun KoinApplication.repositoryModules(
         )
     }
     single<SubjectRelationGraphRepository> {
-        SubjectRelationGraphRepository(aniApiProvider.subjectApi, database.subjectCollection())
+        SubjectRelationGraphRepository(aniApiProvider.subjectApi, database.subjectCollection(), get())
     }
 
     single<PersonDetailsRepository> {
         PersonDetailsRepository(
             personsApi = aniApiProvider.personsApi,
             charactersApi = aniApiProvider.charactersApi,
+            restrictedSubjectIds = get(),
         )
     }
 
-    single<AnimeScheduleRepository> { AnimeScheduleRepository(get()) }
+    single<AnimeScheduleRepository> { AnimeScheduleRepository(get(), get()) }
 
     single<BangumiCommentRepository> {
         BangumiCommentRepository(
@@ -265,9 +269,9 @@ fun KoinApplication.repositoryModules(
         )
     }
 
-    single<TrendsRepository> { TrendsRepository(get<AniApiProvider>().trendsApi) }
+    single<TrendsRepository> { TrendsRepository(get<AniApiProvider>().trendsApi, get()) }
 
-    single<RecommendationRepository> { RecommendationRepository(get<AniApiProvider>().homeApi) }
+    single<RecommendationRepository> { RecommendationRepository(get<AniApiProvider>().homeApi, get()) }
 
     single<AutoSkipRepository> { AutoSkipRepository(get<AniApiProvider>().episodesApi) }
 

@@ -17,7 +17,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.withTimeoutOrNull
-import me.him188.ani.app.data.models.preference.NsfwMode
 import me.him188.ani.client.models.AniSubjectCollection
 import me.him188.ani.client.models.AniSubjectType
 import kotlin.time.Duration.Companion.seconds
@@ -43,7 +42,6 @@ internal object SubjectSearchCompletions {
      */
     fun flow(
         query: String,
-        nsfwMode: NsfwMode,
         excludedIds: Set<Int>,
         getSubject: suspend (Int) -> AniSubjectCollection?,
         getEpisodeSubjectId: suspend (Int) -> Int? = { null },
@@ -57,9 +55,7 @@ internal object SubjectSearchCompletions {
                         ?: return@async null
                     if (subjectId <= 0 || subjectId in excludedIds) return@async null
                     val subject = getSubject(subjectId) ?: return@async null
-                    if (subject.type != AniSubjectType.ANIME ||
-                        (subject.nsfw && nsfwMode != NsfwMode.DISPLAY)
-                    ) return@async null
+                    if (subject.type != AniSubjectType.ANIME || subject.nsfw) return@async null
                     val name = subject.nameCn.ifBlank { subject.name }
                     if (name.isBlank()) return@async null
                     listOf(name, subjectId.toString(), query).distinct()

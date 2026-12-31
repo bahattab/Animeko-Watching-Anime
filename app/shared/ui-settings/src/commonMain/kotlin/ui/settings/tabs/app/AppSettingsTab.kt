@@ -18,7 +18,6 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowOutward
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -44,7 +43,6 @@ import me.him188.ani.app.data.models.preference.DesktopCloseBehavior
 import me.him188.ani.app.data.models.preference.EpisodeListProgressTheme
 import me.him188.ani.app.data.models.preference.FullscreenSwitchMode
 import me.him188.ani.app.data.models.preference.HlsAdFilteringMode
-import me.him188.ani.app.data.models.preference.NsfwMode
 import me.him188.ani.app.data.models.preference.PlayerKernelConfig
 import me.him188.ani.app.data.models.preference.ThemeSettings
 import me.him188.ani.app.data.models.preference.UISettings
@@ -81,10 +79,6 @@ import me.him188.ani.app.ui.lang.settings_app_list_animation
 import me.him188.ani.app.ui.lang.settings_app_list_animation_description
 import me.him188.ani.app.ui.lang.settings_app_my_collections
 import me.him188.ani.app.ui.lang.settings_app_not_show_done_and_dropped_subjects
-import me.him188.ani.app.ui.lang.settings_app_nsfw_blur
-import me.him188.ani.app.ui.lang.settings_app_nsfw_content
-import me.him188.ani.app.ui.lang.settings_app_nsfw_display
-import me.him188.ani.app.ui.lang.settings_app_nsfw_hide
 import me.him188.ani.app.ui.lang.settings_app_search
 import me.him188.ani.app.ui.lang.settings_app_subject_title
 import me.him188.ani.app.ui.lang.settings_app_translate_content
@@ -307,25 +301,6 @@ fun SettingsScope.AppearanceGroup(
                 )
             },
             title = { Text(stringResource(Lang.settings_app_not_show_done_and_dropped_subjects)) },
-        )
-        DropdownItem(
-            selected = { uiSettings.searchSettings.nsfwMode },
-            values = { NsfwMode.entries },
-            itemText = {
-                when (it) {
-                    NsfwMode.HIDE -> Text(stringResource(Lang.settings_app_nsfw_hide))
-                    NsfwMode.BLUR -> Text(stringResource(Lang.settings_app_nsfw_blur))
-                    NsfwMode.DISPLAY -> Text(stringResource(Lang.settings_app_nsfw_display))
-                }
-            },
-            onSelect = {
-                state.update(
-                    uiSettings.copy(
-                        searchSettings = uiSettings.searchSettings.copy(nsfwMode = it),
-                    ),
-                )
-            },
-            title = { Text(stringResource(Lang.settings_app_nsfw_content)) },
         )
     }
 

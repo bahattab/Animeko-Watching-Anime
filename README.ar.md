@@ -1,0 +1,154 @@
+<div align="center">
+
+![Animeko](https://socialify.git.ci/open-ani/animeko/image?description=1&descriptionEditable=%E9%9B%86%E6%89%BE%E7%95%AA%E3%80%81%E8%BF%BD%E7%95%AA%E3%80%81%E7%9C%8B%E7%95%AA%E7%9A%84%E4%B8%80%E7%AB%99%E5%BC%8F%E5%BC%B9%E5%B9%95%E8%BF%BD%E7%95%AA%E5%B9%B3%E5%8F%B0&font=Jost&logo=https%3A%2F%2Fraw.githubusercontent.com%2Fopen-ani%2Fanimeko%2Frefs%2Fheads%2Fmain%2F.github%2Fassets%2Flogo.png&name=1&owner=1&pattern=Plus&theme=Light)
+
+[English](README.md) · **العربية** · [简体中文](README.zh-CN.md)
+
+| الإصدار المستقر | الإصدار التجريبي | المجتمع |
+|:---:|:---:|:---:|
+| [![Stable](https://img.shields.io/github/release/open-ani/ani.svg?maxAge=3600&label=Stable&labelColor=06599d&color=043b69)](https://github.com/open-ani/ani/releases/latest) | [![Beta](https://img.shields.io/github/v/release/open-ani/ani.svg?maxAge=3600&label=Beta&labelColor=2c2c47&color=1c1c39&include_prereleases)](https://github.com/open-ani/ani/releases) | [![Group](https://img.shields.io/badge/Telegram-2CA5E0?style=flat-squeare&logo=telegram&logoColor=white)](https://t.me/openani) |
+
+</div>
+
+[dmhy]: http://www.dmhy.org/
+
+[Bangumi]: http://bangumi.tv
+
+[ddplay]: https://www.dandanplay.com/
+
+[Compose Multiplatform]: https://www.jetbrains.com/compose-multiplatform/
+
+[acg.rip]: https://acg.rip
+
+[Mikan]: https://mikanani.me/
+
+[Ikaros]: https://ikaros.run/
+
+[Kotlin Multiplatform]: https://kotlinlang.org/docs/multiplatform.html
+
+[ExoPlayer]: https://developer.android.com/media/media3/exoplayer
+
+[VLC]: https://www.videolan.org/vlc/
+
+[libtorrent]: https://libtorrent.org/
+
+<div dir="rtl">
+
+تطبيق Animeko يجمع البحث عن الأنمي ومتابعته ومشاهدته في مكان واحد. يزامن سجل المشاهدة مع [Bangumi][Bangumi]، ويجمع مصادر فيديو متعددة، ويدعم التنزيل والتعليقات المتحركة فوق الفيديو (دانماكو).
+
+> هذا المستودع متفرّع من [open-ani/animeko](https://github.com/open-ani/animeko)، ويضيف واجهة كاملة بالإنجليزية والعربية، وترجمة آلية لمحتوى الإنترنت، وإخفاءً دائمًا لمحتوى البالغين.
+
+https://github.com/user-attachments/assets/e63636c9-30b7-411c-aa6b-e5b78b900726
+
+## المزايا
+
+### بلغتك
+
+- الواجهة كاملة بالإنجليزية والعربية (من اليمين إلى اليسار)، وكذلك بالصينية المبسطة والتقليدية. الإنجليزية هي اللغة الافتراضية، ويمكن تغييرها من الإعدادات.
+- تُترجم العناوين والملخصات والتعليقات والوسوم والدانماكو إلى لغة الواجهة عند ظهورها. أما الواجهات الصينية فتعرض النص الأصلي.
+
+> يُرسل هذا النص افتراضيًا إلى واجهة الويب العامة لترجمة Google، وهي بلا ضمان لاستمرار توفرها. يمكنك من الإعدادات استخدام خادم LibreTranslate خاص بك أو إيقاف الترجمة.
+
+### بلا محتوى للبالغين
+
+- أعمال البالغين مخفية على جميع المنصات، ومنها Android TV. لا يمكن فتحها أو تشغيلها، ولا يوجد إعداد لإظهارها.
+
+### تصفح الأعمال وتقييمات المجتمع من [Bangumi][Bangumi]
+
+| <img src=".readme/images/features/subject-details.png" alt="" width="200"/> | <img src=".readme/images/features/subject-rating.png" alt="" width="200"/> |
+|:---:|:---:|
+
+### البحث بجدول العرض أو الوسوم
+
+| <img src=".readme/images/features/anime-schedule.png" alt="" width="200"/> | <img src=".readme/images/features/search-by-tag.png" alt="" width="200"/> |
+|:---:|:---:|
+
+### مزامنة تقدم المشاهدة
+
+- يتحدّث التقدم تلقائيًا عند إنهاء الحلقة.
+- افتح التطبيق وأكمل من حيث توقفت.
+
+| <img src=".readme/images/features/subject-collection.png" alt="" width="200"/> | <img src=".readme/images/features/home.png" alt="" width="200"/> |
+|:---:|:---:|
+
+### مصادر كثيرة في مكان واحد
+
+- تُجمع [مصادر الفيديو](https://github.com/creamycake-anime/ani-subs) ويُختار المناسب منها تلقائيًا، مع دعم BitTorrent وJellyfin وEmby والمصادر المخصصة.
+- تأتي الدانماكو من [DanDanPlay][ddplay] ومن [خدمة Animeko](https://danmaku-cn.myani.org/swagger/index.html).
+
+| <img src=".readme/images/features/mediaselector-simple.png" alt="" width="200"/> | <img src=".readme/images/features/mediaselector-detailed.png" alt="" width="200"/> |
+|:---:|:---:|
+
+| <img src=".readme/images/features/episode.png" alt="" width="200"/> | <img src=".readme/images/features/episode-scrolled.png" alt="" width="200"/> |
+|:---:|:---:|
+
+### المشاهدة دون اتصال
+
+- يمكن تنزيل الحلقات من جميع المصادر.
+
+| <img src=".readme/images/features/cache-episode.png" alt="" width="200"/> | <img src=".readme/images/features/cache-list.png" alt="" width="200"/> |
+|:---:|:---:|
+
+### للهاتف والجهاز اللوحي والتلفاز والحاسوب
+
+| <img src=".readme/images/features/player-fullscreen.png" alt="" width="600"/> |
+|:---:|
+
+| <img src=".readme/images/features/pc-home.png" alt="" width="600"/> |
+|:---:|
+
+| <img src=".readme/images/features/pc-search.png" alt="" width="600"/> |
+|:---:|
+
+| <img src=".readme/images/features/pc-search-detail.png" alt="" width="600"/> |
+|:---:|
+
+### إعدادات شخصية
+
+| <img src=".readme/images/features/danmaku-settings.png" alt="" width="600"/> |
+|:---:|
+
+| <img src=".readme/images/features/theme-settings.png" alt="" width="200"/> | <img src=".readme/images/features/media-preferences.png" alt="" width="200"/> |
+|:---:|:---:|
+
+> الصور من المشروع الأصلي وتظهر فيها الواجهة الصينية.
+
+## التنزيل
+
+يعمل Animeko على Android (الهاتف والجهاز اللوحي والتلفاز) وiOS وWindows وmacOS وLinux.
+
+[الإصدارات الرسمية المستقرة والتجريبية](https://animeko.org/downloads/) يبنيها المشروع الأصلي ولا تتضمن تعديلات هذا المستودع. لاستخدام هذه النسخة [ابنِها بنفسك](docs/contributing/building.md) (الدليل بالصينية). لنظام Android:
+
+```bash
+./gradlew :app:android:assembleDefaultDebug
+```
+
+ولنسخة Android TV:
+
+```bash
+./gradlew :app:android:assembleTvDebug
+```
+
+## نظرة تقنية
+
+- مشروع [Kotlin Multiplatform][Kotlin Multiplatform] بواجهة [Compose Multiplatform][Compose Multiplatform].
+- محرك BitTorrent مدمج مبني على [libtorrent][libtorrent] ومهيأ للمشاهدة أثناء التنزيل.
+- محرك دانماكو مع خادم عام ومصادر من الإنترنت.
+- [مشغل فيديو](https://github.com/open-ani/mediamp) لكل المنصات.
+- مصدرا [dmhy][dmhy] و[Mikan][Mikan] مدمجان، مع محرر للمصادر المخصصة واختيار تلقائي للمصدر.
+
+نرحب بطلبات الدمج. راجع [دليل المساهمة](docs/contributing/README.md) (بالصينية).
+
+## أسئلة شائعة
+
+### من أين تأتي مقاطع الفيديو؟
+
+كل الفيديو من الإنترنت، ولا يخزّن Animeko أي فيديو ولا يوفره. المصادر نوعان: BitTorrent، حيث يشارك الناس الملفات عبر شبكة عامة، ومصادر الإنترنت، وهي مواقع فيديو أخرى، وتعتمد حاليًا على [creamycake ani-subs](https://github.com/creamycake-anime/ani-subs).
+
+عند استخدام BitTorrent يشارك Animeko البيانات مع الآخرين أيضًا. بصمته `-AL4123-` حيث يرمز `4123` إلى الإصدار `4.12.3`، ووكيل المستخدم يشبه `ani_libtorrent/4.12.3`.
+
+### من أين تأتي الدانماكو؟
+
+ما ترسله من التطبيق يذهب إلى خادم Animeko العام ويرتبط باسم مستخدمك في Bangumi لمنع إساءة الاستخدام. ويحمّل Animeko أيضًا الدانماكو من [DanDanPlay][ddplay] الذي يجمعها من منصات أخرى مثل Bilibili وBahamut.
+
+</div>

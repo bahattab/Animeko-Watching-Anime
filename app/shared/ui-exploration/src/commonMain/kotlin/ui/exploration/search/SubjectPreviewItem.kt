@@ -19,14 +19,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import me.him188.ani.app.data.models.preference.NsfwMode
 import me.him188.ani.app.data.models.subject.CanonicalTagKind
 import me.him188.ani.app.data.models.subject.RatingCounts
 import me.him188.ani.app.data.models.subject.RatingInfo
 import me.him188.ani.app.data.models.subject.SubjectAiringInfo
 import me.him188.ani.app.data.models.subject.SubjectAiringKind
 import me.him188.ani.app.data.models.subject.SubjectInfo
-import me.him188.ani.app.data.models.subject.effectiveNsfwMode
 import me.him188.ani.app.data.models.subject.kind
 import me.him188.ani.app.data.models.subject.nameCnOrName
 import me.him188.ani.app.data.models.subject.nameOrNameCn
@@ -56,11 +54,6 @@ class SubjectPreviewItemInfo(
     val staff: String?,
     val actors: String?,
     val rating: RatingInfo,
-    val nsfw: Boolean,
-    /**
-     * 此条目的 NSFW 显示状态
-     */
-    val nsfwMode: NsfwMode,
     /**
      * 隐藏此条目. 用于 workaround bangumi 搜出来不满足条件的条目
      */
@@ -69,13 +62,9 @@ class SubjectPreviewItemInfo(
     val originalTitle: String = title,
 ) {
     companion object {
-        /**
-         * @param nsfwModeSettings 用户设置的 NSFW 显示模式
-         */
         suspend fun compute(
             subjectInfo: SubjectInfo,
             mainEpisodeCount: Int,
-            nsfwModeSettings: NsfwMode,
             relatedPersonList: List<LightRelatedPersonInfo>?,
             characters: List<LightRelatedCharacterInfo>?,
             roleSet: RoleSet = RoleSet.Default,
@@ -154,9 +143,7 @@ class SubjectPreviewItemInfo(
                 staff,
                 actors,
                 rating = subjectInfo.ratingInfo,
-                nsfw = subjectInfo.nsfw,
-                nsfwMode = subjectInfo.effectiveNsfwMode(nsfwModeSettings),
-                hide = hide,
+                hide = hide || subjectInfo.nsfw,
                 originalTitle = subjectInfo.nameOrNameCn,
             )
         }
@@ -195,8 +182,6 @@ internal val TestSubjectPreviewItemInfos
                 count = RatingCounts.Zero,
                 score = "6.7",
             ),
-            nsfw = false,
-            nsfwMode = NsfwMode.DISPLAY,
         ),
         SubjectPreviewItemInfo(
             subjectId = 2,
@@ -211,8 +196,6 @@ internal val TestSubjectPreviewItemInfos
                 count = RatingCounts.Zero,
                 score = "6.7",
             ),
-            nsfw = true,
-            nsfwMode = NsfwMode.BLUR,
         ),
     )
 

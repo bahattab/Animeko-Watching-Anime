@@ -38,6 +38,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import me.him188.ani.app.data.repository.RepositoryAuthorizationException
+import me.him188.ani.app.data.repository.RepositoryContentRestrictedException
 import me.him188.ani.app.data.repository.RepositoryNetworkException
 import me.him188.ani.app.data.repository.RepositoryRateLimitedException
 import me.him188.ani.app.data.repository.RepositoryRequestError
@@ -140,7 +141,7 @@ object RefreshIndicationDefaults {
                             is RepositoryNetworkException -> stringResource(Lang.settings_mediasource_network_error)
                             is RepositoryRateLimitedException -> stringResource(Lang.settings_mediasource_rate_limited)
                             is RepositoryServiceUnavailableException -> stringResource(Lang.settings_mediasource_server_error)
-                            is RepositoryUnknownException -> stringResource(
+                            is RepositoryContentRestrictedException, is RepositoryUnknownException -> stringResource(
                                 Lang.settings_mediasource_unknown_error,
                                 result.exception.toString(),
                             )

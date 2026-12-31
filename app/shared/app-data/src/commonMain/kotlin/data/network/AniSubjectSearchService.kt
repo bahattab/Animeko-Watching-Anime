@@ -54,11 +54,7 @@ class AniSubjectSearchService(
                 airDates = filters?.airDates,
                 ratings = filters?.ratings,
                 ranks = filters?.ranks,
-                includeNsfw = when (filters?.nsfw) {
-                    true -> AniNsfwFilter.ONLY
-                    false -> AniNsfwFilter.EXCLUDE
-                    null -> AniNsfwFilter.INCLUDE
-                },
+                includeNsfw = AniNsfwFilter.EXCLUDE,
                 sortBy = when (sort) {
                     SearchSort.MATCH -> AniSubjectSearchSortBy.RELEVANCE
                     SearchSort.RANK -> AniSubjectSearchSortBy.RATING_DESC

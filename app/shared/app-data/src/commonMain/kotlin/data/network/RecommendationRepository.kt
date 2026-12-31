@@ -21,6 +21,7 @@ import me.him188.ani.app.data.models.recommend.RecommendedItemInfo
 import me.him188.ani.app.data.models.recommend.RecommendedSubjectInfo
 import me.him188.ani.app.data.repository.Repository
 import me.him188.ani.app.data.repository.runWrappingExceptionAsLoadResult
+import me.him188.ani.app.data.repository.subject.RestrictedSubjectIds
 import me.him188.ani.client.apis.HomeAniApi
 import me.him188.ani.client.models.AniSubjectRecommendation
 import me.him188.ani.utils.coroutines.IO_
@@ -30,6 +31,7 @@ import kotlin.coroutines.CoroutineContext
 
 class RecommendationRepository(
     private val homeApi: ApiInvoker<HomeAniApi>,
+    private val restrictedSubjectIds: RestrictedSubjectIds,
     private val ioDispatcher: CoroutineContext = Dispatchers.IO_
 ) : Repository() {
     fun recommendedSubjectsPager(): Flow<PagingData<RecommendedItemInfo>> {
@@ -53,12 +55,14 @@ class RecommendationRepository(
                         ).body()
                     }
                 }
+                val restricted = restrictedSubjectIds.get()
                 val list: List<RecommendedItemInfo> = response.items.mapNotNull { it.toRecommendedSubjectInfo() }
+                    .filter { it.bangumiId !in restricted }
 
                 LoadResult.Page(
                     list,
                     prevKey = if (offset == 0) null else (offset - loadSize).coerceAtLeast(0),
-                    nextKey = if (offset + list.size >= response.total) null else offset + loadSize,
+                    nextKey = if (response.items.isEmpty() || offset + response.items.size >= response.total) null else offset + loadSize,
                 )
             }.also {
                 if (it is LoadResult.Error) {

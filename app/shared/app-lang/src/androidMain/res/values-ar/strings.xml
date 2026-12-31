@@ -341,10 +341,6 @@
     <string name="settings_app_initial_page_description">الصفحة التي تظهر عند بدء التطبيق</string>
     <string name="settings_app_search">البحث</string>
     <string name="settings_app_not_show_done_and_dropped_subjects">إخفاء الأعمال المكتملة والمتروكة</string>
-    <string name="settings_app_nsfw_hide">إخفاء</string>
-    <string name="settings_app_nsfw_blur">تمويه</string>
-    <string name="settings_app_nsfw_display">إظهار</string>
-    <string name="settings_app_nsfw_content">محتوى البالغين (NSFW)</string>
     <string name="settings_app_my_collections">الأنمي الذي أتابعه</string>
     <string name="settings_app_list_animation">حركة تمرير القوائم</string>
     <string name="settings_app_list_animation_description">جرّب تعطيل هذا الخيار إذا ظهرت عناصر متداخلة</string>
@@ -1557,8 +1553,6 @@
     <string name="foundation_browser_open_failed_copied">تعذّر فتح الرابط، ونُسخ إلى الحافظة. يُرجى فتحه في المتصفح</string>
     <string name="foundation_richtext_external_app_link_warning_prefix">قد يفتح هذا الرابط تطبيقًا آخر. لن يفتح ani هذا الرابط:\n</string>
     <string name="foundation_richtext_open_failed_prefix">تعذّر فتح هذا الرابط:\n</string>
-    <string name="foundation_nsfw_hidden">لا يمكن عرض هذا المحتوى</string>
-    <string name="foundation_nsfw_temporary_display">إظهار مؤقت</string>
     <string name="foundation_bangumi_sync_title">جارٍ تنزيل بيانات قائمة Bangumi</string>
     <string name="foundation_bangumi_sync_description">قد يستغرق ذلك من 5 إلى 15 دقيقة، يُرجى التحلي بالصبر. يمكنك استخدام الميزات الأخرى أثناء التنزيل. حدّث القائمة يدويًا لرؤية آخر تقدم.</string>
     <string name="foundation_bangumi_sync_continue_background">المتابعة في الخلفية</string>

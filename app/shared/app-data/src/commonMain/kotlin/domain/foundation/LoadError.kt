@@ -11,6 +11,7 @@ package me.him188.ani.app.domain.foundation
 
 import androidx.paging.CombinedLoadStates
 import me.him188.ani.app.data.repository.RepositoryAuthorizationException
+import me.him188.ani.app.data.repository.RepositoryContentRestrictedException
 import me.him188.ani.app.data.repository.RepositoryNetworkException
 import me.him188.ani.app.data.repository.RepositoryRateLimitedException
 import me.him188.ani.app.data.repository.RepositoryRequestError
@@ -46,6 +47,7 @@ sealed class LoadError {
                     is RepositoryNetworkException -> return NetworkError
                     is RepositoryServiceUnavailableException -> return ServiceUnavailable
                     is RepositoryRateLimitedException -> return RateLimited
+                    is RepositoryContentRestrictedException -> return NoResults
                     is RepositoryRequestError -> return RequestError(e.localizedMessage, e.cause)
                 }
             }
@@ -58,6 +60,7 @@ sealed class LoadError {
                 is RepositoryNetworkException -> NetworkError
                 is RepositoryServiceUnavailableException -> ServiceUnavailable
                 is RepositoryRateLimitedException -> RateLimited
+                is RepositoryContentRestrictedException -> NoResults
                 is RepositoryRequestError -> RequestError(e.localizedMessage, e.cause)
                 else -> UnknownError(e)
             }

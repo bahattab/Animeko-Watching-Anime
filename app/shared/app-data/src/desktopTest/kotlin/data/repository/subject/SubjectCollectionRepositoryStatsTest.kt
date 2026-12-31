@@ -19,7 +19,6 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.runBlocking
 import me.him188.ani.app.data.models.bangumi.BangumiSyncState
-import me.him188.ani.app.data.models.preference.NsfwMode
 import me.him188.ani.app.data.models.subject.RatingCounts
 import me.him188.ani.app.data.models.subject.RatingInfo
 import me.him188.ani.app.data.models.subject.SelfRatingInfo
@@ -138,7 +137,7 @@ class SubjectCollectionRepositoryStatsTest {
         try {
             val service = FakeSubjectService()
             val episodeService = EpisodeServiceImpl(UnusedSubjectsApi, UnusedBangumiClient)
-            val animeScheduleRepository = AnimeScheduleRepository(AnimeScheduleService(UnusedScheduleApi))
+            val animeScheduleRepository = AnimeScheduleRepository(AnimeScheduleService(UnusedScheduleApi), { emptySet() })
             val getEpisodeTypeFiltersUseCase = GetEpisodeTypeFiltersUseCase { flowOf(EpisodeType.entries) }
             lateinit var repository: SubjectCollectionRepositoryImpl
             val episodeCollectionRepository = EpisodeCollectionRepository(
@@ -159,7 +158,6 @@ class SubjectCollectionRepositoryStatsTest {
                 episodeService = episodeService,
                 episodeCollectionDao = database.episodeCollection(),
                 sessionManager = FakeSessionStateProvider(),
-                nsfwModeSettingsFlow = flowOf(NsfwMode.DISPLAY),
                 getEpisodeTypeFiltersUseCase = getEpisodeTypeFiltersUseCase,
             )
             Fixture(database, service, repository).block()

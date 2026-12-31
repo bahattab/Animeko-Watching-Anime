@@ -9,7 +9,6 @@
 
 package me.him188.ani.tv.ui.foundation.widgets
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,17 +17,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.BlurredEdgeTreatment
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
@@ -37,11 +31,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.ClickableSurfaceDefaults
-import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import me.him188.ani.app.ui.foundation.AsyncImage
-import me.him188.ani.app.ui.foundation.effects.blurEffect
 import me.him188.ani.tv.ui.foundation.focus.TvFocusDefaults
 import me.him188.ani.tv.ui.foundation.focus.tvCardFocusBorder
 import me.him188.ani.tv.ui.foundation.focus.tvFocusMemorable
@@ -76,7 +68,6 @@ fun TvPosterCard(
     width: Dp? = TvPosterCardDefaults.Width,
     /** 参考版探索页卡片行为纯图, 标题只在网格页展示 */
     showTitle: Boolean = true,
-    obscureImage: Boolean = false,
 ) {
     var selfFocused by remember { mutableStateOf(false) }
     Surface(
@@ -101,18 +92,7 @@ fun TvPosterCard(
             Box(Modifier.tvCardFocusBorder(selfFocused).padding(TvFocusDefaults.RingInset)) {
                 val imageModifier = Modifier.fillMaxWidth().aspectRatio(TvPosterCardDefaults.CoverRatio)
                     .clip(TvPosterCardDefaults.ImageShape)
-                if (obscureImage) Box(
-                    imageModifier.background(MaterialTheme.colorScheme.surfaceVariant),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    AsyncImage(
-                        model = imageUrl,
-                        contentDescription = null,
-                        modifier = imageModifier.blurEffect(12.dp, BlurredEdgeTreatment.Unbounded).alpha(.6f),
-                        contentScale = ContentScale.Crop,
-                    )
-                    Icon(Icons.Outlined.VisibilityOff, null)
-                } else AsyncImage(
+                AsyncImage(
                     model = imageUrl,
                     contentDescription = title,
                     modifier = imageModifier,

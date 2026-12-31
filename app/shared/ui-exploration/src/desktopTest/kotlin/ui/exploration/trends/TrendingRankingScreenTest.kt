@@ -14,7 +14,6 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.paging.compose.collectAsLazyPagingItems
 import kotlinx.coroutines.runBlocking
-import me.him188.ani.app.data.models.preference.NsfwMode
 import me.him188.ani.app.data.models.subject.RatingCounts
 import me.him188.ani.app.data.models.subject.RatingInfo
 import me.him188.ani.app.ui.exploration.search.SubjectPreviewItemInfo
@@ -88,8 +87,6 @@ class TrendingRankingScreenTest {
             staff = null,
             actors = null,
             rating = RatingInfo(rank = 100, total = 500, count = RatingCounts.Zero, score = "7.5"),
-            nsfw = false,
-            nsfwMode = NsfwMode.DISPLAY,
         ),
     )
 }

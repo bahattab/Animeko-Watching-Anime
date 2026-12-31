@@ -48,7 +48,6 @@ import kotlin.math.abs
 import kotlin.test.assertTrue
 import me.him188.ani.app.data.models.danmaku.DanmakuQualityFilter
 import me.him188.ani.app.data.models.danmaku.DanmakuRegexFilter
-import me.him188.ani.app.data.models.preference.NsfwMode
 import me.him188.ani.app.data.models.preference.ProxyAuthorization
 import me.him188.ani.app.data.models.preference.ProxyConfig
 import me.him188.ani.app.data.models.preference.ProxyMode
@@ -141,26 +140,18 @@ class TvSettingsUiTest {
     }
 
     @Test
-    fun selectingNsfwAndWatchedFilterUpdatesOnlyTheChosenPreferences() = runAniComposeUiTest {
+    fun selectingWatchedFilterUpdatesOnlyTheChosenPreference() = runAniComposeUiTest {
         mount()
         key(Key.DirectionRight)
         awaitFocus("tv-settings-item-language")
         key(Key.DirectionDown)
-        awaitFocus("tv-settings-item-nsfw")
-        key(Key.DirectionCenter)
-        awaitFocus("tv-settings-choice-1")
-        key(Key.DirectionUp)
-        key(Key.DirectionCenter)
-        awaitFocus("tv-settings-item-nsfw")
-        assertEquals(NsfwMode.HIDE, state.appearance.searchSettings.nsfwMode)
-        key(Key.DirectionDown)
+        awaitFocus("tv-settings-item-hide-watched")
         key(Key.DirectionCenter)
         onNodeWithTag("tv-settings-item-hide-watched").assertIsOn()
         assertTrue(state.appearance.searchSettings.ignoreDoneAndDroppedSubjects)
-        assertEquals(NsfwMode.HIDE, state.appearance.searchSettings.nsfwMode)
         key(Key.Back)
         awaitFocus("tv-settings-section-Appearance")
-        assertEquals(2, intents.size)
+        assertEquals(1, intents.size)
     }
 
     @Test
@@ -501,7 +492,7 @@ class TvSettingsUiTest {
         runOnIdle { state = state.copy(loaded = true) }
         awaitFocus("tv-settings-item-language")
         key(Key.DirectionDown)
-        awaitFocus("tv-settings-item-nsfw")
+        awaitFocus("tv-settings-item-hide-watched")
     }
 
     @Test

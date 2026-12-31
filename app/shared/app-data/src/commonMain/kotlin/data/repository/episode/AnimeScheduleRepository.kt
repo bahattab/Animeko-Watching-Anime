@@ -23,6 +23,7 @@ import me.him188.ani.app.data.models.subject.SubjectRecurrence
 import me.him188.ani.app.data.network.AnimeScheduleService
 import me.him188.ani.app.data.repository.Repository
 import me.him188.ani.app.data.repository.RepositoryServiceUnavailableException
+import me.him188.ani.app.data.repository.subject.RestrictedSubjectIds
 import me.him188.ani.app.domain.episode.AiringScheduleForDate
 import me.him188.ani.app.domain.episode.EpisodeWithAiringTime
 import me.him188.ani.client.models.AniAiringScheduleForDate
@@ -43,6 +44,7 @@ import kotlin.time.Instant
 
 class AnimeScheduleRepository(
     private val animeScheduleService: AnimeScheduleService,
+    private val restrictedSubjectIds: RestrictedSubjectIds,
     private val updatePeriod: Duration = 1.hours,
     defaultDispatcher: CoroutineContext = Dispatchers.Default,
 ) : Repository(defaultDispatcher) {
@@ -75,9 +77,11 @@ class AnimeScheduleRepository(
 
     fun recentAiringSchedulesFlow(today: LocalDate, timeZone: TimeZone): Flow<List<AiringScheduleForDate>> {
         return refreshTicker.mapLatest {
+            val restricted = restrictedSubjectIds.get()
             animeScheduleService.getLatestAiringSchedule(today.toString(), timeZone.id)
                 .list
                 .map { it.toAiringScheduleForDate() }
+                .map { schedule -> schedule.copy(list = schedule.list.filter { it.subject.subjectId !in restricted }) }
         }.flowOn(defaultDispatcher)
     }
 }

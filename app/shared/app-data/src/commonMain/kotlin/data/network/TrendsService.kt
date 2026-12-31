@@ -13,14 +13,17 @@ import androidx.paging.Pager
 import androidx.paging.PagingData
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
+import androidx.paging.filter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import me.him188.ani.app.data.models.trending.TrendingRankingItemInfo
 import me.him188.ani.app.data.models.trending.TrendingSubjectInfo
 import me.him188.ani.app.data.models.trending.TrendsInfo
 import me.him188.ani.app.data.repository.Repository
 import me.him188.ani.app.data.repository.runWrappingExceptionAsLoadResult
+import me.him188.ani.app.data.repository.subject.RestrictedSubjectIds
 import me.him188.ani.app.tools.paging.SinglePagePagingSource
 import me.him188.ani.client.apis.TrendsAniApi
 import me.him188.ani.client.models.AniTrendingRankingItem
@@ -33,12 +36,18 @@ import kotlin.coroutines.CoroutineContext
 
 class TrendsRepository(
     private val trendsApi: ApiInvoker<TrendsAniApi>,
+    private val restrictedSubjectIds: RestrictedSubjectIds,
     private val ioDispatcher: CoroutineContext = Dispatchers.IO_
 ) : Repository() {
     suspend fun getTrendsInfo(): TrendsInfo {
         return withContext(ioDispatcher) {
             trendsApi {
-                getTrends().body().toTrendsInfo()
+                val trends = getTrends().body().toTrendsInfo()
+                // 热门条目没有成人标记, 用带标记的热度排行核对
+                val restricted = restrictedSubjectIds.get() +
+                        getTrendingSubjects(offset = 0, limit = TrendingRankingPagingSource.MAX_LIMIT).body().items
+                            .filter { it.subject.nsfw }.map { it.subject.id.toInt() }
+                trends.copy(subjects = trends.subjects.filter { it.bangumiId !in restricted })
             }
         }
     }
@@ -48,11 +57,7 @@ class TrendsRepository(
         return Pager(defaultPagingConfig) {
             SinglePagePagingSource<Unit, TrendsInfo> {
                 runWrappingExceptionAsLoadResult<Unit, TrendsInfo> {
-                    val trendsInfo = withContext(ioDispatcher) {
-                        trendsApi {
-                            getTrends().body().toTrendsInfo()
-                        }
-                    }
+                    val trendsInfo = getTrendsInfo()
                     PagingSource.LoadResult.Page(
                         listOf(trendsInfo),
                         null,
@@ -70,12 +75,12 @@ class TrendsRepository(
     /**
      * 完整的 Bangumi 热度排行, 最多 1000 个条目.
      *
-     * 注意, 此方法返回的数据可能包含 NSFW 条目. 调用方需要自行根据用户设置考虑过滤.
+     * 不包含成人条目, 因此名次可能不连续.
      */
     fun trendingRankingPager(): Flow<PagingData<TrendingRankingItemInfo>> {
         return Pager(defaultPagingConfig, initialKey = 0) {
             TrendingRankingPagingSource(trendsApi, ioDispatcher)
-        }.flow
+        }.flow.map { data -> data.filter { !it.subject.subjectInfo.nsfw } }
     }
 }
 
@@ -107,7 +112,7 @@ internal class TrendingRankingPagingSource(
         }
     }
 
-    private companion object {
+    companion object {
         private val logger = logger<TrendingRankingPagingSource>()
 
         /** 服务端单次最多返回的条目数. */

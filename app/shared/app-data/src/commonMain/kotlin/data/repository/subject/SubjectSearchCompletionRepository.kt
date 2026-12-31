@@ -19,7 +19,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
-import me.him188.ani.app.data.models.preference.NsfwMode
 import me.him188.ani.app.data.network.AniSubjectSearchService
 import me.him188.ani.app.data.network.EpisodeService
 import me.him188.ani.app.data.network.SubjectSearchField
@@ -42,15 +41,12 @@ class SubjectSearchCompletionRepository(
 ) : Repository() {
     private val ignoreDoneAndDroppedFlow =
         settingsRepository.uiSettings.flow.map { it.searchSettings.ignoreDoneAndDroppedSubjects }
-    private val nsfwSettings = settingsRepository.uiSettings.flow.map { it.searchSettings.nsfwMode }
 
     fun completionsFlow(query: String): Flow<PagingData<String>> = flow {
-        val nsfwMode = nsfwSettings.first()
         val excludedIds = emptySet<Int>()
         emitAll(
             SubjectSearchCompletions.flow(
                 query = query,
-                nsfwMode = nsfwMode,
                 excludedIds = excludedIds,
                 getSubject = subjectService::getSubjectCollection,
                 getEpisodeSubjectId = episodeService::getSubjectId,
@@ -59,10 +55,6 @@ class SubjectSearchCompletionRepository(
                     keyword = keyword,
                     limit = defaultPagingConfig.initialLoadSize,
                     filters = SubjectSearchFilters(
-                        nsfw = when (nsfwMode) {
-                            NsfwMode.DISPLAY -> null
-                            NsfwMode.BLUR, NsfwMode.HIDE -> false
-                        },
                         excludeCollectionTypes = if (ignoreDoneAndDroppedFlow.first()) {
                             listOf(UnifiedCollectionType.DONE, UnifiedCollectionType.DROPPED)
                         } else {

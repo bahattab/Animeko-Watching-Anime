@@ -40,9 +40,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -54,7 +51,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemContentType
-import me.him188.ani.app.data.models.preference.NsfwMode
 import me.him188.ani.app.ui.adaptive.AniTopAppBar
 import me.him188.ani.app.ui.adaptive.AniTopAppBarDefaults
 import me.him188.ani.app.ui.exploration.ExplorationDefaults
@@ -71,7 +67,6 @@ import me.him188.ani.app.ui.foundation.layout.paneVerticalPadding
 import me.him188.ani.app.ui.foundation.preview.PreviewSizeClasses
 import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.foundation.theme.AniThemeDefaults
-import me.him188.ani.app.ui.foundation.widgets.NsfwMask
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.exploration_trending_ranking
 import me.him188.ani.app.ui.lang.exploration_trending_ranking_empty
@@ -175,21 +170,11 @@ fun TrendingRankingScreen(
                     Box(Modifier.size(Dp.Hairline))
                     return@items
                 }
-                var nsfwMode by rememberSaveable(item.subject.subjectId) {
-                    mutableStateOf(item.subject.nsfwMode)
-                }
-                NsfwMask(
-                    mode = nsfwMode,
-                    onTemporarilyDisplay = { nsfwMode = NsfwMode.DISPLAY },
-                    shape = itemShape,
-                    Modifier.padding(vertical = itemVerticalPadding),
-                ) {
-                    TrendingRankingItem(
-                        item,
-                        onClick = { onClickItem(item) },
-                        Modifier.fillMaxWidth(),
-                    )
-                }
+                TrendingRankingItem(
+                    item,
+                    onClick = { onClickItem(item) },
+                    Modifier.padding(vertical = itemVerticalPadding).fillMaxWidth(),
+                )
             }
         }
     }

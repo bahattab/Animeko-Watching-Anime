@@ -11,6 +11,7 @@ package me.him188.ani.app.domain.episode
 
 import me.him188.ani.app.data.network.SubjectService
 import me.him188.ani.app.data.models.subject.preferredDisplayName as subjectPreferredDisplayName
+import me.him188.ani.app.data.repository.subject.RestrictedSubjectIds
 import me.him188.ani.app.domain.usecase.UseCase
 import me.him188.ani.utils.platform.Uuid
 
@@ -42,9 +43,13 @@ fun interface GetSubjectRecommendationUseCase : UseCase {
     suspend operator fun invoke(subjectId: Int): List<SubjectRecommendation>
 }
 
-class GetSubjectRecommendationUseCaseImpl(private val service: SubjectService) : GetSubjectRecommendationUseCase {
+class GetSubjectRecommendationUseCaseImpl(
+    private val service: SubjectService,
+    private val restrictedSubjectIds: RestrictedSubjectIds,
+) : GetSubjectRecommendationUseCase {
     override suspend fun invoke(subjectId: Int): List<SubjectRecommendation> {
-        return service.getSubjectRecommendations(subjectId, 15).map {
+        val restricted = restrictedSubjectIds.get()
+        return service.getSubjectRecommendations(subjectId, 15).filter { it.subjectId?.toInt() !in restricted }.map {
             SubjectRecommendation(
                 subjectId = it.subjectId,
                 name = it.subjectName,

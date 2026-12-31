@@ -341,10 +341,6 @@
     <string name="settings_app_initial_page_description">The page that is shown when the app starts</string>
     <string name="settings_app_search">Search</string>
     <string name="settings_app_not_show_done_and_dropped_subjects">Do not show done and dropped subjects</string>
-    <string name="settings_app_nsfw_hide">Hide</string>
-    <string name="settings_app_nsfw_blur">Blur</string>
-    <string name="settings_app_nsfw_display">Show</string>
-    <string name="settings_app_nsfw_content">NSFW content</string>
     <string name="settings_app_my_collections">My followed anime</string>
     <string name="settings_app_list_animation">List scrolling animation</string>
     <string name="settings_app_list_animation_description">If there are overlapping display issues, try turning this off</string>
@@ -1557,8 +1553,6 @@
     <string name="foundation_browser_open_failed_copied">Unable to open the link. It has been copied to the clipboard. Please open it in your browser</string>
     <string name="foundation_richtext_external_app_link_warning_prefix">This link may open another app. ani will not open this link:\n</string>
     <string name="foundation_richtext_open_failed_prefix">Unable to open this link:\n</string>
-    <string name="foundation_nsfw_hidden">This content cannot be shown</string>
-    <string name="foundation_nsfw_temporary_display">Show temporarily</string>
     <string name="foundation_bangumi_sync_title">Downloading Bangumi collection data</string>
     <string name="foundation_bangumi_sync_description">This may take 5-15 minutes. Please be patient. You can keep using other features during the download. Refresh the collection list manually to see the latest progress.</string>
     <string name="foundation_bangumi_sync_continue_background">Continue in background</string>

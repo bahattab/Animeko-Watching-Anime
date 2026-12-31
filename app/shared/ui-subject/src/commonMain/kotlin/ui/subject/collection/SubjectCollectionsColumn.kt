@@ -98,7 +98,7 @@ import org.jetbrains.compose.resources.*
  *
  * 自带一圈 padding
  *
- * @param item 每个 item. 内容为 [SubjectCollectionItem]. 注意考虑 [me.him188.ani.app.ui.foundation.widgets.NsfwMask].
+ * @param item 每个 item. 内容为 [SubjectCollectionItem].
  */
 @Composable
 fun SubjectCollectionsColumn(

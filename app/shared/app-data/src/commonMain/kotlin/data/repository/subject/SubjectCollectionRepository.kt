@@ -37,6 +37,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.retry
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.flow.transform
@@ -48,7 +49,6 @@ import kotlinx.coroutines.withContext
 import me.him188.ani.app.data.models.bangumi.BangumiSyncState
 import me.him188.ani.app.data.models.episode.EpisodeCollectionInfo
 import me.him188.ani.app.data.models.episode.EpisodeInfo
-import me.him188.ani.app.data.models.preference.NsfwMode
 import me.him188.ani.app.data.models.subject.RatingCounts
 import me.him188.ani.app.data.models.subject.RatingInfo
 import me.him188.ani.app.data.models.subject.SelfRatingInfo
@@ -63,7 +63,6 @@ import me.him188.ani.app.data.models.subject.SubjectRecurrence
 import me.him188.ani.app.data.models.subject.SubjectTmdbArt
 import me.him188.ani.app.data.models.subject.Tag
 import me.him188.ani.app.data.models.subject.TmdbImage
-import me.him188.ani.app.data.models.subject.effectiveNsfwMode
 import me.him188.ani.app.data.network.EpisodeService
 import me.him188.ani.app.data.network.SubjectService
 import me.him188.ani.app.data.persistent.database.dao.EpisodeCollectionDao
@@ -75,6 +74,7 @@ import me.him188.ani.app.data.persistent.database.dao.SubjectRelationsDao
 import me.him188.ani.app.data.persistent.database.dao.deleteAll
 import me.him188.ani.app.data.persistent.database.dao.filterMostRecentUpdated
 import me.him188.ani.app.data.repository.Repository
+import me.him188.ani.app.data.repository.RepositoryContentRestrictedException
 import me.him188.ani.app.data.repository.RepositoryException
 import me.him188.ani.app.data.repository.episode.AnimeScheduleRepository
 import me.him188.ani.app.data.repository.episode.EpisodeCollectionRepository
@@ -133,6 +133,7 @@ abstract class SubjectCollectionRepository(
      */
     abstract fun subjectCollectionCountsFlow(): Flow<SubjectCollectionCounts?>
 
+    // 详情, 剧集与播放都经过这里, 所以在此拒绝成人条目 ([RepositoryContentRestrictedException])
     abstract fun subjectCollectionFlow(subjectId: Int): Flow<SubjectCollectionInfo>
 
     /**
@@ -265,7 +266,6 @@ class SubjectCollectionRepositoryImpl(
     private val episodeService: EpisodeService,
     private val episodeCollectionDao: EpisodeCollectionDao,
     private val sessionManager: SessionStateProvider,
-    private val nsfwModeSettingsFlow: Flow<NsfwMode>,
     private val getCurrentDate: () -> PackedDate = { PackedDate.now() },
     private val getEpisodeTypeFiltersUseCase: GetEpisodeTypeFiltersUseCase,
     defaultDispatcher: CoroutineContext = Dispatchers.Default,
@@ -322,18 +322,19 @@ class SubjectCollectionRepositoryImpl(
                 }
             }
             .filterNotNull()
+            .onEach { entity ->
+                if (entity.nsfw) throw RepositoryContentRestrictedException("Subject $subjectId is restricted")
+            }
             // 有 subject 缓存后才能从 episodeCollectionRepository fetch episodes
             .combine(
                 episodeCollectionDao
                     .filterBySubjectId(subjectId, epTypes)
                     .map { list -> list.map { it.toEpisodeCollectionInfo() } }
                     .distinctUntilChanged(),
-                nsfwModeSettingsFlow,
-            ) { entity, episodes, nsfwModeSettings ->
+            ) { entity, episodes ->
                 entity.toSubjectCollectionInfo(
                     episodes = episodes,
                     currentDate = getCurrentDate(),
-                    nsfwModeSettings = nsfwModeSettings,
                 )
             }
     }.flowOn(defaultDispatcher)
@@ -349,7 +350,6 @@ class SubjectCollectionRepositoryImpl(
         subject.toEntity(lastFetched = lastFetched).toSubjectCollectionInfo(
             episodes = subject.episodes.map { it.toEntity1(subjectId, lastFetched = lastFetched).toEpisodeCollectionInfo() },
             currentDate = getCurrentDate(),
-            nsfwModeSettings = nsfwModeSettingsFlow.first(),
         )
     }
 
@@ -382,10 +382,7 @@ class SubjectCollectionRepositoryImpl(
         types: List<UnifiedCollectionType>?, // null for all
     ): Flow<List<SubjectCollectionInfo>> = subjectCollectionDao.filterMostRecentUpdated(types, limit)
         .restartOnNewLogin(sessionManager)
-        .combine(nsfwModeSettingsFlow) { list, nsfwModeSettings ->
-            list to nsfwModeSettings
-        }
-        .flatMapLatest { (list, nsfwModeSettings) ->
+        .flatMapLatest { list ->
             if (list.isEmpty()) {
                 return@flatMapLatest flowOfEmptyList()
             }
@@ -395,7 +392,6 @@ class SubjectCollectionRepositoryImpl(
                         entity.toSubjectCollectionInfo(
                             episodes = episodes,
                             currentDate = getCurrentDate(),
-                            nsfwModeSettings = nsfwModeSettings,
                         )
                     }
                 },
@@ -409,18 +405,13 @@ class SubjectCollectionRepositoryImpl(
         query: CollectionsFilterQuery,
         pagingConfig: PagingConfig,
     ): Flow<PagingData<SubjectCollectionInfo>> =
-        combine(getEpisodeTypeFiltersUseCase(), nsfwModeSettingsFlow) { epTypes, nsfwModeSettings ->
-            epTypes to nsfwModeSettings
-        }.restartOnNewLogin(sessionManager).flatMapLatest { (epTypes, nsfwModeSettings) ->
+        getEpisodeTypeFiltersUseCase().restartOnNewLogin(sessionManager).flatMapLatest { epTypes ->
             Pager(
                 config = pagingConfig,
                 initialKey = 0,
                 remoteMediator = SubjectCollectionRemoteMediator(query),
                 pagingSourceFactory = {
-                    subjectCollectionDao.filterByCollectionTypePaging(
-                        query.type,
-                        includeNsfw = nsfwModeSettings != NsfwMode.HIDE,
-                    )
+                    subjectCollectionDao.filterByCollectionTypePaging(query.type)
                 },
             ).flow.map { data ->
                 data.map { (entity, episodesOfAnyType) ->
@@ -434,7 +425,6 @@ class SubjectCollectionRepositoryImpl(
                             .map { it.toEpisodeCollectionInfo() }
                             .toList(),
                         currentDate = date,
-                        nsfwModeSettings = nsfwModeSettings,
                     )
                 }
             }
@@ -755,7 +745,6 @@ fun SubjectCollectionEntity.toSubjectInfo(): SubjectInfo {
 private fun SubjectCollectionEntity.toSubjectCollectionInfo(
     episodes: List<EpisodeCollectionInfo>,
     currentDate: PackedDate,
-    nsfwModeSettings: NsfwMode,
 ): SubjectCollectionInfo {
     val subjectInfo = toSubjectInfo()
     return SubjectCollectionInfo(
@@ -774,7 +763,6 @@ private fun SubjectCollectionEntity.toSubjectCollectionInfo(
         cachedStaffUpdated = cachedStaffUpdated,
         cachedCharactersUpdated = cachedCharactersUpdated,
         lastUpdated = lastUpdated,
-        nsfwMode = subjectInfo.effectiveNsfwMode(nsfwModeSettings),
         relations = relations ?: SubjectRelations.Empty,
     )
 }

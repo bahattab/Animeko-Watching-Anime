@@ -255,7 +255,7 @@ class UserCollectionsViewModelTest {
         repository = FakeSubjectCollectionRepository()
         sessionStateProvider = FakeSessionStateProvider()
 
-        val animeScheduleRepository = AnimeScheduleRepository(AnimeScheduleService(UnusedScheduleApi))
+        val animeScheduleRepository = AnimeScheduleRepository(AnimeScheduleService(UnusedScheduleApi), { emptySet() })
         val episodeCollectionRepository = EpisodeCollectionRepository(
             subjectDao = database.subjectCollection(),
             episodeCollectionDao = database.episodeCollection(),

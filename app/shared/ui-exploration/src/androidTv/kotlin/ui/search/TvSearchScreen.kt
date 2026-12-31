@@ -34,7 +34,6 @@ import androidx.paging.compose.LazyPagingItems
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.SurfaceDefaults
-import me.him188.ani.app.data.models.preference.NsfwMode
 import me.him188.ani.app.ui.exploration.search.SubjectPreviewItemInfo
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.tv_search_hint
@@ -199,7 +198,6 @@ private fun TvSearchResultsGrid(
             TvPosterCard(
                 imageUrl = details.imageUrl,
                 title = details.title,
-                obscureImage = details.nsfw && details.nsfwMode == NsfwMode.BLUR,
                 onClick = { onClickSubject(details, index) },
                 memoryId = "search-${details.subjectId}",
                 modifier = if (index == 0) Modifier.tvFocusAnchor(focus, TvSearchFocus.FirstResult) else Modifier,

@@ -11,7 +11,6 @@ package me.him188.ani.app.data.models.subject
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
-import me.him188.ani.app.data.models.preference.NsfwMode
 import me.him188.ani.utils.platform.annotations.TestOnly
 
 @Immutable
@@ -19,7 +18,6 @@ data class FollowedSubjectInfo(
     val subjectCollectionInfo: SubjectCollectionInfo,
     val subjectAiringInfo: SubjectAiringInfo,
     val subjectProgressInfo: SubjectProgressInfo,
-    val nsfwMode: NsfwMode,
 )
 
 @Stable
@@ -31,12 +29,10 @@ fun createTestFollowedSubjectInfo(
     subjectCollectionInfo: SubjectCollectionInfo,
     subjectAiringInfo: SubjectAiringInfo,
     subjectProgressInfo: SubjectProgressInfo,
-    nsfwMode: NsfwMode = if (subjectCollectionInfo.subjectInfo.nsfw) NsfwMode.BLUR else NsfwMode.DISPLAY,
 ) = FollowedSubjectInfo(
     subjectCollectionInfo,
     subjectAiringInfo,
     subjectProgressInfo,
-    nsfwMode,
 )
 
 @TestOnly

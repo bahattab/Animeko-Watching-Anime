@@ -18,7 +18,6 @@ import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import me.him188.ani.app.data.models.preference.NsfwMode
 import me.him188.ani.app.domain.search.SubjectSearchQuery
 import me.him188.ani.app.navigation.SubjectDetailPlaceholder
 import me.him188.ani.app.ui.exploration.search.SearchPageIntent
@@ -42,7 +41,7 @@ class TvSearchViewModel : SearchViewModel(SubjectSearchQuery(keywords = "")) {
 
     val results = searchPageState.value.searchState.pagerFlow.flatMapLatest { pager ->
         pager ?: emptyFlow()
-    }.map { page -> page.filter { !it.hide && it.nsfwMode != NsfwMode.HIDE } }
+    }.map { page -> page.filter { !it.hide } }
 
     fun onIntent(intent: TvSearchIntent) {
         when (intent) {

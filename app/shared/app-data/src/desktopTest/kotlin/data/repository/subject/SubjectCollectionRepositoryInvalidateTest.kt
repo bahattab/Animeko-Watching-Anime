@@ -28,7 +28,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import me.him188.ani.app.data.models.bangumi.BangumiSyncState
-import me.him188.ani.app.data.models.preference.NsfwMode
 import me.him188.ani.app.data.models.subject.RatingInfo
 import me.him188.ani.app.data.models.subject.SelfRatingInfo
 import me.him188.ani.app.data.models.subject.SubjectCollectionCounts
@@ -71,6 +70,11 @@ import me.him188.ani.utils.ktor.UnsafeScopedHttpClientApi
 import me.him188.ani.utils.platform.currentTimeMillis
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.atomic.AtomicInteger
+import kotlin.test.assertFailsWith
+import kotlin.test.assertIs
+import androidx.paging.PagingSource
+import me.him188.ani.app.data.repository.RepositoryContentRestrictedException
+import me.him188.ani.app.data.persistent.database.dao.SubjectCollectionAndEpisodes
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -272,7 +276,7 @@ class SubjectCollectionRepositoryInvalidateTest {
         try {
             val service = FakeSubjectService()
             val episodeService = EpisodeServiceImpl(UnusedSubjectsApi, UnusedBangumiClient)
-            val animeScheduleRepository = AnimeScheduleRepository(AnimeScheduleService(UnusedScheduleApi))
+            val animeScheduleRepository = AnimeScheduleRepository(AnimeScheduleService(UnusedScheduleApi), { emptySet() })
             val getEpisodeTypeFiltersUseCase = GetEpisodeTypeFiltersUseCase { flowOf(EpisodeType.entries) }
             val repositoryDao = HookedSubjectCollectionDao(database.subjectCollection())
             lateinit var repository: SubjectCollectionRepositoryImpl
@@ -294,7 +298,6 @@ class SubjectCollectionRepositoryInvalidateTest {
                 episodeService = episodeService,
                 episodeCollectionDao = database.episodeCollection(),
                 sessionManager = FakeSessionStateProvider(),
-                nsfwModeSettingsFlow = flowOf(NsfwMode.DISPLAY),
                 getEpisodeTypeFiltersUseCase = getEpisodeTypeFiltersUseCase,
             )
             Fixture(database, service, repository, repositoryDao).block()
@@ -451,6 +454,27 @@ class SubjectCollectionRepositoryInvalidateTest {
     )
 
     // region invalidateCache
+
+    @Test
+    fun `成人条目不能打开, 也不出现在收藏和最近更新中`() = runRepositoryTest {
+        val now = currentTimeMillis()
+        dao.upsert(listOf(subject(1, now), subject(2, now).copy(nsfw = true)))
+
+        assertEquals(1, repository.subjectCollectionFlow(1).first().subjectId)
+        assertFailsWith<RepositoryContentRestrictedException> { repository.subjectCollectionFlow(2).first() }
+        assertEquals(
+            listOf(1),
+            repository.mostRecentlyUpdatedSubjectCollectionsFlow(10, listOf(UnifiedCollectionType.DOING)).first()
+                .map { it.subjectId },
+        )
+        assertEquals(listOf(1), dao.mostRecentUpdated(10).first().map { it.subjectId })
+        val page = dao.filterByCollectionTypePaging(null).load(PagingSource.LoadParams.Refresh(null, 10, false))
+        assertEquals(
+            listOf(1),
+            assertIs<PagingSource.LoadResult.Page<Int, SubjectCollectionAndEpisodes>>(page).data.map { it.collection.subjectId },
+        )
+        assertEquals(listOf(2), dao.nsfwSubjectIds())
+    }
 
     @Test
     fun `INV-01 服务端没有该条目 (404) 时 invalidateCache 删除本地行并保留其他条目`() = runRepositoryTest {

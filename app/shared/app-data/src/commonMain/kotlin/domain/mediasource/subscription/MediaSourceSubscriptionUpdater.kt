@@ -16,6 +16,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import me.him188.ani.app.data.models.ApiFailure
 import me.him188.ani.app.data.repository.RepositoryAuthorizationException
+import me.him188.ani.app.data.repository.RepositoryContentRestrictedException
 import me.him188.ani.app.data.repository.RepositoryException
 import me.him188.ani.app.data.repository.RepositoryNetworkException
 import me.him188.ani.app.data.repository.RepositoryRateLimitedException
@@ -173,7 +174,7 @@ class MediaSourceSubscriptionUpdater(
                 is RepositoryServiceUnavailableException ->
                     setResult(null, UpdateError(e.toString(), ApiFailure.ServiceUnavailable))
 
-                is RepositoryUnknownException ->
+                is RepositoryContentRestrictedException, is RepositoryUnknownException ->
                     setResult(null, UpdateError(e.toString(), null))
 
                 is RepositoryRequestError ->

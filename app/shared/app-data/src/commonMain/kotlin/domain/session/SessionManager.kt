@@ -23,6 +23,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import me.him188.ani.app.data.repository.RepositoryAuthorizationException
+import me.him188.ani.app.data.repository.RepositoryContentRestrictedException
 import me.him188.ani.app.data.repository.RepositoryException
 import me.him188.ani.app.data.repository.RepositoryNetworkException
 import me.him188.ani.app.data.repository.RepositoryRateLimitedException
@@ -167,7 +168,7 @@ class SessionManager(
                         is RepositoryRateLimitedException -> InvalidSessionReason.NETWORK_ERROR
 
                         is RepositoryServiceUnavailableException -> InvalidSessionReason.NO_TOKEN
-                        is RepositoryUnknownException -> InvalidSessionReason.UNKNOWN
+                        is RepositoryContentRestrictedException, is RepositoryUnknownException -> InvalidSessionReason.UNKNOWN
                         is RepositoryRequestError -> InvalidSessionReason.UNKNOWN
                     }
 

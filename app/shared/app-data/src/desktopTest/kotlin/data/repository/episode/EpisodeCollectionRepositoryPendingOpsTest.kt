@@ -64,7 +64,7 @@ class EpisodeCollectionRepositoryPendingOpsTest {
                 episodeCollectionDao = database.episodeCollection(),
                 pendingOpDao = database.episodeCollectionPendingOpDao(),
                 episodeService = EpisodeServiceImpl(UnusedSubjectsApi, UnusedBangumiClient),
-                animeScheduleRepository = AnimeScheduleRepository(AnimeScheduleService(UnusedScheduleApi)),
+                animeScheduleRepository = AnimeScheduleRepository(AnimeScheduleService(UnusedScheduleApi), { emptySet() }),
                 subjectCollectionRepository = lazy { error("SubjectCollectionRepository not expected") },
                 getEpisodeTypeFiltersUseCase = GetEpisodeTypeFiltersUseCase { flowOf(EpisodeType.entries) },
                 nowMillis = { now },

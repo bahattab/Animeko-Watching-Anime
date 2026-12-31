@@ -35,7 +35,6 @@ import me.him188.ani.app.data.repository.subject.SubjectSearchRepository
 import me.him188.ani.app.data.repository.user.SettingsRepository
 import me.him188.ani.app.domain.foundation.LoadError
 import me.him188.ani.app.domain.search.SubjectSearchQuery
-import me.him188.ani.app.domain.search.withNsfwFilter
 import me.him188.ani.app.ui.comment.UICommentSource
 import me.him188.ani.app.ui.subject.AiringLabelState
 import me.him188.ani.app.ui.subject.SubjectProgressState
@@ -199,8 +198,7 @@ class TvSubjectDetailsViewModel(
             is TvSubjectDetailsIntent.SearchTag -> {
                 val pager = settingsRepository.uiSettings.flow.map { it.searchSettings }.flatMapLatest { settings ->
                     searchRepository.searchSubjects(
-                        SubjectSearchQuery(keywords = "", tags = listOf(intent.tag))
-                            .withNsfwFilter(settings.nsfwMode),
+                        SubjectSearchQuery(keywords = "", tags = listOf(intent.tag)),
                         ignoreDoneAndDropped = { settings.ignoreDoneAndDroppedSubjects },
                     )
                 }
