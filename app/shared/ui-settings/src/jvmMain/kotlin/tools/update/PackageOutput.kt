@@ -55,7 +55,7 @@ sealed interface PackageOutput {
      * 解压好的新版本目录. 安装器可以把它整个换进安装目录, 省掉再解压一次; 用户点「重启更新」后只剩交换目录.
      *
      * @param stripTopLevel 是否去掉发布包顶层的应用目录这一层. Windows 更新器要的是安装目录的内容, 去掉;
-     * macOS 的安装脚本要的是 `.app` 本身, 保留, 拼出的目录下就是 `Ani.app`.
+     * macOS 的安装脚本要的是 `.app` 本身, 保留, 拼出的目录下就是 `Animeko.app`.
      */
     data class Directory(val stripTopLevel: Boolean) : PackageOutput {
         override fun targetName(packageName: String): String = packageName + SUFFIX

@@ -46,7 +46,7 @@ internal interface PackageWriter : Closeable {
 /**
  * 把发布包的内容直接解到 [root] 目录, 得到解压好的新版本, 安装器可以整个目录换进安装目录, 不用再经过 zip.
  *
- * [stripTopLevel] 为 true 时去掉发布包顶层的应用目录 (如 `Ani/`) 这一层. 本地文件尽量用硬链接, 不在同一卷时复制.
+ * [stripTopLevel] 为 true 时去掉发布包顶层的应用目录 (如 `Animeko/`) 这一层. 本地文件尽量用硬链接, 不在同一卷时复制.
  * 远程 entry 边解压边算 CRC 和 sha256, 与清单不符立即失败, 不会留下错误的文件.
  *
  * 支持 POSIX 权限的文件系统上按清单里的 unix mode 设置文件权限: macOS 的启动器和运行时里的可执行文件靠它保持可执行,

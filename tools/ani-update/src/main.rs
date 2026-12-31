@@ -25,7 +25,7 @@ use std::path::{Component, Path, PathBuf, Prefix};
 use std::process::Command;
 use std::time::{Duration, Instant};
 
-const APP_EXECUTABLE: &str = "Ani.exe";
+const APP_EXECUTABLE: &str = "Animeko.exe";
 /// 应用退出后文件句柄释放、杀毒软件扫描都可能让重命名短暂失败, 在这段时间内重试.
 const RENAME_RETRY: Duration = Duration::from_secs(60);
 const RETRY_INTERVAL: Duration = Duration::from_millis(500);
@@ -247,7 +247,7 @@ fn remove_file(path: &Path) -> io::Result<()> {
     }
 }
 
-/// 把发布包解压到 [`staging`]. 发布包里的文件都在顶层的 `Ani/` 目录下, 解压时去掉这一层.
+/// 把发布包解压到 [`staging`]. 发布包里的文件都在顶层的 `Animeko/` 目录下, 解压时去掉这一层.
 fn extract_archive(archive: &Path, staging: &Path) -> Result<(), String> {
     let file = File::open(archive).map_err(|e| e.to_string())?;
     let mut zip = zip::ZipArchive::new(file).map_err(|e| e.to_string())?;
@@ -332,7 +332,7 @@ fn unique_sibling(app_dir: &Path, suffix: &str) -> PathBuf {
     let name = app_dir
         .file_name()
         .map(|n| n.to_string_lossy().into_owned())
-        .unwrap_or_else(|| "Ani".to_string());
+        .unwrap_or_else(|| "Animeko".to_string());
     let parent = app_dir
         .parent()
         .map(Path::to_path_buf)
@@ -778,7 +778,7 @@ mod msg {
         LOCKED_BY => "In use by", "被以下进程占用";
         EXTRACTING => "Extracting", "正在解压";
         EXTRACT_FAILED => "Failed to extract the package", "解压安装包失败";
-        INVALID_STAGING => "The new version directory does not contain Ani.exe", "新版本目录里没有 Ani.exe";
+        INVALID_STAGING => "The new version directory does not contain Animeko.exe", "新版本目录里没有 Animeko.exe";
         SWAPPING => "Swapping the installation directory", "交换安装目录";
         SWAPPED => "Installation directory replaced", "安装目录已替换";
         SWAP_FAILED => "Failed to move the new version into place, the old version was kept",
@@ -826,15 +826,15 @@ mod tests {
 
     #[test]
     fn detects_executables_under_the_installation_directory() {
-        let dir = Path::new("D:\\Apps\\Ani");
-        assert!(is_under(Path::new("D:\\Apps\\Ani\\Ani.exe"), dir));
+        let dir = Path::new("D:\\Apps\\Animeko");
+        assert!(is_under(Path::new("D:\\Apps\\Animeko\\Animeko.exe"), dir));
         assert!(is_under(
-            Path::new("d:\\apps\\ani\\runtime\\bin\\java.exe"),
+            Path::new("d:\\apps\\animeko\\runtime\\bin\\java.exe"),
             dir
         ));
-        assert!(is_under(Path::new("\\\\?\\D:\\Apps\\Ani\\Ani.exe"), dir));
-        assert!(!is_under(Path::new("D:\\Apps\\Ani2\\Ani.exe"), dir));
-        assert!(!is_under(Path::new("D:\\Apps\\Ani"), dir));
+        assert!(is_under(Path::new("\\\\?\\D:\\Apps\\Animeko\\Animeko.exe"), dir));
+        assert!(!is_under(Path::new("D:\\Apps\\Animeko2\\Animeko.exe"), dir));
+        assert!(!is_under(Path::new("D:\\Apps\\Animeko"), dir));
         assert!(!is_under(Path::new("C:\\Windows\\System32\\cmd.exe"), dir));
     }
 
@@ -876,16 +876,16 @@ mod tests {
         {
             let mut zip = zip::ZipWriter::new(File::create(&archive).unwrap());
             let options = zip::write::SimpleFileOptions::default();
-            zip.add_directory("Ani/", options).unwrap();
-            zip.start_file("Ani/Ani.exe", options).unwrap();
+            zip.add_directory("Animeko/", options).unwrap();
+            zip.start_file("Animeko/Animeko.exe", options).unwrap();
             zip.write_all(b"exe").unwrap();
-            zip.start_file("Ani/app/a.jar", options).unwrap();
+            zip.start_file("Animeko/app/a.jar", options).unwrap();
             zip.write_all(b"jar").unwrap();
             zip.finish().unwrap();
         }
         let staging = dir.join("staging");
         extract_archive(&archive, &staging).unwrap();
-        assert_eq!(fs::read(staging.join("Ani.exe")).unwrap(), b"exe");
+        assert_eq!(fs::read(staging.join("Animeko.exe")).unwrap(), b"exe");
         assert_eq!(fs::read(staging.join("app").join("a.jar")).unwrap(), b"jar");
         fs::remove_dir_all(&dir).unwrap();
     }
@@ -894,18 +894,18 @@ mod tests {
     fn moves_files_and_removes_stale_managed_files() {
         let dir = std::env::temp_dir().join(format!("ani-update-move-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
-        let app = dir.join("Ani");
+        let app = dir.join("Animeko");
         let staging = dir.join("staging");
         fs::create_dir_all(app.join("app")).unwrap();
         fs::create_dir_all(staging.join("app")).unwrap();
-        fs::write(app.join("Ani.exe"), b"old").unwrap();
+        fs::write(app.join("Animeko.exe"), b"old").unwrap();
         fs::write(app.join("app").join("stale.jar"), b"stale").unwrap();
         fs::write(app.join("user-notes.txt"), b"keep").unwrap();
-        fs::write(staging.join("Ani.exe"), b"new").unwrap();
+        fs::write(staging.join("Animeko.exe"), b"new").unwrap();
         fs::write(staging.join("app").join("new.jar"), b"new").unwrap();
         let mut log = Log { file: None };
         move_files(&app, &staging, &mut log).unwrap();
-        assert_eq!(fs::read(app.join("Ani.exe")).unwrap(), b"new");
+        assert_eq!(fs::read(app.join("Animeko.exe")).unwrap(), b"new");
         assert_eq!(fs::read(app.join("app").join("new.jar")).unwrap(), b"new");
         assert!(!app.join("app").join("stale.jar").exists());
         assert!(app.join("user-notes.txt").exists());

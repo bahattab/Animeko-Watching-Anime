@@ -890,7 +890,7 @@ fun getVerifyJobBody(
     when (runner.os to runner.arch) {
         OS.WINDOWS to Arch.X64,
         OS.WINDOWS to Arch.AARCH64 -> {
-            // download-artifact 按内容类型自动解压 zip, 得到 Ani 目录.
+            // download-artifact 按内容类型自动解压 zip, 得到 Animeko 目录.
             usesWithAttempts(
                 name = "Download Windows ${if (runner.arch == Arch.X64) "x64" else "AArch64"} Portable",
                 action = DownloadArtifact(
@@ -2227,7 +2227,7 @@ class WithMatrix(
         return PackageDesktopAndUploadOutputs().also {
             if (matrix.isMacOSAArch64) {
                 uploadFileArtifact(
-                    path = "app/desktop/build/compose/binaries/main-release/dmg/Ani-*.dmg",
+                    path = "app/desktop/build/compose/binaries/main-release/dmg/Animeko-*.dmg",
                     artifactName = ArtifactNames.macosDmg(matrix.arch),
                     ifNoFilesFound = UploadArtifact.BehaviorIfNoFilesFound.Error,
                 )
@@ -2254,7 +2254,7 @@ class WithMatrix(
                         
                         # Prepare AppDir
                         mkdir -p AppDir/usr
-                        cp -r app/desktop/build/compose/binaries/main-release/app/Ani/* AppDir/usr
+                        cp -r app/desktop/build/compose/binaries/main-release/app/Animeko/* AppDir/usr
                         cp "$appImageUpdateTool" AppDir/usr/lib/app/resources/
                         
                         cp app/desktop/appResources/linux-x64/AppRun AppDir/AppRun
@@ -2263,7 +2263,7 @@ class WithMatrix(
                         
                         # Fix permissions
                         chmod a+x AppDir/AppRun
-                        chmod a+x AppDir/usr/bin/Ani
+                        chmod a+x AppDir/usr/bin/Animeko
 
                         # The CEF helpers get their executable bit from restoreLinuxRuntimeExecutables,
                         # so assert rather than chmod. A chmod here would keep the AppImage green while

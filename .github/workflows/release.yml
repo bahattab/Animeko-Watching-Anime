@@ -2273,7 +2273,7 @@ jobs:
 
         # Prepare AppDir
         mkdir -p AppDir/usr
-        cp -r app/desktop/build/compose/binaries/main-release/app/Ani/* AppDir/usr
+        cp -r app/desktop/build/compose/binaries/main-release/app/Animeko/* AppDir/usr
         cp "$appImageUpdateTool" AppDir/usr/lib/app/resources/
 
         cp app/desktop/appResources/linux-x64/AppRun AppDir/AppRun
@@ -2282,7 +2282,7 @@ jobs:
 
         # Fix permissions
         chmod a+x AppDir/AppRun
-        chmod a+x AppDir/usr/bin/Ani
+        chmod a+x AppDir/usr/bin/Animeko
 
         # The CEF helpers get their executable bit from restoreLinuxRuntimeExecutables,
         # so assert rather than chmod. A chmod here would keep the AppImage green while

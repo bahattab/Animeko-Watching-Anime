@@ -10,5 +10,5 @@
 export ANIMEKO_DESKTOP_TEST_TASK="download-update-and-install"
 export ANIMEKO_DESKTOP_TEST_ARGC=1
 export ANIMEKO_DESKTOP_TEST_ARGV_0="https://d.myani.org/v4.0.0-release-checksum-2/ani-4.0.0-release-checksum-2-windows-x86_64.zip"
-./Ani.exe
+./Animeko.exe
 read -p "Press enter to continue"

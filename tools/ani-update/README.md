@@ -21,4 +21,4 @@ Animeko 的 Windows 更新器, 应用退出后把新版本换进安装目录. �
 CI 在 Windows 的 Verify job 里自动跑; 换了 `ani_update.exe` 后本地也可以跑一次:
 `./gradlew :app:desktop:updateE2eTest` (先打包再测), 或对已有的打包产物
 `./gradlew :tools:desktop-update-e2e:standaloneJar` 后
-`java -jar tools/desktop-update-e2e/build/libs/desktop-update-e2e.jar --app <Ani 目录或包含它的目录> --work-dir <工作目录>`.
+`java -jar tools/desktop-update-e2e/build/libs/desktop-update-e2e.jar --app <Animeko 目录或包含它的目录> --work-dir <工作目录>`.

@@ -33,7 +33,7 @@ import org.junit.jupiter.api.condition.OS
 class MacOSUpdateInstallerTest {
     private val tempDir = createTempDirectory("macos-update-installer-test").toFile()
     private val appsDir = tempDir.resolve("Applications").apply { mkdirs() }
-    private val targetApp = appsDir.resolve("Ani.app")
+    private val targetApp = appsDir.resolve("Animeko.app")
     private val openLog = tempDir.resolve("open.log")
 
     @Test
@@ -43,7 +43,7 @@ class MacOSUpdateInstallerTest {
             parentFile.mkdirs()
             writeText("stale")
         }
-        val oldExecutableKey = targetApp.resolve("Contents/MacOS/Ani").fileKey()
+        val oldExecutableKey = targetApp.resolve("Contents/MacOS/Animeko").fileKey()
         val zip = createZipPackage { createSignedApp(it, version = "new") }
 
         val process = runUpdateScript(zip)
@@ -52,9 +52,9 @@ class MacOSUpdateInstallerTest {
         assertEquals("new", targetApp.resolve("Contents/Resources/version").readText())
         assertFalse(targetApp.resolve("Contents/Resources/only-in-old-version").exists())
         // 可执行文件必须是新的 inode; 原地覆盖会让内核按旧签名校验, 新版本启动即被杀死.
-        assertNotEquals(oldExecutableKey, targetApp.resolve("Contents/MacOS/Ani").fileKey())
+        assertNotEquals(oldExecutableKey, targetApp.resolve("Contents/MacOS/Animeko").fileKey())
         assertTrue(codesignVerify(targetApp))
-        assertEquals(listOf("Ani.app"), appsDir.list().orEmpty().toList())
+        assertEquals(listOf("Animeko.app"), appsDir.list().orEmpty().toList())
         assertEquals(listOf(targetApp.absolutePath), openLog.readLines())
     }
 
@@ -71,7 +71,7 @@ class MacOSUpdateInstallerTest {
         assertNotEquals(0, process.exitValue())
         assertEquals("old", targetApp.resolve("Contents/Resources/version").readText())
         assertTrue(codesignVerify(targetApp))
-        assertEquals(listOf("Ani.app"), appsDir.list().orEmpty().toList())
+        assertEquals(listOf("Animeko.app"), appsDir.list().orEmpty().toList())
         assertEquals(listOf(targetApp.absolutePath), openLog.readLines())
     }
 
@@ -79,7 +79,7 @@ class MacOSUpdateInstallerTest {
     fun `prepared directory is moved into place and launched`() {
         createSignedApp(targetApp, version = "old")
         val stagingDir = createPreparedDirectory { createSignedApp(it, version = "new") }
-        val stagedVersionKey = stagingDir.resolve("Ani.app/Contents/Resources/version").fileKey()
+        val stagedVersionKey = stagingDir.resolve("Animeko.app/Contents/Resources/version").fileKey()
         val process = runUpdateScript(stagingDir)
         assertEquals(0, process.exitValue(), process.errorStream.bufferedReader().readText())
         assertEquals("new", targetApp.resolve("Contents/Resources/version").readText())
@@ -87,7 +87,7 @@ class MacOSUpdateInstallerTest {
         assertEquals(stagedVersionKey, targetApp.resolve("Contents/Resources/version").fileKey())
         assertFalse(stagingDir.exists(), "the emptied staging directory should be removed")
         assertTrue(codesignVerify(targetApp))
-        assertEquals(listOf("Ani.app"), appsDir.list().orEmpty().toList())
+        assertEquals(listOf("Animeko.app"), appsDir.list().orEmpty().toList())
         assertEquals(listOf(targetApp.absolutePath), openLog.readLines())
     }
 
@@ -96,23 +96,23 @@ class MacOSUpdateInstallerTest {
         createSignedApp(targetApp, version = "old")
         val stagingDir = createPreparedDirectory {
             createSignedApp(it, version = "new")
-            assertTrue(it.resolve("Contents/MacOS/Ani").delete())
+            assertTrue(it.resolve("Contents/MacOS/Animeko").delete())
         }
         val process = runUpdateScript(stagingDir)
         assertNotEquals(0, process.exitValue())
         assertEquals("old", targetApp.resolve("Contents/Resources/version").readText())
-        assertEquals(listOf("Ani.app"), appsDir.list().orEmpty().toList())
+        assertEquals(listOf("Animeko.app"), appsDir.list().orEmpty().toList())
         assertEquals(listOf(targetApp.absolutePath), openLog.readLines())
     }
 
     @Test
     fun `preparing a zip extracts and verifies the app`() {
         val zip = createReleaseShapedZipPackage { createSignedApp(it, version = "new") }
-        val staging = runBlocking { DesktopPackagePreparation.prepareMacPackage(zip, "Ani.app") }
+        val staging = runBlocking { DesktopPackagePreparation.prepareMacPackage(zip, "Animeko.app") }
         assertEquals(File(zip.path + ".staging"), staging)
-        val app = staging.resolve("Ani.app")
+        val app = staging.resolve("Animeko.app")
         assertEquals("new", app.resolve("Contents/Resources/version").readText())
-        assertTrue(app.resolve("Contents/MacOS/Ani").canExecute())
+        assertTrue(app.resolve("Contents/MacOS/Animeko").canExecute())
         assertTrue(codesignVerify(app))
         assertEquals(emptyList(), leftoverPartDirectories())
     }
@@ -120,9 +120,9 @@ class MacOSUpdateInstallerTest {
     @Test
     fun `preparing a ditto zip extracts and verifies the app`() {
         val zip = createZipPackage { createSignedApp(it, version = "new") }
-        val staging = runBlocking { DesktopPackagePreparation.prepareMacPackage(zip, "Ani.app") }
-        val app = staging.resolve("Ani.app")
-        assertTrue(app.resolve("Contents/MacOS/Ani").canExecute())
+        val staging = runBlocking { DesktopPackagePreparation.prepareMacPackage(zip, "Animeko.app") }
+        val app = staging.resolve("Animeko.app")
+        assertTrue(app.resolve("Contents/MacOS/Animeko").canExecute())
         assertTrue(codesignVerify(app))
     }
 
@@ -133,7 +133,7 @@ class MacOSUpdateInstallerTest {
             it.resolve("Contents/Resources/version").writeText("tampered")
         }
         assertFailsWith<PackagePreparationException> {
-            runBlocking { DesktopPackagePreparation.prepareMacPackage(zip, "Ani.app") }
+            runBlocking { DesktopPackagePreparation.prepareMacPackage(zip, "Animeko.app") }
         }
         assertFalse(File(zip.path + ".staging").exists())
         assertEquals(emptyList(), leftoverPartDirectories())
@@ -151,11 +151,11 @@ class MacOSUpdateInstallerTest {
     }
 
     /**
-     * 应用在下载阶段准备好的目录: `<包名>.staging/Ani.app`.
+     * 应用在下载阶段准备好的目录: `<包名>.staging/Animeko.app`.
      */
     private fun createPreparedDirectory(createApp: (File) -> Unit): File {
         val stagingDir = tempDir.resolve("updates/Ani.zip.staging").apply { mkdirs() }
-        createApp(stagingDir.resolve("Ani.app"))
+        createApp(stagingDir.resolve("Animeko.app"))
         return stagingDir
     }
 
@@ -192,7 +192,7 @@ class MacOSUpdateInstallerTest {
 
     private fun createZipPackage(createApp: (File) -> Unit): File {
         val packageDir = tempDir.resolve("package").apply { mkdirs() }
-        val app = packageDir.resolve("Ani.app")
+        val app = packageDir.resolve("Animeko.app")
         createApp(app)
         val zip = tempDir.resolve("Ani.zip")
         exec("ditto", "-c", "-k", "--keepParent", app.absolutePath, zip.absolutePath)
@@ -200,12 +200,12 @@ class MacOSUpdateInstallerTest {
     }
 
     /**
-     * 与 Gradle 打的发布包同形的 zip: 顶层是 `Ani.app`, 外部属性里只有 unix 权限位 (没有文件类型位), 主机系统 UNIX.
+     * 与 Gradle 打的发布包同形的 zip: 顶层是 `Animeko.app`, 外部属性里只有 unix 权限位 (没有文件类型位), 主机系统 UNIX.
      * `ditto -x -k` 不认这样的权限, 解出来的启动器不可执行; 解压工具必须按权限位恢复.
      */
     private fun createReleaseShapedZipPackage(createApp: (File) -> Unit): File {
         val packageDir = tempDir.resolve("package").apply { mkdirs() }
-        val app = packageDir.resolve("Ani.app")
+        val app = packageDir.resolve("Animeko.app")
         createApp(app)
         val zip = tempDir.resolve("Ani.zip")
         val modes = LinkedHashMap<String, Int>()
@@ -255,7 +255,7 @@ class MacOSUpdateInstallerTest {
     }
 
     private fun createSignedApp(app: File, version: String) {
-        val executable = app.resolve("Contents/MacOS/Ani")
+        val executable = app.resolve("Contents/MacOS/Animeko")
         executable.parentFile.mkdirs()
         File("/usr/bin/true").copyTo(executable)
         assertTrue(executable.setExecutable(true))
@@ -266,7 +266,7 @@ class MacOSUpdateInstallerTest {
                 <plist version="1.0">
                 <dict>
                     <key>CFBundleExecutable</key>
-                    <string>Ani</string>
+                    <string>Animeko</string>
                     <key>CFBundleIdentifier</key>
                     <string>me.him188.ani.test</string>
                 </dict>

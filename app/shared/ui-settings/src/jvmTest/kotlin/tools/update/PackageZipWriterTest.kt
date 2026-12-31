@@ -25,11 +25,11 @@ class PackageZipWriterTest {
     private val tempDir: File = Files.createTempDirectory("package-zip-writer-test").toFile()
 
     private val entries = listOf(
-        TestZipEntry("Ani/", null),
-        TestZipEntry("Ani/app/x.bin", patternBytes(20_000, 1)),
-        TestZipEntry("Ani/app/y.txt", "stored text".toByteArray(), stored = true),
-        TestZipEntry("Ani/z.bin", randomBytes(70_000, 2)),
-        TestZipEntry("Ani/empty", ByteArray(0)),
+        TestZipEntry("Animeko/", null),
+        TestZipEntry("Animeko/app/x.bin", patternBytes(20_000, 1)),
+        TestZipEntry("Animeko/app/y.txt", "stored text".toByteArray(), stored = true),
+        TestZipEntry("Animeko/z.bin", randomBytes(70_000, 2)),
+        TestZipEntry("Animeko/empty", ByteArray(0)),
     )
 
     private val source: File by lazy { writeTestZip(tempDir.resolve("source.zip"), entries) }
@@ -49,8 +49,8 @@ class PackageZipWriterTest {
         PackageZipWriter(output.outputStream()).use { writer ->
             for (entry in manifest.entries) {
                 when (entry.name) {
-                    "Ani/" -> writer.writeDirectory(entry)
-                    "Ani/app/x.bin", "Ani/empty" -> writer.writeRawEntry(entry) { it.write(rawData(entry)) }
+                    "Animeko/" -> writer.writeDirectory(entry)
+                    "Animeko/app/x.bin", "Animeko/empty" -> writer.writeRawEntry(entry) { it.write(rawData(entry)) }
                     else -> writer.writeLocalEntry(entry, localFile(entry.name))
                 }
             }
@@ -67,7 +67,7 @@ class PackageZipWriterTest {
                 assertEquals(expected.crc32, actual.crc, expected.name)
                 assertEquals(expected.method, actual.method, expected.name)
             }
-            assertTrue(zip.getEntry("Ani/").isDirectory)
+            assertTrue(zip.getEntry("Animeko/").isDirectory)
         }
 
         // 外部属性和时间原样写入 central directory
@@ -78,14 +78,14 @@ class PackageZipWriterTest {
             assertEquals(expected.sha256, actual.sha256, expected.name)
         }
         // 原样写入的 entry 压缩数据不变
-        val x = manifest.entries.first { it.name == "Ani/app/x.bin" }
-        val writtenX = written.entries.first { it.name == "Ani/app/x.bin" }
+        val x = manifest.entries.first { it.name == "Animeko/app/x.bin" }
+        val writtenX = written.entries.first { it.name == "Animeko/app/x.bin" }
         assertContentEquals(rawData(x), output.readBytes().copyOfRange(writtenX.dataOffset.toInt(), (writtenX.dataOffset + writtenX.compressedSize).toInt()))
     }
 
     @Test
     fun `local file that no longer matches the entry is rejected`() {
-        val entry = manifest.entries.first { it.name == "Ani/z.bin" }
+        val entry = manifest.entries.first { it.name == "Animeko/z.bin" }
         val changed = tempDir.resolve("changed.bin").apply { writeBytes(randomBytes(70_000, 3)) }
         PackageZipWriter(tempDir.resolve("rejected.zip").outputStream()).use { writer ->
             assertFailsWith<IllegalStateException> { writer.writeLocalEntry(entry, changed) }
@@ -94,7 +94,7 @@ class PackageZipWriterTest {
 
     @Test
     fun `raw entry with the wrong number of bytes is rejected`() = runTest {
-        val entry = manifest.entries.first { it.name == "Ani/app/x.bin" }
+        val entry = manifest.entries.first { it.name == "Animeko/app/x.bin" }
         PackageZipWriter(tempDir.resolve("short.zip").outputStream()).use { writer ->
             assertFailsWith<IllegalStateException> {
                 writer.writeRawEntry(entry) { it.write(rawData(entry), 0, 10) }
@@ -105,7 +105,7 @@ class PackageZipWriterTest {
     @Test
     fun `stored entry is written without compression`() = runTest {
         val output = tempDir.resolve("stored.zip")
-        val entry = manifest.entries.first { it.name == "Ani/app/y.txt" }
+        val entry = manifest.entries.first { it.name == "Animeko/app/y.txt" }
         assertEquals(ZipEntry.STORED, entry.method)
         PackageZipWriter(output.outputStream()).use { writer ->
             writer.writeLocalEntry(entry, localFile(entry.name))

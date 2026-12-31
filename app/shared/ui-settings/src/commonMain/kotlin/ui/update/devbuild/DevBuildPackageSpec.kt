@@ -129,7 +129,7 @@ enum class DevBuildPackageKind(
     val supportsAutomaticInstall: Boolean,
 ) {
     /**
-     * 与 Release 的 zip 发布包格式相同: Windows 里是 `Ani/` 目录, macOS 里是 `Ani.app`.
+     * 与 Release 的 zip 发布包格式相同: Windows 里是 `Animeko/` 目录, macOS 里是 `Animeko.app`.
      */
     DESKTOP_ZIP(packageExtension = "zip", supportsAutomaticInstall = true),
 

@@ -93,19 +93,19 @@
     <string name="settings_debug_metered_network">Metered network information</string>
     <string name="settings_debug_others">Others</string>
     <string name="settings_debug_get_bangumi_token">Obtain Bangumi access token</string>
-    <string name="settings_debug_get_ani_token">Obtain Ani access token</string>
+    <string name="settings_debug_get_ani_token">Obtain Animeko access token</string>
     <string name="settings_debug_copied">Copied: %1$s</string>
     <string name="settings_debug_install_package">Installer package</string>
     <string name="settings_debug_install_package_on_drop">Drop installer package to install</string>
-    <string name="settings_debug_install_package_on_drop_description">Drop an installer package (%1$s) onto the Ani window to install it and restart after confirmation. Useful for trying out a test build</string>
+    <string name="settings_debug_install_package_on_drop_description">Drop an installer package (%1$s) onto the Animeko window to install it and restart after confirmation. Useful for trying out a test build</string>
     <string name="settings_debug_install_package_confirm_title">Install this version?</string>
-    <string name="settings_debug_install_package_confirm_message">Ani will quit immediately, replace the current version with this package and restart automatically. Your settings and data are not affected, and the package is not deleted.</string>
+    <string name="settings_debug_install_package_confirm_message">Animeko will quit immediately, replace the current version with this package and restart automatically. Your settings and data are not affected, and the package is not deleted.</string>
     <string name="settings_debug_install_package_confirm">Install and restart</string>
     <string name="settings_debug_install_package_cancel">Cancel</string>
     <string name="settings_debug_install_package_unsupported">Unsupported installer package. Supported formats: %1$s</string>
     <string name="settings_debug_install_package_drop_title">Release to install</string>
     <string name="settings_debug_install_package_drop_unknown_name">Installer package</string>
-    <string name="settings_debug_install_package_drop_meta">Ani will quit, replace the current %1$s and restart automatically</string>
+    <string name="settings_debug_install_package_drop_meta">Animeko will quit, replace the current %1$s and restart automatically</string>
     <string name="settings_debug_install_package_drop_supported_hint">%1$s packages</string>
     <string name="settings_debug_install_package_drop_badge">Developer feature · Drop installer package to install</string>
     <string name="settings_debug_install_package_confirm_new_version">New version</string>
@@ -163,7 +163,7 @@
     <string name="settings_debug_dev_builds_comparing_installed">Comparing with installed files…</string>
     <string name="settings_debug_dev_builds_installing">Installing…</string>
     <string name="settings_debug_dev_builds_confirm_title">Install this commit?</string>
-    <string name="settings_debug_dev_builds_confirm_message_desktop">%1$s (%2$s) will be downloaded. Ani will then quit, replace the current version with it and restart automatically. Your settings and data are not affected.</string>
+    <string name="settings_debug_dev_builds_confirm_message_desktop">%1$s (%2$s) will be downloaded. Animeko will then quit, replace the current version with it and restart automatically. Your settings and data are not affected.</string>
     <string name="settings_debug_dev_builds_confirm_message_android">%1$s (%2$s) will be downloaded, then the system installer opens. The APK is signed with the release key and cannot be installed over a debug build.</string>
     <string name="settings_debug_dev_builds_confirm_message_manual">%1$s (%2$s) will be downloaded. Replace the current AppImage with it manually afterwards.</string>
     <string name="settings_debug_dev_builds_confirm_install">Download and install</string>
@@ -198,7 +198,7 @@
     <string name="settings_help_telegram">Telegram</string>
     <string name="settings_help_github">GitHub</string>
     <string name="settings_help_feedback">Send feedback</string>
-    <string name="settings_help_website">Ani official website</string>
+    <string name="settings_help_website">Animeko official website</string>
     <string name="settings_about_version">Version</string>
     <string name="settings_about_release_notes">Release notes</string>
     <string name="settings_about_website">Website</string>
@@ -319,7 +319,7 @@
     <string name="settings_mediasource_selector_episodes_supporting">CSS selector expression. Expected to return some elements, each of which will have its text used as the episode name.\nIf the element is &lt;a&gt;, its href will be read as the episode link by default. Alternatively, you can configure the following settings to extract the link in a different way.\nIf the element is not &lt;a&gt;, you’ll need to configure the following settings to extract the link.</string>
     <string name="settings_mediasource_selector_episode_links_label">Extract the episode links (optional)</string>
     <string name="settings_mediasource_selector_episode_links_supporting">An optional CSS selector expression. If the previously extracted episode elements are not &lt;a&gt;, you’ll need to configure this to extract the link.</string>
-    <string name="settings_mediasource_selector_unsupported_format">This version does not support the configuration type: %1$s\n\nIt might be due to importing a config edited in a newer version.\nUpdate Ani or switch to another config type.</string>
+    <string name="settings_mediasource_selector_unsupported_format">This version does not support the configuration type: %1$s\n\nIt might be due to importing a config edited in a newer version.\nUpdate Animeko or switch to another config type.</string>
     <string name="settings_mediasource_test_keyword">Keyword</string>
     <string name="settings_mediasource_test_random">Random</string>
     <string name="settings_mediasource_test_episode_sort">Episode number</string>
@@ -539,7 +539,7 @@
     <string name="settings_mediasource_cancel">Cancel</string>
     <string name="settings_mediasource_clipboard_empty">Clipboard is empty</string>
     <string name="settings_mediasource_multiple_configs">The clipboard content contains multiple data source configurations, the current import function only supports a single configuration</string>
-    <string name="settings_mediasource_invalid_content">The clipboard content is invalid. Please check the data source type (Selector or RSS) and the Ani version used for export</string>
+    <string name="settings_mediasource_invalid_content">The clipboard content is invalid. Please check the data source type (Selector or RSS) and the Animeko version used for export</string>
     <string name="settings_mediasource_unsupported_factory">The data source type is not supported, please upgrade the software</string>
     <string name="settings_mediasource_unsupported_version">The data source version is not supported, please upgrade the software</string>
     <string name="settings_mediasource_close">Close</string>
@@ -803,7 +803,7 @@
     <string name="login_other_methods">Other sign-in methods</string>
 
     <!-- OAuth -->
-    <string name="oauth_bangumi_description">Authorize your Bangumi account to sync your watch history to Bangumi or sign in to Ani more conveniently.</string>
+    <string name="oauth_bangumi_description">Authorize your Bangumi account to sync your watch history to Bangumi or sign in to Animeko more conveniently.</string>
     <string name="oauth_authorize_title">Authorize %1$s Sign-In</string>
     <string name="oauth_bind_account">Bind %1$s Account</string>
     <string name="oauth_sign_in_or_sign_up">Sign In / Sign Up</string>
@@ -818,7 +818,7 @@
     <string name="oauth_bangumi_help_cant_receive_email">I can’t receive the email verification code</string>
     <string name="oauth_bangumi_help_activation_failed">Account activation keeps failing during registration</string>
     <string name="oauth_bangumi_help_others">Other issues</string>
-    <string name="oauth_bangumi_help_bangumi_desc_content">Bangumi is a Chinese ACGN community website for sharing and discussion.\nBangumi provides anime indexes, collections, and watch progress tracking. Ani can sync your watch history to Bangumi.</string>
+    <string name="oauth_bangumi_help_bangumi_desc_content">Bangumi is a Chinese ACGN community website for sharing and discussion.\nBangumi provides anime indexes, collections, and watch progress tracking. Animeko can sync your watch history to Bangumi.</string>
     <string name="oauth_bangumi_help_website_blocked_content">Change your default browser in system settings. Google Chrome, Microsoft Edge, and Mozilla Firefox are recommended.</string>
     <string name="oauth_bangumi_help_register_choose_content">Choose the option for managing ACG collections and watch progress, then sharing and discussing them.</string>
     <string name="oauth_bangumi_help_wrong_captcha_content">If there is no captcha input box, try clicking the password box a few more times. If you entered the captcha incorrectly, refresh the page before signing in again.</string>
@@ -1717,7 +1717,7 @@
     <string name="settings_watch_together_description">Join a room and keep playback synchronized with friends</string>
     <string name="watch_together_bubble">Watch Together</string>
     <string name="watch_together_login_required">Sign in to use Watch Together</string>
-    <string name="watch_together_login_description">Rooms use your Ani account to identify members and keep your session secure.</string>
+    <string name="watch_together_login_description">Rooms use your Animeko account to identify members and keep your session secure.</string>
     <string name="watch_together_login">Sign in</string>
     <string name="watch_together_room_name">Room name</string>
     <string name="watch_together_password">Password</string>
@@ -1967,7 +1967,7 @@
     <string name="settings_mediasource_jsonapi_play_copy">Copy</string>
     <string name="bilibili_import_title">Import from Bilibili</string>
     <string name="bilibili_import_settings_description">Import your followed anime and watch progress from Bilibili</string>
-    <string name="bilibili_import_intro">Log in to Bilibili by scanning a QR code. Ani reads your followed anime, matches them to Bangumi subjects, and shows the changes before importing anything. Collections are only added or moved forward, never moved back. The Bilibili login is used for this import only and is not saved.</string>
+    <string name="bilibili_import_intro">Log in to Bilibili by scanning a QR code. Animeko reads your followed anime, matches them to Bangumi subjects, and shows the changes before importing anything. Collections are only added or moved forward, never moved back. The Bilibili login is used for this import only and is not saved.</string>
     <string name="bilibili_import_limitations">Only anime listed in bangumi-data can be matched. Progress “watched up to episode N” marks the episodes before N as watched.</string>
     <string name="bilibili_import_start">Scan to log in</string>
     <string name="bilibili_import_qr_content_description">Bilibili login QR code</string>

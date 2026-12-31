@@ -18,7 +18,7 @@ import kotlin.test.assertEquals
 class WindowsUpdaterCommandTest {
     private val tempDir: File = Files.createTempDirectory("windows-updater-command-test").toFile()
     private val updater = tempDir.resolve("ani_update.exe")
-    private val appDir = tempDir.resolve("Ani").apply { mkdirs() }
+    private val appDir = tempDir.resolve("Animeko").apply { mkdirs() }
 
     @Test
     fun `staged directory is installed with --staging`() {
