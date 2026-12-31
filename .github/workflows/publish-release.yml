@@ -18,11 +18,11 @@ on:
       tag:
         description: 'Release tag. It must not start with "v": those tags start release.yml'
         required: true
-        default: 'en-ar-1.1'
+        default: 'en-ar-1.2'
       title:
         description: 'Release title'
         required: true
-        default: 'Animeko English + Arabic 1.1'
+        default: 'Animeko English + Arabic 1.2'
       run_id:
         description: 'Build run ID. Empty: the latest successful Build on main'
         required: false
