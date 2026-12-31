@@ -47,6 +47,7 @@ import me.him188.ani.app.data.models.subject.SubjectInfo
 import me.him188.ani.app.data.models.subject.SubjectSeriesInfo
 import me.him188.ani.app.data.models.subject.nameCnOrName
 import me.him188.ani.app.data.repository.RepositoryAuthorizationException
+import me.him188.ani.app.data.repository.RepositoryContentRestrictedException
 import me.him188.ani.app.data.repository.RepositoryException
 import me.him188.ani.app.data.repository.RepositoryNetworkException
 import me.him188.ani.app.data.repository.RepositoryRateLimitedException
@@ -365,6 +366,7 @@ class MediaSourceMediaFetcher(
                             logger.warn { "Failed to fetch media from ${sourceInfo.displayName} due to service unavailable" }
                         }
 
+                        is RepositoryContentRestrictedException,
                         is RepositoryUnknownException -> {
                             logger.error(exception) { "Failed to fetch media from ${sourceInfo.displayName} due to unknown error" }
                         }

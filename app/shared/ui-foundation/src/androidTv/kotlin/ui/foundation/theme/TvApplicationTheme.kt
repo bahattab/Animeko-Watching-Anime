@@ -16,6 +16,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import java.util.Locale
 
 /** Applies TV appearance to Compose resources and native input widgets without replacing the page. */
@@ -39,6 +41,8 @@ fun TvApplicationTheme(seedColor: Color, languageTag: String?, content: @Composa
     CompositionLocalProvider(
         LocalConfiguration provides configuration,
         LocalContext provides localizedContext,
+        // TV 界面的焦点移动按遥控器的物理左右键编写, 布局固定为从左到右. 阿拉伯语文字仍按自身方向排版.
+        LocalLayoutDirection provides LayoutDirection.Ltr,
     ) {
         AniTvTheme(seedColor, content)
     }

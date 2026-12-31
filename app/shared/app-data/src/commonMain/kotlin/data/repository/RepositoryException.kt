@@ -101,6 +101,12 @@ class RepositoryRequestError(
     cause: Throwable? = null,
 ) : RepositoryException(message, cause)
 
+/**
+ * 条目是成人内容, 不允许展示或播放.
+ */
+class RepositoryContentRestrictedException(message: String? = null, cause: Throwable? = null) :
+    RepositoryException(message, cause)
+
 class RepositoryUnknownException(throwable: Throwable) : RepositoryException(null, cause = throwable)
 
 val PagingSource.LoadResult.Error<*, *>.repositoryException: RepositoryException?
@@ -114,6 +120,7 @@ fun RepositoryException.shouldRetry() = when (this) {
     is RepositoryServiceUnavailableException -> false
     is RepositoryUnknownException -> false
     is RepositoryRequestError -> false
+    is RepositoryContentRestrictedException -> false
 }
 
 fun RepositoryException.Companion.shouldRetry(throwable: Throwable): Boolean {

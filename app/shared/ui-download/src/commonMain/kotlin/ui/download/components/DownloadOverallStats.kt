@@ -22,7 +22,6 @@ import androidx.compose.material.icons.rounded.Upload
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
@@ -32,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import me.him188.ani.app.domain.media.cache.engine.MediaStats
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.cache_total_download
 import me.him188.ani.app.ui.lang.cache_total_upload

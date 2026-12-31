@@ -61,6 +61,16 @@ class TvArchitectureTest {
         "me.him188.ani.app.ui.watchtogether.watchTogetherStatusText",
         // Shared resources and locale-dependent text mappings contain no phone layouts.
         "me.him188.ani.app.ui.lang.",
+        "me.him188.ani.app.ui.subject.renderSubjectTag",
+        "me.him188.ani.app.ui.subject.renderPersonPosition",
+        "me.him188.ani.app.ui.subject.renderPersonWorkRoles",
+        "me.him188.ani.app.ui.subject.renderCharacterRole",
+        // Text and content translation wrap the platform components without any layout.
+        "me.him188.ani.app.ui.foundation.text.Text",
+        "me.him188.ani.app.ui.foundation.text.LocalContentTranslator",
+        "me.him188.ani.app.ui.foundation.text.rememberContentTranslator",
+        "me.him188.ani.app.ui.foundation.text.rememberTextDirection",
+        "me.him188.ani.app.ui.foundation.text.translateContent",
         "me.him188.ani.app.ui.rating.RateRequest",
         // Platform-neutral star glyphs and score descriptions, without the phone rating editor.
         "me.him188.ani.app.ui.rating.FiveRatingStars",

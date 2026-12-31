@@ -12,7 +12,6 @@ package me.him188.ani.app.ui.exploration.search
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
@@ -20,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewLightDark
-import me.him188.ani.app.data.models.preference.NsfwMode
 import me.him188.ani.app.data.models.subject.CanonicalTagKind
 import me.him188.ani.app.data.models.subject.RatingCounts
 import me.him188.ani.app.data.models.subject.RatingInfo
@@ -36,12 +34,14 @@ import me.him188.ani.app.ui.foundation.LocalSubjectAppearanceSettings
 import me.him188.ani.app.ui.foundation.ProvideCompositionLocalsForPreview
 import me.him188.ani.app.ui.foundation.layout.currentWindowAdaptiveInfo1
 import me.him188.ani.app.ui.foundation.layout.paneVerticalPadding
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.exploration_search_staff_prefix
 import me.him188.ani.app.ui.lang.subject_airing_total_episodes_completed
 import me.him188.ani.app.ui.lang.subject_airing_total_episodes_scheduled
 import me.him188.ani.app.ui.rating.RatingText
 import me.him188.ani.app.ui.subject.getSubjectSeasonText
+import me.him188.ani.app.ui.subject.getSubjectTagText
 import me.him188.ani.utils.platform.annotations.TestOnly
 import org.jetbrains.compose.resources.getString
 
@@ -54,11 +54,6 @@ class SubjectPreviewItemInfo(
     val staff: String?,
     val actors: String?,
     val rating: RatingInfo,
-    val nsfw: Boolean,
-    /**
-     * 此条目的 NSFW 显示状态
-     */
-    val nsfwMode: NsfwMode,
     /**
      * 隐藏此条目. 用于 workaround bangumi 搜出来不满足条件的条目
      */
@@ -67,13 +62,9 @@ class SubjectPreviewItemInfo(
     val originalTitle: String = title,
 ) {
     companion object {
-        /**
-         * @param nsfwModeSettings 用户设置的 NSFW 显示模式
-         */
         suspend fun compute(
             subjectInfo: SubjectInfo,
             mainEpisodeCount: Int,
-            nsfwModeSettings: NsfwMode,
             relatedPersonList: List<LightRelatedPersonInfo>?,
             characters: List<LightRelatedCharacterInfo>?,
             roleSet: RoleSet = RoleSet.Default,
@@ -99,11 +90,10 @@ class SubjectPreviewItemInfo(
                     .apply { sortByDescending { it.count } }
                     .asSequence()
 
-                append(
-                    (sourceTag + genreTags)
-                        .take(3)
-                        .joinToString(" / ") { it.name },
-                )
+                (sourceTag + genreTags).take(3).forEachIndexed { index, tag ->
+                    if (index != 0) append(" / ")
+                    append(getSubjectTagText(tag.name))
+                }
             }
             val staff = relatedPersonList?.let {
                 val persons = relatedPersonList.asSequence()
@@ -153,9 +143,7 @@ class SubjectPreviewItemInfo(
                 staff,
                 actors,
                 rating = subjectInfo.ratingInfo,
-                nsfw = subjectInfo.nsfw,
-                nsfwMode = if (subjectInfo.nsfw) nsfwModeSettings else NsfwMode.DISPLAY,
-                hide = hide,
+                hide = hide || subjectInfo.nsfw,
                 originalTitle = subjectInfo.nameOrNameCn,
             )
         }
@@ -194,8 +182,6 @@ internal val TestSubjectPreviewItemInfos
                 count = RatingCounts.Zero,
                 score = "6.7",
             ),
-            nsfw = false,
-            nsfwMode = NsfwMode.DISPLAY,
         ),
         SubjectPreviewItemInfo(
             subjectId = 2,
@@ -210,8 +196,6 @@ internal val TestSubjectPreviewItemInfos
                 count = RatingCounts.Zero,
                 score = "6.7",
             ),
-            nsfw = true,
-            nsfwMode = NsfwMode.BLUR,
         ),
     )
 

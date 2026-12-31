@@ -12,6 +12,7 @@ package me.him188.ani.app.data.repository.subject
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
@@ -37,6 +38,7 @@ import me.him188.ani.app.data.persistent.database.entity.PersonEntity
 import me.him188.ani.app.data.persistent.database.entity.SubjectCharacterRelationEntity
 import me.him188.ani.app.data.persistent.database.entity.SubjectPersonRelationEntity
 import me.him188.ani.app.data.repository.Repository
+import me.him188.ani.app.data.repository.RepositoryContentRestrictedException
 import me.him188.ani.app.data.repository.RepositoryServiceUnavailableException
 import me.him188.ani.utils.platform.collections.mapToIntArray
 import me.him188.ani.utils.platform.currentTimeMillis
@@ -99,9 +101,11 @@ class DefaultSubjectRelationsRepository(
                 combine(
                     list.map { relatedSubjectId ->
                         subjectCollectionRepository.subjectCollectionFlow(relatedSubjectId)
+                            .map<SubjectCollectionInfo, SubjectCollectionInfo?> { it }
+                            .catch { e -> if (e is RepositoryContentRestrictedException) emit(null) else throw e }
                     },
                 ) {
-                    it.toList()
+                    it.filterNotNull()
                 }
             }.flowOn(defaultDispatcher)
     }

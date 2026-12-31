@@ -14,14 +14,12 @@ import androidx.paging.LoadStates
 import androidx.paging.PagingData
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.*
-import me.him188.ani.app.data.models.preference.NsfwMode
 import me.him188.ani.app.data.models.subject.*
 import me.him188.ani.app.data.repository.Repository
 import me.him188.ani.app.data.repository.RepositoryException
 import me.him188.ani.app.data.repository.RepositoryUnknownException
 import me.him188.ani.app.data.repository.episode.AnimeScheduleRepository
 import me.him188.ani.app.data.repository.episode.EpisodeCollectionRepository
-import me.him188.ani.app.data.repository.user.SettingsRepository
 import me.him188.ani.app.domain.session.SessionStateProvider
 import me.him188.ani.app.domain.session.restartOnNewLogin
 import me.him188.ani.datasources.api.PackedDate
@@ -42,11 +40,8 @@ class FollowedSubjectsRepository(
 //    private val subjectProgressRepository: EpisodeProgressRepository,
 //    private val subjectCollectionDao: SubjectCollectionDao,
     private val sessionManager: SessionStateProvider,
-    settingsRepository: SettingsRepository,
     defaultDispatcher: CoroutineContext = Dispatchers.Default,
 ) : Repository(defaultDispatcher) {
-    private val nsfwModeSettingsFlow = settingsRepository.uiSettings.flow.map { it.searchSettings.nsfwMode }
-
     private fun followedSubjectsFlow(
         updatePeriod: Duration = 1.hours,
     ): Flow<List<FollowedSubjectInfo>> {
@@ -114,7 +109,7 @@ class FollowedSubjectsRepository(
         },
     ) { array ->
         array.toList()
-    }.combine(nsfwModeSettingsFlow) { epInfoLists, nsfwMode ->
+    }.map { epInfoLists ->
         subjectCollectionInfoList.asSequence().zip(epInfoLists.asSequence()) { subjectCollectionInfo, episodes ->
             // 计算每个条目的播放进度
             FollowedSubjectInfo(
@@ -130,9 +125,6 @@ class FollowedSubjectsRepository(
                     now,
                     subjectCollectionInfo.recurrence,
                 ),
-                nsfwMode =
-                    if (subjectCollectionInfo.subjectInfo.nsfw) nsfwMode
-                    else NsfwMode.DISPLAY,
             )
         }.toList()
     }.flowOn(defaultDispatcher)

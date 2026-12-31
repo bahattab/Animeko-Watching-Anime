@@ -19,7 +19,6 @@ import androidx.compose.material3.SliderColors
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.SliderDefaults.TickSize
 import androidx.compose.material3.SliderState
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -31,6 +30,7 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import me.him188.ani.app.ui.foundation.SliderValueIndicator
 import me.him188.ani.app.ui.foundation.rememberHoverExitFilteredInteractionSource
+import me.him188.ani.app.ui.foundation.text.Text
 
 
 @SettingsDsl

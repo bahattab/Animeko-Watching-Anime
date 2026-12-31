@@ -37,6 +37,7 @@ import kotlin.coroutines.CoroutineContext
 class SubjectRelationGraphRepository(
     private val subjectApi: ApiInvoker<SubjectsAniApi>,
     private val subjectCollectionDao: SubjectCollectionDao,
+    private val restrictedSubjectIds: RestrictedSubjectIds,
     defaultDispatcher: CoroutineContext = Dispatchers.Default,
 ) : Repository(defaultDispatcher) {
     /**
@@ -50,7 +51,7 @@ class SubjectRelationGraphRepository(
             subjectApi { getSubjectRelationGraph(subjectId.toLong()).body() }
         } catch (e: Exception) {
             throw RepositoryException.wrapOrThrowCancellation(e)
-        }
+        }.withoutSubjects(restrictedSubjectIds.get())
         // 本地记录消失说明用户在此期间取消了收藏, 此时不能回退到服务器在请求时返回的状态
         val seenLocally = mutableSetOf<Int>()
         emitAll(
@@ -63,6 +64,8 @@ class SubjectRelationGraphRepository(
         )
     }.flowOn(defaultDispatcher)
 }
+
+private fun AniSubjectRelationGraph.withoutSubjects(ids: Set<Int>) = copy(nodes = nodes.filter { it.id.toInt() !in ids })
 
 /**
  * @param collectionTypes 覆盖服务器返回的收藏状态. 不在其中的条目使用服务器返回的.

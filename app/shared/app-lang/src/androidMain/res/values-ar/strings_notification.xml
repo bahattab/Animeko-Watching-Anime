@@ -1,0 +1,91 @@
+<resources>
+    <string name="notification_title">الإشعارات</string>
+    <string name="notification_mark_all_read">تعليم الكل كمقروء</string>
+    <string name="notification_settings">إعدادات الإشعارات</string>
+    <string name="notification_unread">غير مقروء</string>
+    <string name="notification_has_unread">إشعارات غير مقروءة</string>
+    <string name="notification_unread_count">غير المقروءة: %1$d</string>
+    <string name="notification_empty">لا توجد إشعارات بعد</string>
+    <string name="notification_empty_supporting">ستظهر هنا نتائج بلاغاتك وتنبيهات الحساب</string>
+    <string name="notification_interaction_empty">لا توجد تفاعلات بعد</string>
+    <string name="notification_interaction_empty_supporting">ستظهر هنا الردود والإشارات والتفاعلات مع تعليقاتك</string>
+    <string name="notification_detail_placeholder">اختر إشعارًا لعرض تفاصيله</string>
+    <string name="notification_not_found">هذا الإشعار غير موجود</string>
+    <string name="notification_group_notice">التنبيهات</string>
+    <string name="notification_group_interaction">التفاعلات</string>
+    <string name="notification_view_details">عرض التفاصيل</string>
+    <string name="notification_update_hint">قد لا يتمكن هذا الإصدار من عرض الإشعار كاملًا. حدّث Animeko لعرضه بالكامل.</string>
+    <string name="notification_check_update">التحقق من التحديثات</string>
+    <string name="notification_update_banner">تحتاج بعض الإشعارات إلى إصدار أحدث لعرضها كاملة</string>
+    <string name="notification_update_banner_action">تحديث</string>
+
+    <string name="notification_time_just_now">الآن</string>
+    <string name="notification_time_minutes_ago">قبل %1$s د</string>
+    <string name="notification_time_hours_ago">قبل %1$s س</string>
+    <string name="notification_time_yesterday">أمس</string>
+    <string name="notification_time_month_day">%3$s/%2$s</string>
+    <string name="notification_time_date">%3$s/%2$s/%1$s</string>
+    <string name="notification_time_detail_month_day_time">%3$s/%2$s، %5$s</string>
+    <string name="notification_time_detail_date_time">%3$s/%2$s/%1$s، %5$s</string>
+
+    <string name="notification_announcement_overline">إعلان</string>
+    <string name="notification_announcements_title">الإعلانات</string>
+    <string name="notification_announcements_empty">لا توجد إعلانات بعد</string>
+    <string name="notification_announcements_empty_supporting">ستظهر هنا إشعارات الصيانة والإصدارات الجديدة والإعلانات الأخرى</string>
+    <string name="notification_announcement_detail_title">إعلان</string>
+    <string name="notification_announcement_detail_placeholder">اختر إعلانًا لعرض تفاصيله</string>
+    <string name="notification_announcement_not_found">هذا الإعلان غير موجود أو أُزيل</string>
+    <string name="notification_announcement_pinned">مثبّت</string>
+    <string name="notification_announcement_tag_general">إعلان</string>
+    <string name="notification_announcement_tag_maintenance">صيانة</string>
+    <string name="notification_announcement_tag_release">إصدار جديد</string>
+    <string name="notification_announcement_tag_community">المجتمع</string>
+
+    <string name="notification_report_result_row_title">تمت معالجة تعليق أبلغت عنه</string>
+    <string name="notification_report_result_detail_title">نتيجة البلاغ</string>
+    <string name="notification_report_result_upheld">تم قبول البلاغ</string>
+    <string name="notification_report_result_description_removed">بعد المراجعة، تبيّن أن هذا التعليق يخالف قواعد المجتمع وقد أُزيل. شكرًا لبلاغك.</string>
+    <string name="notification_report_result_description_handled">بعد المراجعة، تبيّن أن هذا التعليق يخالف قواعد المجتمع واتُّخذ إجراء بشأنه. شكرًا لبلاغك.</string>
+    <string name="notification_report_reason">السبب</string>
+    <string name="notification_report_target">المحتوى المُبلَّغ عنه</string>
+    <string name="notification_report_reported_at">وقت الإبلاغ</string>
+    <string name="notification_report_handled_at">وقت المعالجة</string>
+    <string name="notification_report_outcome">النتيجة</string>
+    <string name="notification_report_outcome_removed">أُزيل التعليق</string>
+    <string name="notification_report_outcome_handled">اتُّخذ إجراء</string>
+    <string name="notification_report_snapshot_title">التعليق المُبلَّغ عنه (كما كان عند الإبلاغ)</string>
+    <string name="notification_report_snapshot_footnote">قد يكون صاحب التعليق عدّله أو حذفه منذ ذلك الحين. تستند المراجعة إلى النسخة المحفوظة وقت الإبلاغ. %1$s</string>
+    <string name="notification_report_privacy_footnote">لن يُخبَر صاحب التعليق بهوية المبلِّغ.</string>
+    <string name="notification_report_target_episode_comment">تعليق على حلقة</string>
+    <string name="notification_report_target_subject_review">مراجعة أنمي</string>
+    <string name="notification_report_target_person_comment">تعليق على شخص</string>
+    <string name="notification_report_target_character_comment">تعليق على شخصية</string>
+    <string name="notification_report_target_comment">التعليق</string>
+    <string name="notification_go_to_episode">الانتقال إلى الحلقة</string>
+    <string name="notification_go_to_subject">الانتقال إلى الأنمي</string>
+    <string name="notification_go_to_person">الانتقال إلى الشخص</string>
+    <string name="notification_go_to_character">الانتقال إلى الشخصية</string>
+    <string name="notification_go_to_comment">الانتقال إلى التعليق</string>
+
+    <string name="notification_comment_reply_row_title">ردّ %1$s على تعليقك</string>
+    <string name="notification_comment_reply_detail_title">رد على تعليقك</string>
+
+    <string name="notification_account_third_party_unbound">تم إلغاء ربط حساب %1$s</string>
+    <string name="notification_account_third_party_unbound_generic">تم إلغاء ربط حساب خارجي</string>
+    <string name="notification_account_third_party_unbound_supporting">استُخدم لتسجيل الدخول إلى حساب Animeko آخر</string>
+
+    <string name="notification_system_detail_title">رسالة النظام</string>
+    <string name="notification_system_bangumi_expired">انتهت صلاحية إذن Bangumi</string>
+    <string name="notification_system_bangumi_expired_supporting">توقفت مزامنة تقدم المشاهدة، وستُستأنف بعد إعادة منح الإذن.</string>
+    <string name="notification_system_bangumi_reauthorize">إعادة منح الإذن</string>
+
+    <string name="notification_settings_group_system">النظام</string>
+    <string name="notification_settings_system_group_description">عند التعطيل، تُخفى تلك الإشعارات على هذا الجهاز ولا تُحتسب غير مقروءة.</string>
+    <string name="notification_settings_report_result_item">صدور نتيجة لتعليق أبلغت عنه</string>
+    <string name="notification_settings_account_security_item">وجود تنبيه أمني في حسابك</string>
+    <string name="notification_settings_group_interaction">التفاعل</string>
+    <string name="notification_settings_comment_reply_item">رد أحدهم على تعليقك</string>
+    <string name="notification_settings_group_announcements">الإعلانات</string>
+    <string name="notification_settings_announcement_item">تلقي إعلان جديد</string>
+    <string name="notification_settings_announcement_description">عند التعطيل، لن تُظهر الإعلانات الجديدة نقطة على صورتك الرمزية.</string>
+</resources>

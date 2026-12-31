@@ -72,15 +72,36 @@ class TrendingRankingPagingSourceTest {
         assertIs<PagingSource.LoadResult.Error<Int, TrendingRankingItemInfo>>(server.source.load(refresh(30)))
     }
 
+    @Test
+    fun `trending carousel excludes nsfw and known restricted subjects`() = runTest {
+        val server = Server(total = 5, nsfwRanks = setOf(2))
+        val repository = TrendsRepository(server.api, { setOf(8504) }, EmptyCoroutineContext)
+
+        assertEquals(listOf(8501, 8503, 8505), repository.getTrendsInfo().subjects.map { it.bangumiId })
+    }
+
     /**
      * 排行共 [total] 个条目, 第 n 名的条目 id 为 8500 + n, 热度为 1001 - n.
      */
-    private class Server(private val total: Int, private val failing: Boolean = false) {
+    private class Server(
+        private val total: Int,
+        private val failing: Boolean = false,
+        private val nsfwRanks: Set<Int> = emptySet(),
+    ) {
         val requests = mutableListOf<Parameters>()
 
         private val engine = MockEngine { request ->
             requests += request.url.parameters
             if (failing) return@MockEngine respond("error", HttpStatusCode.InternalServerError)
+            if ("offset" !in request.url.parameters) {
+                // 热门条目接口, 没有成人标记
+                return@MockEngine respond(
+                    (1..total).joinToString(prefix = """{"trendingSubjects":[""", postfix = "]}") {
+                        """{"bangumiId":${8500 + it},"nameCn":"","imageLarge":""}"""
+                    },
+                    headers = headersOf("Content-Type", "application/json"),
+                )
+            }
             val offset = request.url.parameters["offset"]!!.toInt()
             val limit = request.url.parameters["limit"]!!.toInt()
             val ranks = (offset + 1..minOf(offset + limit, total))
@@ -89,7 +110,7 @@ class TrendingRankingPagingSourceTest {
                 headers = headersOf("Content-Type", "application/json"),
             )
         }
-        private val api = object : ApiInvoker<TrendsAniApi> {
+        val api = object : ApiInvoker<TrendsAniApi> {
             private val client = TrendsAniApi(baseUrl = "http://test", httpClientEngine = engine)
             override suspend fun <R> invoke(action: suspend TrendsAniApi.() -> R): R = action(client)
         }
@@ -100,7 +121,7 @@ class TrendingRankingPagingSourceTest {
             val id = 8500 + rank
             return """
                 {"trendingRank":$rank,"heat":${1001 - rank},"subject":{"id":$id,"name":"Subject $id",
-                "nameCn":"条目 $id","summary":"","imageLarge":"","nsfw":false,"airDate":"2026-10-01",
+                "nameCn":"条目 $id","summary":"","imageLarge":"","nsfw":${rank in nsfwRanks},"airDate":"2026-10-01",
                 "score":"7.5","rank":100,"ratingTotal":500,
                 "favorite":{"wish":0,"done":0,"doing":0,"onHold":0,"dropped":0},"tags":[],
                 "mainEpisodeCount":12,"lightRelatedPersonInfoList":[]}}

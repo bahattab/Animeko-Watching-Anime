@@ -48,6 +48,7 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.mapNotNull
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.shareIn
@@ -137,6 +138,7 @@ import me.him188.ani.app.domain.player.extension.SaveMediaPreferenceExtension
 import me.him188.ani.app.domain.player.extension.SwitchMediaOnPlayerErrorExtension
 import me.him188.ani.app.domain.player.extension.SwitchNextEpisodeExtension
 import me.him188.ani.app.domain.player.extension.WatchTogetherPlayerExtension
+import me.him188.ani.app.domain.translation.ContentTranslationService
 import me.him188.ani.app.navigation.CommentThreadTarget
 import me.him188.ani.app.platform.PermissionManager
 import me.him188.ani.app.ui.comment.UIComment
@@ -144,6 +146,8 @@ import me.him188.ani.app.ui.comment.thread.CommentThreadHost
 import me.him188.ani.app.ui.comment.thread.CommentThreadKey
 import me.him188.ani.app.ui.comment.thread.episodeCommentThreadState
 import me.him188.ani.app.ui.comment.thread.onCommentDeleted
+import me.him188.ani.app.ui.lang.Lang
+import me.him188.ani.app.ui.lang.episode_group_range
 import me.him188.ani.app.ui.subject.episode.analytics.PlayFlowManualBrowseListener
 import me.him188.ani.app.ui.subject.episode.analytics.PlayFlowMediaSelectorListener
 import me.him188.ani.app.ui.subject.episode.analytics.PlayFlowUserAction
@@ -247,6 +251,7 @@ import me.him188.ani.utils.logging.info
 import me.him188.ani.utils.logging.warn
 import me.him188.ani.utils.platform.annotations.TestOnly
 import me.him188.ani.utils.platform.currentPlatform
+import org.jetbrains.compose.resources.getString
 import org.koin.core.Koin
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
@@ -368,6 +373,7 @@ open class EpisodeViewModel(
     private val playbackAutomationGate: PlaybackAutomationGate by inject()
     private val manualBrowseMemoryRepository: ManualBrowseMemoryRepository by inject()
     private val permissionManager: PermissionManager by inject()
+    private val contentTranslationService: ContentTranslationService by inject()
     val playbackAutomationSuppressed get() = playbackAutomationGate.suppressed
 
     /** 平台交互状态对自动跳过的额外约束。 */
@@ -714,7 +720,7 @@ open class EpisodeViewModel(
             val startEp = groupIndex * 100 + 1
             val endEp = startEp + chunk.size - 1
             PaginatedGroup(
-                title = "第 $startEp-$endEp 话",
+                title = getString(Lang.episode_group_range, startEp, endEp),
                 items = chunk,
                 startIndex = startItemIndex,
                 groupIndex = groupIndex,
@@ -907,15 +913,38 @@ open class EpisodeViewModel(
         episodeDanmakuLoader.castDanmakuFlow(settingsRepository.danmakuConfig.flow)
 
     /**
+     * 弹幕加载后提前翻译整集, 这样弹幕出现时已有译文. 只在收集时工作, 不产生事件.
+     */
+    private val prefetchDanmakuTranslationFlow: Flow<Nothing> = flow {
+        combine(
+            episodeDanmakuLoader.displayFlow.map { it.timeline.items },
+            contentTranslationService.translator,
+            settingsRepository.danmakuEnabled.flow,
+        ) { items, translator, enabled ->
+            if (enabled && translator != null) translator to items else null
+        }.collectLatest { target ->
+            val (translator, items) = target ?: return@collectLatest
+            translator.prefetch(items.map { it.text })
+        }
+    }
+
+    /**
      * Danmaku event flow to be processed by UI DanmakuHost.
      */
     val uiDanmakuEventFlow = danmakuRepository.selfId.flatMapLatest { selfId ->
         fun createDanmakuPresentation(
             data: DanmakuInfo,
             selfId: String?,
-        ) = DanmakuPresentation(data, isSelf = selfId == data.senderId)
+        ): DanmakuPresentation {
+            // 尚未译好的弹幕显示原文
+            val translated = contentTranslationService.translator.value?.getCached(data.text)
+            return DanmakuPresentation(
+                if (translated == null) data else data.copy(content = data.content.copy(text = translated)),
+                isSelf = selfId == data.senderId,
+            )
+        }
 
-        episodeDanmakuLoader.danmakuEventFlow.mapNotNull { event ->
+        val events = episodeDanmakuLoader.danmakuEventFlow.mapNotNull { event ->
             when (event) {
                 is DanmakuEvent.Add -> {
                     val data = event.danmaku
@@ -939,6 +968,7 @@ open class EpisodeViewModel(
                 }
             }
         }
+        merge(events, prefetchDanmakuTranslationFlow)
     }.shareInBackground(
         started = SharingStarted.WhileSubscribed(5000), // Must be some time, because when switching full-screen (i.e. configuration change), UI may stop collect for some milliseconds.
         replay = 1,

@@ -50,7 +50,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
-import androidx.tv.material3.Text
+import me.him188.ani.tv.ui.foundation.text.Text
 
 @Composable
 fun TvOptionRow(

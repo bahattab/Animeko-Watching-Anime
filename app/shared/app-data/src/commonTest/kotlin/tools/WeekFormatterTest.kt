@@ -20,6 +20,17 @@ class WeekFormatterTest {
     private val fixedInstant = Instant.parse("2024-08-21T12:00:00Z") // 周三
     private val testTimeZone = TimeZone.of("Asia/Shanghai") // 上海时间为 "2024-08-21T20:00:00"
 
+    private val strings = WeekFormatterStrings(
+        today = "今天",
+        tomorrow = "明天",
+        dayAfterTomorrow = "后天",
+        weekdays = listOf("一", "二", "三", "四", "五", "六", "日"),
+        thisWeekday = "周%1\$s",
+        nextWeekday = "下周%1\$s",
+        monthDay = "%2\$s 月 %3\$s 日",
+        date = "%1\$s 年 %2\$s 月 %3\$s 日",
+    )
+
     // Helper function to create a fixed WeekFormatter for predictable testing
     private fun createFormatter(now: Instant): WeekFormatter {
         return WeekFormatter(getTimeNow = { now })
@@ -28,21 +39,21 @@ class WeekFormatterTest {
     @Test
     fun testFormatToday() {
         val formatter = createFormatter(fixedInstant)
-        val result = formatter.format(fixedInstant, testTimeZone)
+        val result = formatter.format(fixedInstant, strings, testTimeZone)
         assertEquals("今天", result)  // 2024-08-21 is a Wednesday (周三)
     }
 
     @Test
     fun testFormatTomorrow() {
         val formatter = createFormatter(fixedInstant)
-        val result = formatter.format(Instant.parse("2024-08-22T12:00:00Z"), testTimeZone)
+        val result = formatter.format(Instant.parse("2024-08-22T12:00:00Z"), strings, testTimeZone)
         assertEquals("明天", result)
     }
 
     @Test
     fun testFormatTomorrowLessThan24Hours() {
         val formatter = createFormatter(fixedInstant)
-        val result = formatter.format(Instant.parse("2024-08-22T01:00:00Z"), testTimeZone)
+        val result = formatter.format(Instant.parse("2024-08-22T01:00:00Z"), strings, testTimeZone)
         assertEquals("明天", result)
     }
 
@@ -50,7 +61,7 @@ class WeekFormatterTest {
     fun testFormatThisWeek() {
         val formatter = createFormatter(fixedInstant)
         val instance = Instant.parse("2024-08-24T12:00:00Z")  // 2024-08-24 is Saturday
-        val result = formatter.format(instance, testTimeZone)
+        val result = formatter.format(instance, strings, testTimeZone)
         assertEquals("周六", result)
     }
 
@@ -58,7 +69,7 @@ class WeekFormatterTest {
     fun testFormatNextWeek() {
         val formatter = createFormatter(fixedInstant)
         val instance = Instant.parse("2024-08-28T12:00:00Z")  // 2024-08-28 is next Wednesday
-        val result = formatter.format(instance, testTimeZone)
+        val result = formatter.format(instance, strings, testTimeZone)
         assertEquals("下周三", result)
     }
 
@@ -66,7 +77,7 @@ class WeekFormatterTest {
     fun testFormatDifferentYear() {
         val formatter = createFormatter(fixedInstant)
         val instance = Instant.parse("2023-12-25T12:00:00Z")  // A date in the previous year
-        val result = formatter.format(instance, testTimeZone)
+        val result = formatter.format(instance, strings, testTimeZone)
         assertEquals("2023 年 12 月 25 日", result)
     }
 
@@ -74,7 +85,7 @@ class WeekFormatterTest {
     fun testFormatDifferentMonthSameYear() {
         val formatter = createFormatter(fixedInstant)
         val instance = Instant.parse("2024-11-01T12:00:00Z")  // A date in a different month, same year
-        val result = formatter.format(instance, testTimeZone)
+        val result = formatter.format(instance, strings, testTimeZone)
         assertEquals("11 月 1 日", result)
     }
 
@@ -82,7 +93,7 @@ class WeekFormatterTest {
     fun testFormatFutureDateOutsideNextWeek() {
         val formatter = createFormatter(fixedInstant)
         val instance = Instant.parse("2024-09-15T12:00:00Z")  // Date beyond the next week
-        val result = formatter.format(instance, testTimeZone)
+        val result = formatter.format(instance, strings, testTimeZone)
         assertEquals("9 月 15 日", result)  // Since the year is the same as now
     }
 
@@ -90,7 +101,7 @@ class WeekFormatterTest {
     fun testFormatPastDate() {
         val formatter = createFormatter(fixedInstant)
         val instance = Instant.parse("2024-01-01T12:00:00Z")  // A past date in the same year
-        val result = formatter.format(instance, testTimeZone)
+        val result = formatter.format(instance, strings, testTimeZone)
         assertEquals("1 月 1 日", result)
     }
 
@@ -98,8 +109,16 @@ class WeekFormatterTest {
     fun testFormatNextWeekCrossingYearBoundary() {
         val formatter = createFormatter(Instant.parse("2023-12-29T12:00:00Z"))
         val instance = Instant.parse("2024-01-03T12:00:00Z")  // Date in the first week of the next year
-        val result = formatter.format(instance, testTimeZone)
+        val result = formatter.format(instance, strings, testTimeZone)
         assertEquals("下周三", result)
+    }
+
+    @Test
+    fun `format uses only placeholders referenced by the language`() {
+        val english = strings.copy(monthDay = "%4\$s %3\$s", date = "%4\$s %3\$s, %1\$s")
+        val formatter = createFormatter(fixedInstant)
+        assertEquals("Nov 1", formatter.format(Instant.parse("2024-11-01T12:00:00Z"), english, testTimeZone))
+        assertEquals("Dec 25, 2023", formatter.format(Instant.parse("2023-12-25T12:00:00Z"), english, testTimeZone))
     }
 
     // edge cases
@@ -126,7 +145,7 @@ Test for the Exact Transition Between This Week and Next Week: A date exactly on
     fun testFormatSundayThisWeek() {
         val formatter = createFormatter(fixedInstant)
         val instance = Instant.parse("2024-08-25T12:00:00Z")  // 2024-08-25 is Sunday
-        val result = formatter.format(instance, testTimeZone)
+        val result = formatter.format(instance, strings, testTimeZone)
         assertEquals("周日", result)
     }
 
@@ -134,7 +153,7 @@ Test for the Exact Transition Between This Week and Next Week: A date exactly on
     fun testFormatMondayNextWeek() {
         val formatter = createFormatter(fixedInstant)
         val instance = Instant.parse("2024-08-26T12:00:00Z")  // 2024-08-26 is next Monday
-        val result = formatter.format(instance, testTimeZone)
+        val result = formatter.format(instance, strings, testTimeZone)
         assertEquals("下周一", result)
     }
 
@@ -142,7 +161,7 @@ Test for the Exact Transition Between This Week and Next Week: A date exactly on
     fun testFormatEndOfYear() {
         val formatter = createFormatter(fixedInstant)
         val instance = Instant.parse("2024-12-31T12:00:00Z")
-        val result = formatter.format(instance, testTimeZone)
+        val result = formatter.format(instance, strings, testTimeZone)
         assertEquals("12 月 31 日", result)
     }
 
@@ -150,7 +169,7 @@ Test for the Exact Transition Between This Week and Next Week: A date exactly on
     fun testFormatStartOfYear() {
         val formatter = createFormatter(fixedInstant)
         val instance = Instant.parse("2024-01-01T12:00:00Z")
-        val result = formatter.format(instance, testTimeZone)
+        val result = formatter.format(instance, strings, testTimeZone)
         assertEquals("1 月 1 日", result)
     }
 
@@ -158,7 +177,7 @@ Test for the Exact Transition Between This Week and Next Week: A date exactly on
     fun testFormatWithDifferentTimeZone() {
         val formatter = createFormatter(fixedInstant)
         val instance = Instant.parse("2024-08-21T12:00:00Z")
-        val result = formatter.format(instance, TimeZone.of("America/New_York"))
+        val result = formatter.format(instance, strings, TimeZone.of("America/New_York"))
         assertEquals("今天", result)
     }
 }

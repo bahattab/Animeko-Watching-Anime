@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.window.core.layout.WindowSizeClass
 import me.him188.ani.app.ui.foundation.text.ProvideTextStyleContentColor
+import me.him188.ani.app.ui.foundation.text.Text as ContentText
 import me.him188.ani.app.ui.foundation.theme.LocalDarkOnSurface
 import me.him188.ani.app.ui.foundation.theme.appColorScheme
 
@@ -153,7 +154,7 @@ object CarouselItemDefaults {
         softWrap: Boolean = true,
         maxLines: Int = 1
     ) {
-        androidx.compose.material3.Text(
+        ContentText(
             value,
             softWrap = softWrap,
             maxLines = maxLines,

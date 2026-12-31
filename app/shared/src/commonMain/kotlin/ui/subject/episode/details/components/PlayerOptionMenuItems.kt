@@ -16,13 +16,13 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import me.him188.ani.app.ui.foundation.text.Text
 
 /**
  * 播放器选项菜单 (画质增强, 画面比例等) 的标题. 用小号次要色文字和分隔线与下面的选项区分开, 不可点击;

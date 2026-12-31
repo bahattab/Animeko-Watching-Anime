@@ -30,6 +30,12 @@ import me.him188.ani.app.data.repository.user.QrLoginRepository
 import me.him188.ani.app.data.repository.user.UserRepository
 import me.him188.ani.app.domain.session.auth.QrLoginPoller
 import me.him188.ani.app.domain.session.auth.QrLoginProgress
+import me.him188.ani.app.ui.lang.Lang
+import me.him188.ani.app.ui.lang.tv_login_error_code
+import me.him188.ani.app.ui.lang.tv_login_error_email_used
+import me.him188.ani.app.ui.lang.tv_login_error_rate_limited
+import me.him188.ani.app.ui.lang.tv_login_error_send
+import me.him188.ani.app.ui.lang.tv_login_error_sign_in
 import me.him188.ani.app.ui.login.EmailLoginViewModel
 import me.him188.ani.tv.ui.foundation.TvNavigationEvent
 import me.him188.ani.tv.ui.foundation.TvNavigationEvents
@@ -88,8 +94,8 @@ class TvLoginViewModel(
                 request(sending = false) {
                     when (submitEmailOtp(fields.value.otp)) {
                         is UserRepository.SendOtpResult.Success -> navigation.emit(TvNavigationEvent.LoggedIn)
-                        UserRepository.SendOtpResult.InvalidOtp -> fields.update { it.copy(error = "验证码不正确") }
-                        UserRepository.SendOtpResult.EmailAlreadyExist -> fields.update { it.copy(error = "邮箱已被占用") }
+                        UserRepository.SendOtpResult.InvalidOtp -> fields.update { it.copy(error = Lang.tv_login_error_code) }
+                        UserRepository.SendOtpResult.EmailAlreadyExist -> fields.update { it.copy(error = Lang.tv_login_error_email_used) }
                     }
                 }
             }
@@ -106,10 +112,10 @@ class TvLoginViewModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: RepositoryRateLimitedException) {
-                fields.update { it.copy(error = "发送太频繁, 请稍后再试") }
+                fields.update { it.copy(error = Lang.tv_login_error_rate_limited) }
             } catch (e: Exception) {
                 fields.update {
-                    it.copy(error = if (sending) "发送失败, 请检查邮箱地址与网络" else "登录失败, 请重试")
+                    it.copy(error = if (sending) Lang.tv_login_error_send else Lang.tv_login_error_sign_in)
                 }
             } finally {
                 fields.update { it.copy(busy = false) }

@@ -38,7 +38,6 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -65,7 +64,6 @@ import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemContentType
 import androidx.paging.compose.itemKey
 import kotlinx.coroutines.flow.collectLatest
-import me.him188.ani.app.data.models.preference.NsfwMode
 import me.him188.ani.app.domain.search.SearchSort
 import me.him188.ani.app.ui.foundation.IconButton
 import me.him188.ani.app.ui.foundation.animation.AniMotionScheme
@@ -77,7 +75,7 @@ import me.him188.ani.app.ui.foundation.interaction.keyboardPageToScroll
 import me.him188.ani.app.ui.foundation.layout.currentWindowAdaptiveInfo1
 import me.him188.ani.app.ui.foundation.layout.paneHorizontalPadding
 import me.him188.ani.app.ui.foundation.layout.paneVerticalPadding
-import me.him188.ani.app.ui.foundation.widgets.NsfwMask
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.foundation.widgets.SelectableDropdownMenuItem
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.exploration_search_results_shown
@@ -174,59 +172,50 @@ internal fun SearchResultColumn(
                 layoutParams.kind,
                 transitionSpec = aniMotionScheme.animatedContent.topLevel,
             ) { targetKind ->
-                var nsfwMaskState: NsfwMode by rememberSaveable(info?.title) {
-                    mutableStateOf(info?.nsfwMode ?: NsfwMode.DISPLAY)
-                }
-                NsfwMask(
-                    mode = nsfwMaskState,
-                    onTemporarilyDisplay = { nsfwMaskState = NsfwMode.DISPLAY },
-                    shape = layoutParams.grid.cardShape,
-                ) {
-                    when (targetKind) {
-                        SearchResultLayoutKind.COVER -> {
-                            SubjectCoverCard(
-                                info?.title,
-                                info?.imageUrl,
-                                isPlaceholder = info == null,
-                                onClick = { onSelect(index) },
-                                Modifier.animateItem(
-                                    aniMotionScheme.feedItemFadeInSpec,
-                                    aniMotionScheme.feedItemPlacementSpec,
-                                    aniMotionScheme.feedItemFadeOutSpec,
-                                ),
-                                shape = layoutParams.grid.cardShape,
-                            )
-                        }
+                when (targetKind) {
+                    SearchResultLayoutKind.COVER -> {
+                        SubjectCoverCard(
+                            info?.title,
+                            info?.imageUrl,
+                            isPlaceholder = info == null,
+                            onClick = { onSelect(index) },
+                            Modifier.animateItem(
+                                aniMotionScheme.feedItemFadeInSpec,
+                                aniMotionScheme.feedItemPlacementSpec,
+                                aniMotionScheme.feedItemFadeOutSpec,
+                            ),
+                            shape = layoutParams.grid.cardShape,
+                        )
+                    }
 
-                        SearchResultLayoutKind.PREVIEW -> {
-                            if (info != null && !info.hide) {
-                                val requester = remember { BringIntoViewRequester() }
-                                // Shared transition disabled temporarily to avoid detach/lookahead crashes.
-                                DisposableEffect(requester) {
-                                    bringIntoViewRequesters[info.subjectId] = requester
-                                    onDispose {
-                                        bringIntoViewRequesters.remove(info.subjectId)
-                                    }
+                    SearchResultLayoutKind.PREVIEW -> {
+                        if (info != null && !info.hide) {
+                            val requester = remember { BringIntoViewRequester() }
+                            // Shared transition disabled temporarily to avoid detach/lookahead crashes.
+                            DisposableEffect(requester) {
+                                bringIntoViewRequesters[info.subjectId] = requester
+                                onDispose {
+                                    bringIntoViewRequesters.remove(info.subjectId)
                                 }
-
-                                SearchResultItem(
-                                    info = info,
-                                    selected = highlightSelected && index == selectedItemIndex(),
-                                    shape = layoutParams.previewItem.shape,
-                                    onClick = { onSelect(index) },
-                                    onPlay = onPlay,
-                                    Modifier
-                                        .animateItem(
-                                            aniMotionScheme.feedItemFadeInSpec,
-                                            aniMotionScheme.feedItemPlacementSpec,
-                                            aniMotionScheme.feedItemFadeOutSpec,
-                                        )
-                                        .bringIntoViewRequester(requester),
-                                    imageModifier = Modifier,
-                                )
-                            } else {
-                                Box(Modifier.size(Dp.Hairline))
                             }
+
+                            SearchResultItem(
+                                info = info,
+                                selected = highlightSelected && index == selectedItemIndex(),
+                                shape = layoutParams.previewItem.shape,
+                                onClick = { onSelect(index) },
+                                onPlay = onPlay,
+                                Modifier
+                                    .animateItem(
+                                        aniMotionScheme.feedItemFadeInSpec,
+                                        aniMotionScheme.feedItemPlacementSpec,
+                                        aniMotionScheme.feedItemFadeOutSpec,
+                                    )
+                                    .bringIntoViewRequester(requester),
+                                imageModifier = Modifier,
+                            )
+                        } else {
+                            Box(Modifier.size(Dp.Hairline))
                         }
                     }
                 }

@@ -1,0 +1,12 @@
+<resources>
+    <string name="time_seconds_ago">%1$s 秒前</string>
+    <string name="time_seconds_later">%1$s 秒后</string>
+    <string name="time_minutes_later">%1$s 分钟后</string>
+    <string name="time_hours_later">%1$s 小时后</string>
+    <string name="time_days_ago">%1$s 天前</string>
+    <string name="time_days_later">%1$s 天后</string>
+    <string name="time_today">今天</string>
+    <string name="time_tomorrow">明天</string>
+    <string name="time_day_after_tomorrow">后天</string>
+    <string name="time_date">%1$s 年 %2$s 月 %3$s 日</string>
+</resources>

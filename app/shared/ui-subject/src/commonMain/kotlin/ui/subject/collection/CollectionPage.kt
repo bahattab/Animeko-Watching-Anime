@@ -59,7 +59,6 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRowDefaults
-import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
@@ -98,7 +97,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.launch
 import me.him188.ani.app.data.models.bangumi.BangumiSyncState
-import me.him188.ani.app.data.models.preference.NsfwMode
 import me.him188.ani.app.data.models.subject.SubjectCollectionCounts
 import me.him188.ani.app.data.models.subject.SubjectCollectionInfo
 import me.him188.ani.app.data.models.subject.toNavPlaceholder
@@ -115,12 +113,12 @@ import me.him188.ani.app.ui.foundation.layout.isHeightAtLeastMedium
 import me.him188.ani.app.ui.foundation.layout.isWidthAtLeastMedium
 import me.him188.ani.app.ui.foundation.layout.paneHorizontalPadding
 import me.him188.ani.app.ui.foundation.session.SelfAvatar
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.foundation.theme.AniThemeDefaults
 import me.him188.ani.app.ui.foundation.theme.appChromeFrostedGlass
 import me.him188.ani.app.ui.foundation.theme.appChromeHazeSource
 import me.him188.ani.app.ui.foundation.theme.isAppChromeFrostedGlassActive
 import me.him188.ani.app.ui.foundation.widgets.LocalToaster
-import me.him188.ani.app.ui.foundation.widgets.NsfwMask
 import me.him188.ani.app.ui.foundation.widgets.PullToRefreshBox
 import me.him188.ani.app.ui.foundation.widgets.showLoadError
 import me.him188.ani.app.ui.lang.Lang
@@ -374,25 +372,18 @@ fun CollectionPage(
                 SubjectCollectionsColumn(
                     items,
                     item = { collection ->
-                        var nsfwModeState: NsfwMode by rememberSaveable(collection) { mutableStateOf(collection.nsfwMode) }
                         val editableSubjectCollectionTypeState = remember(
                             collection.subjectId,
                             collection.collectionType,
                         ) {
                             state.createEditableSubjectCollectionTypeState(collection)
                         }
-                        NsfwMask(
-                            nsfwModeState,
-                            onTemporarilyDisplay = { nsfwModeState = NsfwMode.DISPLAY },
-                            shape = SubjectCollectionItemDefaults.shape,
-                        ) {
-                            SubjectCollectionItem(
-                                collection,
-                                { onCollectionUpdate(collection.subjectId, it) },
-                                state.subjectProgressStateFactory,
-                                editableSubjectCollectionTypeState,
-                            )
-                        }
+                        SubjectCollectionItem(
+                            collection,
+                            { onCollectionUpdate(collection.subjectId, it) },
+                            state.subjectProgressStateFactory,
+                            editableSubjectCollectionTypeState,
+                        )
                     },
                     modifier = Modifier.fillMaxSize(),
                     enableAnimation = enableAnimation,

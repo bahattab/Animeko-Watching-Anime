@@ -19,6 +19,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
+import me.him188.ani.app.ui.foundation.text.Text
 
 @Composable
 fun TextWithBorder(
@@ -50,7 +51,7 @@ fun TextWithBorder(
     borderColor: Color = Color.DarkGray,
 ) {
     Box {
-        androidx.compose.material3.Text(
+        Text(
             text = text,
             modifier = modifier,
             color = color,
@@ -72,7 +73,7 @@ fun TextWithBorder(
                 drawStyle = borderDrawStyle,
             ),
         )
-        androidx.compose.material3.Text(
+        Text(
             text = text,
             modifier = modifier,
             color = color,

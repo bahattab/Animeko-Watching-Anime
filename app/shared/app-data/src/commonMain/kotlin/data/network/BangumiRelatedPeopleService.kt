@@ -13,20 +13,23 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import me.him188.ani.app.data.models.subject.RelatedSubjectInfo
 import me.him188.ani.app.data.models.subject.SubjectRelation
+import me.him188.ani.app.data.repository.subject.RestrictedSubjectIds
 import me.him188.ani.client.apis.SubjectsAniApi
 import me.him188.ani.client.models.AniRelatedSubject
 import me.him188.ani.utils.ktor.ApiInvoker
 
 class BangumiRelatedPeopleService(
     private val subjectApi: ApiInvoker<SubjectsAniApi>,
+    private val restrictedSubjectIds: RestrictedSubjectIds,
 ) {
     fun relatedSubjectsFlow(subjectId: Int): Flow<List<RelatedSubjectInfo>> = flow {
         val list: List<AniRelatedSubject> = subjectApi {
             getRelatedSubjects(subjectId.toLong())
                 .body()
         }
+        val restricted = restrictedSubjectIds.get()
         emit(
-            list.map { subject ->
+            list.filter { it.id.toInt() !in restricted }.map { subject ->
                 RelatedSubjectInfo(
                     subjectId = subject.id.toInt(),
                     relation = when (subject.relation) {

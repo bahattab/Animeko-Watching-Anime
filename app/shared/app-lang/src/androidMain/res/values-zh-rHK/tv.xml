@@ -139,6 +139,32 @@
     <string name="tv_update_install_hint">如果沒有出現安裝介面，請在系統設定中允許 Animeko TV 安裝未知應用程式，然後再次選擇安裝。</string>
     <string name="tv_update_expired_message">目前版本已停止支援，請更新後繼續使用。也可以前往 https://myani.org 下載最新版本。</string>
     <string name="tv_update_expired_message_with_latest">目前版本已停止支援，請更新至 %1$s 後繼續使用。也可以前往 https://myani.org 下載。</string>
+    <string name="tv_schedule_load_failed">加載失敗了, 請檢查網絡後重試</string>
+    <string name="tv_retry">重試</string>
+    <string name="tv_schedule_empty_day">這一天沒有新番</string>
+    <string name="tv_search_hint">輸入關鍵詞, 按軟鍵盤搜索鍵開始</string>
+    <string name="tv_search_no_results">沒有找到相關番劇</string>
+    <string name="tv_search_placeholder">搜索番劇…</string>
+    <string name="tv_login_title">登錄 Animeko</string>
+    <string name="tv_login_subtitle">輸入郵箱, 我們將發送 6 位驗證碼</string>
+    <string name="tv_login_email">郵箱地址</string>
+    <string name="tv_login_sending">發送中…</string>
+    <string name="tv_login_resend_in">重新發送 (%1$ss)</string>
+    <string name="tv_login_send_code">發送驗證碼</string>
+    <string name="tv_login_enter_code">輸入驗證碼</string>
+    <string name="tv_login_sent_to">已發送至 %1$s</string>
+    <string name="tv_login_sent_to_existing">已發送至 %1$s · 登錄已有賬號</string>
+    <string name="tv_login_sent_to_new">已發送至 %1$s · 將註冊新賬號</string>
+    <string name="tv_login_code">6 位驗證碼</string>
+    <string name="tv_login_verifying">驗證中…</string>
+    <string name="tv_login_sign_in">登錄</string>
+    <string name="tv_login_reenter_email">重新輸入郵箱</string>
+    <string name="tv_login_error_code">驗證碼不正確</string>
+    <string name="tv_login_error_email_used">郵箱已被佔用</string>
+    <string name="tv_login_error_rate_limited">發送太頻繁, 請稍後再試</string>
+    <string name="tv_login_error_send">發送失敗, 請檢查郵箱地址與網絡</string>
+    <string name="tv_login_error_sign_in">登錄失敗, 請重試</string>
+    <string name="tv_collection_empty">這裏空空如也，去探索頁找些番劇吧</string>
 </resources>
 
 <!--@formatter:on-->

@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import me.him188.ani.app.data.models.subject.SubjectInfo
+import me.him188.ani.app.data.repository.RepositoryContentRestrictedException
 import me.him188.ani.app.domain.foundation.LoadError
 import me.him188.ani.app.ui.subject.details.SubjectDetailsLoadState
 import me.him188.ani.utils.platform.annotations.TestOnly
@@ -66,7 +67,9 @@ class SubjectDetailsStateLoader(
                         .map { SubjectDetailsLoadState.Ok(it.subjectId, it) },
                 )
             }.catch { e ->
-                emit(SubjectDetailsLoadState.Err(req.subjectId, req.placeholder, LoadError.fromException(e)))
+                // 占位信息包含标题和封面, 成人条目不能显示
+                val placeholder = req.placeholder.takeIf { e !is RepositoryContentRestrictedException }
+                emit(SubjectDetailsLoadState.Err(req.subjectId, placeholder, LoadError.fromException(e)))
             }
         }
         .stateIn(backgroundScope, SharingStarted.Eagerly, Idle)

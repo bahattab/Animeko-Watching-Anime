@@ -20,7 +20,6 @@ import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -45,6 +44,7 @@ import me.him188.ani.app.ui.comment.UIComment
 import me.him188.ani.app.ui.comment.UICommentSource
 import me.him188.ani.app.ui.comment.UICommentVote
 import me.him188.ani.app.ui.foundation.AsyncImage
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.comment_dislike
 import me.him188.ani.app.ui.lang.comment_hide_hidden
@@ -84,6 +84,7 @@ import me.him188.ani.app.ui.lang.subject_details_tags
 import me.him188.ani.app.ui.lang.subject_episode_long_press_mark_watched
 import me.him188.ani.app.ui.lang.subject_episode_watched
 import me.him188.ani.app.ui.search.renderLoadErrorMessage
+import me.him188.ani.app.ui.subject.renderSubjectTag
 import me.him188.ani.datasources.api.topic.UnifiedCollectionType
 import me.him188.ani.tv.ui.foundation.focus.tvLongPressKey
 import me.him188.ani.tv.ui.foundation.widgets.TvOptionRow
@@ -288,11 +289,11 @@ internal fun TvSubjectDetailsPanels(
         TvDetailsPanelKind.Tags -> {
             title = stringResource(Lang.subject_details_tags)
             details.info.tags.forEach { tag ->
-                row("tag:${tag.name}", tag.name) { open(TvDetailsPanelKind.TagResults, tag.name, "tag:${tag.name}") }
+                row("tag:${tag.name}", renderSubjectTag(tag.name)) { open(TvDetailsPanelKind.TagResults, tag.name, "tag:${tag.name}") }
             }
         }
         TvDetailsPanelKind.TagResults -> {
-            title = panel.argument
+            title = renderSubjectTag(panel.argument)
             if (state.tagResults?.tag == panel.argument) {
                 val items = state.tagResults.subjects.collectAsLazyPagingItems()
                 subjectRows(items)

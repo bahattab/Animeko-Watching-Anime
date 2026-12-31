@@ -28,7 +28,6 @@ import androidx.paging.PagingData
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
-import me.him188.ani.app.data.models.preference.NsfwMode
 import me.him188.ani.app.data.models.subject.RatingCounts
 import me.him188.ani.app.data.models.subject.RatingInfo
 import me.him188.ani.app.ui.foundation.ProvideCompositionLocalsForPreview
@@ -59,8 +58,6 @@ class SearchPageSelectResultTest {
                 count = RatingCounts.Zero,
                 score = "7.0",
             ),
-            nsfw = false,
-            nsfwMode = NsfwMode.DISPLAY,
         )
     }
 

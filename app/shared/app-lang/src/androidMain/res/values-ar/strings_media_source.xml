@@ -1,0 +1,22 @@
+<resources>
+    <string name="media_source_desc_local_cache">ذاكرة التخزين المحلية</string>
+    <string name="media_source_desc_bangumi">يوفر بيانات سجل المشاهدة</string>
+    <string name="media_source_desc_selector">مصدر عام بمحددات CSS</string>
+    <string name="media_source_desc_json_api">مصدر عام بواجهة JSON</string>
+    <string name="media_source_desc_rss">مصدر BT عام عبر RSS</string>
+    <string name="media_source_desc_dmhy">موقع يجمع موارد الأنمي</string>
+    <string name="media_source_desc_ikaros">نظام لإدارة المحتوى (CMS) متخصص في ACGMN</string>
+    <string name="media_source_arg_username">اسم المستخدم</string>
+    <string name="media_source_arg_password">كلمة المرور</string>
+    <string name="media_source_arg_server_url">عنوان الخادم\nمثال: http://localhost:8096</string>
+    <string name="media_source_arg_emby_user_id">معرّف المستخدم. افتح في Emby لوحة التحكم &gt; المستخدمون، واختر مستخدمًا، وانسخ النص الذي يلي “userId=” في شريط عنوان المتصفح.\nمثال: cc91f58d951648829c90115520f6adec</string>
+    <string name="media_source_arg_emby_api_key">مفتاح API. أضفه في Emby من لوحة التحكم &gt; مفاتيح API.\nمثال: b7292a71d51a6bf3a31036086a6d2e23</string>
+    <string name="media_source_arg_play_mode">وضع التشغيل: download يستخدم واجهة التنزيل الأصلية، وstream يستخدم واجهة البث</string>
+    <string name="media_source_arg_transcode">يُستخدم في وضع stream فقط. عند تفعيله يحوّل الخادم الترميز إلى بث HLS، وعند إيقافه يُرسل البث الأصلي كما هو (static=true)</string>
+    <string name="media_source_arg_bitrate">يُستخدم في وضع stream فقط. الحد الأقصى لمعدل بت الفيديو (Mbps)، والافتراضي 20</string>
+    <string name="media_source_arg_bitrate_transcode">يُستخدم فقط عند تحويل الترميز في وضع stream. الحد الأقصى لمعدل بت الفيديو (Mbps)، والافتراضي 20</string>
+    <string name="media_source_arg_jellyfin_auth">طريقة المصادقة: apiKey يستخدم معرّف المستخدم ومفتاح API، وusernamePassword يسجّل الدخول باسم المستخدم وكلمة المرور</string>
+    <string name="media_source_arg_jellyfin_user_id">يُستخدم في وضع مفتاح API فقط. افتح في Jellyfin لوحة التحكم &gt; المستخدمون، واختر مستخدمًا، وانسخ النص الذي يلي “userId=” في شريط عنوان المتصفح.</string>
+    <string name="media_source_arg_jellyfin_api_key">يُستخدم في وضع مفتاح API فقط. أضفه في Jellyfin من لوحة التحكم &gt; مفاتيح API.</string>
+    <string name="media_source_arg_password_mode_only">يُستخدم في وضع اسم المستخدم وكلمة المرور فقط</string>
+</resources>

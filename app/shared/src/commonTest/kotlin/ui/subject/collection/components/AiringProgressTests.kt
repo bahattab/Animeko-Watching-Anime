@@ -20,6 +20,7 @@ import me.him188.ani.app.data.models.subject.SubjectAiringKind.ON_AIR
 import me.him188.ani.app.data.models.subject.SubjectAiringKind.UPCOMING
 import me.him188.ani.app.data.models.subject.SubjectProgressInfo
 import me.him188.ani.app.tools.WeekFormatter
+import me.him188.ani.app.tools.WeekFormatterStrings
 import me.him188.ani.app.ui.foundation.stateOf
 import me.him188.ani.app.ui.subject.AiringLabelState
 import me.him188.ani.app.ui.subject.SubjectProgressState
@@ -54,6 +55,16 @@ class AiringProgressTests {
         completed = "已完结",
         totalEpisodesCompletedFormat = "全 %1\$s 话",
         totalEpisodesScheduledFormat = "预定全 %1\$s 话",
+        weekFormatter = WeekFormatterStrings(
+            today = "今天",
+            tomorrow = "明天",
+            dayAfterTomorrow = "后天",
+            weekdays = listOf("一", "二", "三", "四", "五", "六", "日"),
+            thisWeekday = "周%1\$s",
+            nextWeekday = "下周%1\$s",
+            monthDay = "%2\$s 月 %3\$s 日",
+            date = "%1\$s 年 %2\$s 月 %3\$s 日",
+        ),
     )
 
     private class Scope(

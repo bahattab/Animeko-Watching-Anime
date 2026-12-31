@@ -49,7 +49,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -85,6 +84,7 @@ import me.him188.ani.app.domain.player.analytics.PlayFlowDebugSession
 import me.him188.ani.app.domain.player.analytics.PlayFlowStep
 import me.him188.ani.app.tools.formatDateTime
 import me.him188.ani.app.ui.foundation.setClipEntryText
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.play_flow_debug_attempt
 import me.him188.ani.app.ui.lang.play_flow_debug_back

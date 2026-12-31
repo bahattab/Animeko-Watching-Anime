@@ -31,7 +31,6 @@ import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
@@ -50,7 +49,11 @@ import me.him188.ani.app.ui.foundation.LocalSubjectAppearanceSettings
 import me.him188.ani.app.ui.foundation.layout.paddingIfNotEmpty
 import me.him188.ani.app.ui.foundation.layout.plus
 import me.him188.ani.app.ui.foundation.text.ProvideContentColor
+import me.him188.ani.app.ui.foundation.text.Text
+import me.him188.ani.app.ui.lang.Lang
+import me.him188.ani.app.ui.lang.playback_history_cover
 import me.him188.ani.datasources.api.EpisodeSort
+import org.jetbrains.compose.resources.stringResource
 
 
 /**
@@ -129,7 +132,7 @@ fun ScheduleDayColumn(
                             leadingImage = {
                                 AsyncImage(
                                     item.imageUrl,
-                                    "$subjectTitle 封面",
+                                    stringResource(Lang.playback_history_cover, subjectTitle),
                                     Modifier.fillMaxSize(),
                                     contentScale = ContentScale.Crop,
                                 )

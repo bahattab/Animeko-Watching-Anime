@@ -19,6 +19,7 @@ import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import me.him188.ani.app.navigation.MainScreenPage
+import me.him188.ani.app.ui.lang.DefaultAppLocale
 
 
 @Serializable
@@ -27,12 +28,12 @@ data class UISettings(
     /**
      * APP 语言 (如果系统支持设置).
      *
-     * 如果为 `null`, 则使用系统默认语言.
+     * 默认为 [DefaultAppLocale]. 如果为 `null`, 则使用系统语言.
      *
      * @since 4.9
      * @see me.him188.ani.app.ui.lang.SupportedLocales
      */
-    val appLanguage: @Serializable(LocaleSerializer::class) Locale? = null,
+    val appLanguage: @Serializable(LocaleSerializer::class) Locale? = DefaultAppLocale,
 
     /**
      * 启动 App 时的初始页面
@@ -47,6 +48,7 @@ data class UISettings(
     val searchSettings: SearchSettings = SearchSettings.Default,
     val episodeProgress: EpisodeProgressSettings = EpisodeProgressSettings.Default,
     val subjectAppearance: SubjectAppearanceSettings = SubjectAppearanceSettings.Default,
+    val translation: TranslationSettings = TranslationSettings.Default,
     val desktopCloseBehavior: DesktopCloseBehavior = DesktopCloseBehavior.EXIT,
     @Suppress("PropertyName") @Transient val _placeholder: Int = 0,
 ) {
@@ -104,28 +106,9 @@ data class SubjectAppearanceSettings(
 }
 
 @Serializable
-enum class NsfwMode {
-    /**
-     * 从列表中完全隐藏 NSFW 内容
-     */
-    HIDE,
-
-    /**
-     * 显示一个遮罩
-     */
-    BLUR,
-
-    /**
-     * 不做任何隐藏操作, 像一个正常条目一样显示
-     */
-    DISPLAY,
-}
-
-@Serializable
 @Immutable
 data class SearchSettings(
     val ignoreDoneAndDroppedSubjects: Boolean = false,
-    val nsfwMode: NsfwMode = NsfwMode.BLUR,
 ) {
     companion object {
         @Stable

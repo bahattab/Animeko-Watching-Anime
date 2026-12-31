@@ -17,6 +17,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.runBlocking
 import kotlinx.io.files.Path
+import me.him188.ani.R
 import me.him188.ani.android.navigation.AndroidBrowserNavigator
 import me.him188.ani.android.provider.ExternalContentProviderFactoryImpl
 import me.him188.ani.app.data.persistent.database.AniDatabase
@@ -119,7 +120,7 @@ fun getAndroidModules(
         if (oldCacheDir.exists() && oldCacheDir.isDirectory()) {
             val piecesDir = oldCacheDir.resolve("pieces")
             if (piecesDir.exists() && piecesDir.isDirectory() && piecesDir.list().isNotEmpty()) {
-                Toast.makeText(context, "旧 BT 引擎的缓存已不被支持，请重新缓存", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, R.string.legacy_torrent_cache_unsupported, Toast.LENGTH_LONG).show()
             }
             thread(name = "DeleteOldCaches") {
                 try {

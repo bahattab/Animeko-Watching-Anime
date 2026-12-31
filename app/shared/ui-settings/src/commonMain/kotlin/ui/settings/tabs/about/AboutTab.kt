@@ -33,7 +33,6 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
@@ -60,6 +59,7 @@ import me.him188.ani.app.ui.foundation.icons.AwardStar
 import me.him188.ani.app.ui.foundation.icons.DeployedCodeAccount
 import me.him188.ani.app.ui.foundation.icons.News
 import me.him188.ani.app.ui.foundation.icons.Telegram
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.foundation.widgets.HeroIcon
 import me.him188.ani.app.ui.foundation.widgets.HeroIconDefaults
 import me.him188.ani.app.ui.lang.Lang

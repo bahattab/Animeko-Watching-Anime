@@ -11,6 +11,7 @@ package me.him188.ani.app.domain.media.resolver
 
 import kotlinx.io.IOException
 import me.him188.ani.app.data.repository.RepositoryAuthorizationException
+import me.him188.ani.app.data.repository.RepositoryContentRestrictedException
 import me.him188.ani.app.data.repository.RepositoryException
 import me.him188.ani.app.data.repository.RepositoryNetworkException
 import me.him188.ani.app.data.repository.RepositoryRateLimitedException
@@ -81,6 +82,7 @@ class ApiVideoMediaResolver(
             -> ResolutionFailures.NETWORK_ERROR
 
         is RepositoryAuthorizationException,
+        is RepositoryContentRestrictedException,
         is RepositoryRequestError,
         is RepositoryUnknownException,
             -> ResolutionFailures.ENGINE_ERROR

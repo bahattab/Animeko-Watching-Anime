@@ -25,16 +25,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.WindowAdaptiveInfo
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
@@ -46,7 +42,6 @@ import androidx.compose.ui.unit.dp
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemContentType
 import androidx.paging.compose.itemKey
-import me.him188.ani.app.data.models.preference.NsfwMode
 import me.him188.ani.app.data.models.subject.FollowedSubjectInfo
 import me.him188.ani.app.data.models.subject.TestFollowedSubjectInfos
 import me.him188.ani.app.data.models.subject.listCoverUrl
@@ -65,7 +60,7 @@ import me.him188.ani.app.ui.foundation.layout.isWidthAtLeastExpanded
 import me.him188.ani.app.ui.foundation.layout.isWidthAtLeastMedium
 import me.him188.ani.app.ui.foundation.layout.minimumHairlineSize
 import me.him188.ani.app.ui.foundation.stateOf
-import me.him188.ani.app.ui.foundation.widgets.NsfwMask
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.exploration_followed_collect_as_to_show_here
 import me.him188.ani.app.ui.lang.subject_collection_doing
@@ -157,25 +152,13 @@ fun FollowedSubjectsLazyRow(
             contentType = items.itemContentType { it.subjectProgressInfo.hasNewEpisodeToPlay },
         ) { index ->
             val item = items[index]
-            var subjectNsfwType: NsfwMode by rememberSaveable(item) {
-                mutableStateOf(
-                    item?.nsfwMode ?: NsfwMode.DISPLAY, // null 表示 placeholder, 不应该 blur
-                )
-            }
-
-            NsfwMask(
-                subjectNsfwType,
-                onTemporarilyDisplay = { subjectNsfwType = NsfwMode.DISPLAY },
-                shape = layoutParameters.shape,
-            ) {
-                FollowedSubjectItem(
-                    item,
-                    onClick = { item?.let { onClick(it) } },
-                    onPlay = { item?.let { onPlay(it) } },
-                    layoutParameters.imageSize,
-                    layoutParameters.shape,
-                )
-            }
+            FollowedSubjectItem(
+                item,
+                onClick = { item?.let { onClick(it) } },
+                onPlay = { item?.let { onPlay(it) } },
+                layoutParameters.imageSize,
+                layoutParameters.shape,
+            )
         }
     }
 }

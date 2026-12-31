@@ -24,7 +24,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ScaffoldDefaults
-import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.navigation.ThreePaneScaffoldNavigator
 import androidx.compose.material3.adaptive.navigation.rememberListDetailPaneScaffoldNavigator
 import androidx.compose.runtime.Composable
@@ -41,6 +40,7 @@ import me.him188.ani.app.domain.mediasource.jsonapi.JsonApiMediaSourceArguments
 import me.him188.ani.app.domain.mediasource.jsonapi.JsonApiMediaSourceEngine
 import me.him188.ani.app.domain.mediasource.test.jsonapi.JsonApiMediaSourceTester
 import me.him188.ani.app.domain.mediasource.test.jsonapi.JsonApiTestEpisode
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.foundation.widgets.BackNavigationIconButton
 import me.him188.ani.app.ui.settings.mediasource.ExportMediaSourceState
 import me.him188.ani.app.ui.settings.mediasource.ImportMediaSourceState

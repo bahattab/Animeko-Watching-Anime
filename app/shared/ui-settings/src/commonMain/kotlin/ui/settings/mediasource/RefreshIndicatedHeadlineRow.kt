@@ -22,7 +22,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.ProvideTextStyle
-import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
@@ -39,6 +38,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import me.him188.ani.app.data.repository.RepositoryAuthorizationException
+import me.him188.ani.app.data.repository.RepositoryContentRestrictedException
 import me.him188.ani.app.data.repository.RepositoryNetworkException
 import me.him188.ani.app.data.repository.RepositoryRateLimitedException
 import me.him188.ani.app.data.repository.RepositoryRequestError
@@ -47,6 +47,7 @@ import me.him188.ani.app.data.repository.RepositoryUnknownException
 import me.him188.ani.app.domain.mediasource.test.RefreshResult
 import me.him188.ani.app.ui.foundation.animation.AniAnimatedVisibility
 import me.him188.ani.app.ui.foundation.setClipEntryText
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.foundation.widgets.LocalToaster
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.settings_mediasource_cancel
@@ -140,7 +141,7 @@ object RefreshIndicationDefaults {
                             is RepositoryNetworkException -> stringResource(Lang.settings_mediasource_network_error)
                             is RepositoryRateLimitedException -> stringResource(Lang.settings_mediasource_rate_limited)
                             is RepositoryServiceUnavailableException -> stringResource(Lang.settings_mediasource_server_error)
-                            is RepositoryUnknownException -> stringResource(
+                            is RepositoryContentRestrictedException, is RepositoryUnknownException -> stringResource(
                                 Lang.settings_mediasource_unknown_error,
                                 result.exception.toString(),
                             )

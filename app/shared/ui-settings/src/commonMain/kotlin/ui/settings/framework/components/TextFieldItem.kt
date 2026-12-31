@@ -29,7 +29,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
@@ -48,15 +47,18 @@ import androidx.compose.ui.unit.dp
 import me.him188.ani.app.ui.foundation.effects.defaultFocus
 import me.him188.ani.app.ui.foundation.effects.onKey
 import me.him188.ani.app.ui.foundation.text.ProvideTextStyleContentColor
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.settings_danmaku_cancel
+import me.him188.ani.app.ui.lang.settings_danmaku_confirm
+import me.him188.ani.app.ui.lang.settings_media_source_edit
 import me.him188.ani.app.ui.settings.SettingsTab
 import org.jetbrains.compose.resources.stringResource
 
 
 /**
  * @param sanitizeValue 每当用户输入时调用, 可以清除首尾空格等
- * @param onValueChangeCompleted 当用户点击对话框的 "确认" 时调用
+ * @param onValueChangeCompleted 当用户点击对话框的 stringResource(Lang.settings_danmaku_confirm) 时调用
  */
 @SettingsDsl
 @Composable
@@ -118,7 +120,7 @@ fun SettingsScope.TextFieldItem(
             },
             trailingContent = {
                 IconButton({ showDialog = true }) {
-                    Icon(Icons.Rounded.Edit, "编辑", tint = MaterialTheme.colorScheme.primary)
+                    Icon(Icons.Rounded.Edit, stringResource(Lang.settings_media_source_edit), tint = MaterialTheme.colorScheme.primary)
                 }
             },
         )
@@ -214,7 +216,7 @@ internal fun SettingsScope.TextFieldDialog(
                 onClick = onConfirm,
                 enabled = confirmEnabled,
             ) {
-                Text("确认")
+                Text(stringResource(Lang.settings_danmaku_confirm))
             }
         },
         title = title,

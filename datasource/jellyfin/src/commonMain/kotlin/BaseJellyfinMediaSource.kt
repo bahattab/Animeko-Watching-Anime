@@ -518,8 +518,9 @@ abstract class BaseJellyfinMediaSource(
             "chs", "sc", "zh-cn", "zh-hans" -> "简体中文"
             "cht", "tc", "zh-tw", "zh-hk", "zh-hant" -> "繁体中文"
             "chi", "zho", "zh" -> "中文"
-            "jpn", "ja" -> "日语"
-            "eng", "en" -> "英语"
+            "jpn", "ja" -> "日本語"
+            "eng", "en" -> "English"
+            "ara", "ar" -> "العربية"
             else -> stream.Language?.takeIf { it.isNotBlank() } ?: stream.Codec?.uppercase()
         }
     }

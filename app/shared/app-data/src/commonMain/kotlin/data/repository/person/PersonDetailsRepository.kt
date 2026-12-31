@@ -13,8 +13,10 @@ import androidx.paging.Pager
 import androidx.paging.PagingData
 import androidx.paging.PagingSource
 import androidx.paging.PagingState
+import androidx.paging.filter
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.Dispatchers
@@ -32,6 +34,7 @@ import me.him188.ani.app.data.models.subject.PersonPosition
 import me.him188.ani.app.data.models.subject.PersonType
 import me.him188.ani.app.data.repository.Repository
 import me.him188.ani.app.data.repository.RepositoryException
+import me.him188.ani.app.data.repository.subject.RestrictedSubjectIds
 import me.him188.ani.client.apis.CharactersAniApi
 import me.him188.ani.client.apis.PersonsAniApi
 import me.him188.ani.client.models.AniCharacter
@@ -47,6 +50,7 @@ import me.him188.ani.utils.ktor.ApiInvoker
 class PersonDetailsRepository(
     private val personsApi: ApiInvoker<PersonsAniApi>,
     private val charactersApi: ApiInvoker<CharactersAniApi>,
+    private val restrictedSubjectIds: RestrictedSubjectIds,
     defaultDispatcher: CoroutineContext = Dispatchers.Default,
 ) : Repository(defaultDispatcher) {
 
@@ -105,7 +109,7 @@ class PersonDetailsRepository(
                 },
             )
         }
-    }
+    }.withoutRestricted { it.subject.subjectId }
 
     fun personCastsPager(personId: Int): Flow<PagingData<PersonCastInfo>> = offsetPager { offset, limit ->
         personsApi { getPersonCasts(personId.toLong(), offset, limit).body() }.let { page ->
@@ -119,7 +123,7 @@ class PersonDetailsRepository(
                 },
             )
         }
-    }
+    }.withoutRestricted { it.subject.subjectId }
 
     fun characterSubjectsPager(characterId: Int): Flow<PagingData<CharacterSubjectInfo>> =
         offsetPager { offset, limit ->
@@ -135,7 +139,12 @@ class PersonDetailsRepository(
                     },
                 )
             }
-        }
+        }.withoutRestricted { it.subject.subjectId }
+
+    private fun <T : Any> Flow<PagingData<T>>.withoutRestricted(subjectId: (T) -> Int): Flow<PagingData<T>> = map { data ->
+        val restricted = restrictedSubjectIds.get()
+        data.filter { subjectId(it) !in restricted }
+    }
 
     private class Paged<T>(val total: Int, val items: List<T>)
 

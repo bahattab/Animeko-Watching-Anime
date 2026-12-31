@@ -230,6 +230,7 @@ interface SubjectCollectionDao {
     SELECT * FROM subject_collection 
     WHERE collectionType IS NOT NULL 
     AND (collectionType IN (:collectionTypes))
+    AND NOT nsfw
     ORDER BY lastUpdated DESC
     LIMIT :limit
     OFFSET :offset
@@ -245,6 +246,7 @@ interface SubjectCollectionDao {
         """
     SELECT * FROM subject_collection 
     WHERE collectionType IS NOT NULL 
+    AND NOT nsfw
     ORDER BY lastUpdated DESC
     LIMIT :limit
     OFFSET :offset
@@ -265,15 +267,18 @@ interface SubjectCollectionDao {
         """
         select * from subject_collection 
         where (collectionType is NOT NULL AND (:collectionType IS NULL OR collectionType = :collectionType))
-        AND (:includeNsfw OR NOT nsfw)
+        AND NOT nsfw
         order by lastUpdated DESC, subjectId DESC
         """,
     )
     @Transaction
     fun filterByCollectionTypePaging(
         collectionType: UnifiedCollectionType? = null,
-        includeNsfw: Boolean,
     ): PagingSource<Int, SubjectCollectionAndEpisodes>
+
+    /** 所有已缓存的成人条目 */
+    @Query("""SELECT subjectId FROM subject_collection WHERE nsfw""")
+    suspend fun nsfwSubjectIds(): List<Int>
 
     @Query("""SELECT * FROM subject_collection WHERE subjectId = :subjectId""")
     fun findById(subjectId: Int): Flow<SubjectCollectionEntity?>

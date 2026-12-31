@@ -17,7 +17,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -31,6 +30,7 @@ import me.him188.ani.app.ui.foundation.bangumi
 import me.him188.ani.app.ui.foundation.dandanplay
 import me.him188.ani.app.ui.foundation.dmhy
 import me.him188.ani.app.ui.foundation.mikan
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.foundation.tmdb
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.settings_acknowledgements_bangumi

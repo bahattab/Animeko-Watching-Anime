@@ -12,14 +12,12 @@ package me.him188.ani.app.data.models.subject
 import androidx.compose.runtime.Immutable
 import me.him188.ani.app.data.models.episode.EpisodeCollectionInfo
 import me.him188.ani.app.data.models.episode.EpisodeInfo
-import me.him188.ani.app.data.models.preference.NsfwMode
 import me.him188.ani.app.data.persistent.database.dao.SubjectRelations
 import me.him188.ani.datasources.api.EpisodeSort
 import me.him188.ani.datasources.api.EpisodeType
 import me.him188.ani.datasources.api.PackedDate
 import me.him188.ani.datasources.api.topic.UnifiedCollectionType
 import me.him188.ani.utils.platform.annotations.TestOnly
-import kotlin.random.Random
 import kotlin.time.Duration
 import kotlin.time.Instant
 
@@ -51,7 +49,6 @@ data class SubjectCollectionInfo(
      * 最后更新时间
      */
     val lastUpdated: Long,
-    val nsfwMode: NsfwMode,
 
     /**
      * @since 5.0.0
@@ -147,13 +144,11 @@ fun createTestSubjectCollection(
     id: Int,
     episodes: List<EpisodeCollectionInfo>,
     collectionType: UnifiedCollectionType,
-    nsfwMode: NsfwMode = NsfwMode.DISPLAY,
 ): SubjectCollectionInfo {
     val subjectInfo = SubjectInfo.Empty.copy(
         subjectId = id,
         nameCn = "中文条目名称",
         name = "Subject Name",
-        nsfw = Random.nextBoolean(),
     )
     return SubjectCollectionInfo(
         collectionType = collectionType,
@@ -175,7 +170,6 @@ fun createTestSubjectCollection(
         cachedStaffUpdated = 0,
         cachedCharactersUpdated = 0,
         lastUpdated = 0,
-        nsfwMode = nsfwMode,
         relations = SubjectRelations.Empty,
     )
 }

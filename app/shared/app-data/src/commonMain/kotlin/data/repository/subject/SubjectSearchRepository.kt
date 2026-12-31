@@ -41,7 +41,7 @@ class SubjectSearchRepository(
     /**
      * 使用 [searchQuery] 搜索条目.
      *
-     * 注意, 此方法返回的数据总是会包含 NSFW 条目. 调用方需要自行根据用户设置考虑过滤.
+     * 结果不包含成人条目.
      */
     fun searchSubjects(
         searchQuery: SubjectSearchQuery,
@@ -101,7 +101,6 @@ class SubjectSearchRepository(
                 // "最高排名" 按评分排序, 只看 Bangumi 有排名的条目: 排名要求足够的评分人数,
                 // 否则排在最前面的全是一两个人打 10 分的冷门条目 #2380 #3505
                 ranks = if (sort == SearchSort.RANK) listOf(">=1") else null,
-                nsfw = nsfw,
             )
         }
 

@@ -22,8 +22,8 @@ import kotlin.test.assertTrue
 class StringResourceEscapesTest {
     @Test
     fun `strings use only escapes compose resources understand`() {
-        val files = File("src/androidMain/res").walk().filter { it.name == "strings.xml" }.toList()
-        assertTrue(files.isNotEmpty(), "No strings.xml found under ${File("src/androidMain/res").absolutePath}")
+        val files = File("src/androidMain/res").walk().filter { it.extension == "xml" }.toList()
+        assertTrue(files.isNotEmpty(), "No xml found under ${File("src/androidMain/res").absolutePath}")
 
         val offenders = files.flatMap { file ->
             file.readLines().withIndex()

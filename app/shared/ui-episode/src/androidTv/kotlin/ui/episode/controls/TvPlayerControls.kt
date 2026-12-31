@@ -69,7 +69,6 @@ import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
-import androidx.tv.material3.Text
 import kotlinx.coroutines.delay
 import me.him188.ani.app.domain.media.player.MediaCacheProgressInfo
 import me.him188.ani.app.ui.lang.Lang
@@ -99,6 +98,7 @@ import me.him188.ani.tv.ui.episode.source.TvSourceIcon
 import me.him188.ani.tv.ui.foundation.formatPlaybackTime
 import me.him188.ani.tv.ui.foundation.layout.rememberTvOptionAnchors
 import me.him188.ani.tv.ui.foundation.layout.tvOptionAnchor
+import me.him188.ani.tv.ui.foundation.text.Text
 import me.him188.ani.tv.ui.foundation.widgets.TvOptionButtonDimensions
 import me.him188.ani.tv.ui.foundation.widgets.TvOptionChip
 import me.him188.ani.tv.ui.foundation.widgets.TvOptionDefaults

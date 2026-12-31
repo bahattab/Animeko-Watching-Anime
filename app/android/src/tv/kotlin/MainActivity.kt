@@ -17,16 +17,20 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import me.him188.ani.app.data.models.preference.ThemeSettings
 import me.him188.ani.app.data.models.preference.UISettings
 import me.him188.ani.app.domain.foundation.HttpClientProvider
 import me.him188.ani.app.domain.foundation.ScopedHttpClientUserAgent
 import me.him188.ani.app.domain.foundation.get
+import me.him188.ani.app.domain.translation.ContentTranslationService
 import me.him188.ani.app.navigation.AniNavigator
 import me.him188.ani.app.platform.AniComponentActivity
 import me.him188.ani.app.ui.foundation.LocalSketch
 import me.him188.ani.app.ui.foundation.rememberAniSketchInstance
+import me.him188.ani.app.ui.foundation.text.LocalContentTranslator
+import me.him188.ani.app.ui.foundation.text.rememberContentTranslator
 import me.him188.ani.app.ui.foundation.widgets.LocalToaster
 import me.him188.ani.app.ui.foundation.widgets.Toaster
 import me.him188.ani.tv.ui.di.TvAppDependencies
@@ -53,6 +57,7 @@ class MainActivity : AniComponentActivity() {
         // Resolve application services before entering composition.
         val dependencies = TvAppDependencies.fromKoin(getKoin())
         val imageLoaderClient = getKoin().get<HttpClientProvider>().get(ScopedHttpClientUserAgent.ANI)
+        val contentTranslationService = getKoin().get<ContentTranslationService>()
         val themeSettings = dependencies.settingsRepository.themeSettings.flow
         val uiSettings = dependencies.settingsRepository.uiSettings.flow
         setContent {
@@ -73,6 +78,12 @@ class MainActivity : AniComponentActivity() {
                 }
                 CompositionLocalProvider(
                     LocalSketch provides sketch,
+                    LocalContentTranslator provides rememberContentTranslator(
+                        contentTranslationService,
+                        appearance.translation,
+                        // TvApplicationTheme 只覆盖资源配置, 不修改进程默认语言
+                        LocalConfiguration.current.locales[0].toLanguageTag(),
+                    ),
                     LocalToaster provides toaster,
                 ) {
                     TvAniAppContent(aniNavigator, dependencies)

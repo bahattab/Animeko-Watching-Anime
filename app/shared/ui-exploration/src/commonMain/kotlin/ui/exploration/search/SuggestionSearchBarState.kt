@@ -23,7 +23,6 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SearchBarDefaults
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
@@ -49,9 +48,13 @@ import me.him188.ani.app.ui.adaptive.AdaptiveSearchBar
 import me.him188.ani.app.ui.foundation.interaction.onEnterKeyEvent
 import me.him188.ani.app.ui.foundation.layout.AniWindowInsets
 import me.him188.ani.app.ui.foundation.navigation.BackHandler
+import me.him188.ani.app.ui.foundation.text.Text
+import me.him188.ani.app.ui.lang.Lang
+import me.him188.ani.app.ui.lang.search_history_delete
 import me.him188.ani.utils.analytics.Analytics
 import me.him188.ani.utils.analytics.AnalyticsEvent.Companion.SearchStart
 import me.him188.ani.utils.analytics.recordEvent
+import org.jetbrains.compose.resources.stringResource
 
 @Stable
 class SuggestionSearchBarState(
@@ -213,7 +216,7 @@ fun SuggestionSearchBar(
                     trailingContent = if (presentation.previewType == SuggestionSearchPreviewType.HISTORY) {
                         {
                             IconButton({ state.removeHistory(text) }, enabled = state.removingHistory != text) {
-                                Icon(Icons.Default.Close, contentDescription = "删除 $text")
+                                Icon(Icons.Default.Close, contentDescription = stringResource(Lang.search_history_delete, text))
                             }
                         }
                     } else null,

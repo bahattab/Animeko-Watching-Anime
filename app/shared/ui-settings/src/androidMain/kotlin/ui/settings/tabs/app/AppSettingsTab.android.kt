@@ -10,8 +10,8 @@
 package me.him188.ani.app.ui.settings.tabs.app
 
 import android.os.Build
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -24,6 +24,8 @@ import me.him188.ani.app.data.models.preference.VideoScaffoldConfig
 import me.him188.ani.app.platform.LocalContext
 import me.him188.ani.app.platform.createAppLocaleController
 import me.him188.ani.app.platform.findActivity
+import me.him188.ani.app.ui.foundation.text.LocalContentTranslator
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.SupportedLocales
 import me.him188.ani.app.ui.lang.renderLocale
@@ -58,7 +60,10 @@ internal actual fun SettingsScope.LanguageSettingsPlatform(
             supportedLocales.firstOrNull { it?.toLanguageTag() == languageTag } ?: Locale(languageTag)
         },
         values = { supportedLocales },
-        itemText = { Text(renderLocale(it)) },
+        itemText = {
+            // 语言以自身的名称显示
+            CompositionLocalProvider(LocalContentTranslator provides null) { Text(renderLocale(it)) }
+        },
         onSelect = { locale ->
             context.findActivity()?.let { activity ->
                 localeController.setLanguageTag(activity, locale?.toLanguageTag())

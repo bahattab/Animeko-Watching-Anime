@@ -32,6 +32,7 @@ import me.him188.ani.app.navigation.rememberAniBackStack
 import me.him188.ani.app.platform.navigation.LocalBrowserNavigator
 import me.him188.ani.app.tools.LocalTimeFormatter
 import me.him188.ani.app.tools.TimeFormatter
+import me.him188.ani.app.tools.rememberTimeFormatter
 import me.him188.ani.app.ui.foundation.animation.ProvideAniMotionCompositionLocals
 import me.him188.ani.app.ui.foundation.navigation.LocalOnBackPressedDispatcherOwner
 import me.him188.ani.app.ui.foundation.navigation.OnBackPressedDispatcher
@@ -73,7 +74,7 @@ inline fun ProvideCompositionLocalsForPreview(
         LocalToaster providesDefault NoOpToaster,
         LocalSketch provides rememberAniPreviewSketch(BitmapPainter(previewImage)),
         LocalImageViewerHandler providesDefault rememberImageViewerHandler(),
-        LocalTimeFormatter providesDefault remember { TimeFormatter() },
+        LocalTimeFormatter providesDefault rememberTimeFormatter(),
         LocalOnBackPressedDispatcherOwner provides remember {
             object : OnBackPressedDispatcherOwner {
                 override val onBackPressedDispatcher: OnBackPressedDispatcher = OnBackPressedDispatcher(null)

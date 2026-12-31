@@ -41,7 +41,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -70,6 +69,8 @@ import kotlinx.coroutines.launch
 import me.him188.ani.app.platform.LocalContext
 import me.him188.ani.app.platform.currentAniBuildConfig
 import me.him188.ani.app.tools.TimeFormatter
+import me.him188.ani.app.tools.rememberTimeFormatter
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.settings_debug_dev_builds_artifact
 import me.him188.ani.app.ui.lang.settings_debug_dev_builds_cancel
@@ -225,7 +226,7 @@ fun DevBuildsTabContent(
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
     val scope = rememberCoroutineScope()
-    val timeFormatter = remember { TimeFormatter() }
+    val timeFormatter = rememberTimeFormatter()
     var pendingInstall by remember { mutableStateOf<PendingInstall?>(null) }
 
     // 列表最多几十项, 不需要懒加载; 由外层的设置页容器提供滚动

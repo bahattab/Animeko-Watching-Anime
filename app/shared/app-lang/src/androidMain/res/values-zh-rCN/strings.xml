@@ -350,10 +350,6 @@
     <string name="settings_app_use_new_search_api">使用新版条目查询接口</string>
     <string name="settings_app_use_new_search_api_description">实验性接口，可能会缺失部分条目，谨慎启用</string>
     <string name="settings_app_not_show_done_and_dropped_subjects">不显示看过和抛弃的条目</string>
-    <string name="settings_app_nsfw_hide">隐藏</string>
-    <string name="settings_app_nsfw_blur">模糊</string>
-    <string name="settings_app_nsfw_display">显示</string>
-    <string name="settings_app_nsfw_content">NSFW 内容</string>
     <string name="settings_app_my_collections">我的追番</string>
     <string name="settings_app_list_animation">列表滚动动画</string>
     <string name="settings_app_list_animation_description">如遇到显示重叠问题，可尝试关闭</string>
@@ -1597,8 +1593,6 @@
     <string name="foundation_browser_open_failed_copied">无法打开链接，已将链接复制到剪贴板，请打开浏览器访问</string>
     <string name="foundation_richtext_external_app_link_warning_prefix">此链接可能会打开其他应用，ani 将不会打开此链接：\n</string>
     <string name="foundation_richtext_open_failed_prefix">无法打开此链接：\n</string>
-    <string name="foundation_nsfw_hidden">此内容不适合展示</string>
-    <string name="foundation_nsfw_temporary_display">临时展示</string>
     <string name="foundation_bangumi_sync_title">正在下载 Bangumi 收藏数据</string>
     <string name="foundation_bangumi_sync_description">此操作可能需要 5-15 分钟时间，请耐心等待。在下载过程中，你可以正常使用其他功能。可手动刷新收藏列表查看最新进度。</string>
     <string name="foundation_bangumi_sync_continue_background">在后台继续</string>
@@ -2042,6 +2036,17 @@
     <string name="bilibili_import_error">导入失败：%1$s</string>
     <string name="bilibili_import_retry">重新开始</string>
     <string name="bilibili_import_nothing">没有需要导入的内容</string>
+    <string name="captcha_browser_title">验证码验证</string>
+    <string name="captcha_browser_confirm">完成</string>
+    <string name="captcha_browser_back">返回</string>
+    <string name="captcha_browser_refresh">刷新</string>
+    <string name="account_email_format_invalid">邮箱格式不正确</string>
+    <string name="media_source_subscription_rate_limited">请求过于频繁</string>
+    <string name="episode_group_range">第 %1$s-%2$s 话</string>
+    <string name="search_history_delete">删除 %1$s</string>
+    <string name="media_selector_summary_querying">正在查询数据源</string>
+    <string name="media_selector_summary_select">请选择数据源</string>
+    <string name="media_selector_summary_switch">切换数据源</string>
 </resources>
 
 <!--@formatter:on-->

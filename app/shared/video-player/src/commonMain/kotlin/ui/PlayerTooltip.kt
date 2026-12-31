@@ -10,13 +10,13 @@
 package me.him188.ani.app.videoplayer.ui
 
 import androidx.compose.material3.PlainTooltip
-import androidx.compose.material3.Text
 import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.TooltipBox
 import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import me.him188.ani.app.ui.foundation.text.Text
 
 /**
  * 播放器图标按钮的提示文字: 鼠标悬停或长按时在按钮上方显示 [text].

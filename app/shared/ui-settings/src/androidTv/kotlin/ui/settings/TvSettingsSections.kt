@@ -15,7 +15,6 @@ import me.him188.ani.app.data.models.danmaku.DanmakuQualityFilter
 import me.him188.ani.app.data.models.danmaku.DanmakuRegexFilter
 import me.him188.ani.app.data.models.preference.FullscreenSwitchMode
 import me.him188.ani.app.data.models.preference.HlsAdFilteringMode
-import me.him188.ani.app.data.models.preference.NsfwMode
 import me.him188.ani.app.data.models.preference.VideoEnhancementTier
 import me.him188.ani.app.data.models.preference.VideoResolverSettings
 import me.him188.ani.app.ui.foundation.theme.AniThemeDefaults
@@ -28,10 +27,8 @@ import me.him188.ani.app.ui.lang.renderLocale
 import me.him188.ani.app.ui.lang.settings_app_danmaku_refresh_rate
 import me.him188.ani.app.ui.lang.settings_app_language
 import me.him188.ani.app.ui.lang.settings_app_not_show_done_and_dropped_subjects
-import me.him188.ani.app.ui.lang.settings_app_nsfw_blur
-import me.him188.ani.app.ui.lang.settings_app_nsfw_content
-import me.him188.ani.app.ui.lang.settings_app_nsfw_display
-import me.him188.ani.app.ui.lang.settings_app_nsfw_hide
+import me.him188.ani.app.ui.lang.settings_app_translate_content
+import me.him188.ani.app.ui.lang.settings_app_translate_content_description
 import me.him188.ani.app.ui.lang.settings_danmaku_add_regex_filter
 import me.him188.ani.app.ui.lang.settings_danmaku_export_to_clipboard
 import me.him188.ani.app.ui.lang.settings_danmaku_import_from_clipboard
@@ -141,19 +138,18 @@ internal fun TvSettingsItems.appearance() {
         "language", stringResource(Lang.settings_app_language), appearance.appLanguage, languages,
         languages.map { renderLocale(it) },
     ) { locale -> onIntent(TvSettingsIntent.Appearance { copy(appLanguage = locale) }) }
-    choice(
-        "nsfw", stringResource(Lang.settings_app_nsfw_content), appearance.searchSettings.nsfwMode, NsfwMode.entries,
-        listOf(
-            stringResource(Lang.settings_app_nsfw_hide), stringResource(Lang.settings_app_nsfw_blur),
-            stringResource(Lang.settings_app_nsfw_display),
-        ),
-    ) { value -> onIntent(TvSettingsIntent.Appearance { copy(searchSettings = searchSettings.copy(nsfwMode = value)) }) }
     toggle(
         "hide-watched", stringResource(Lang.settings_app_not_show_done_and_dropped_subjects),
         appearance.searchSettings.ignoreDoneAndDroppedSubjects,
         description = stringResource(Lang.settings_search_visibility_description),
     ) { value ->
         onIntent(TvSettingsIntent.Appearance { copy(searchSettings = searchSettings.copy(ignoreDoneAndDroppedSubjects = value)) })
+    }
+    toggle(
+        "translate-content", stringResource(Lang.settings_app_translate_content), appearance.translation.enabled,
+        description = stringResource(Lang.settings_app_translate_content_description),
+    ) { value ->
+        onIntent(TvSettingsIntent.Appearance { copy(translation = translation.copy(enabled = value)) })
     }
 }
 

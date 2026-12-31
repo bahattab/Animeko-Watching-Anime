@@ -136,7 +136,7 @@ class GitHubDevBuildApi(
         }
         if (response.status.value in 300..399) {
             return response.headers[HttpHeaders.Location]
-                ?: throw GitHubApiException(response.status, "GitHub 返回了重定向但没有 Location 头")
+                ?: throw GitHubApiException(response.status, "GitHub returned a redirect without a Location header")
         }
         throw response.toApiException()
     }

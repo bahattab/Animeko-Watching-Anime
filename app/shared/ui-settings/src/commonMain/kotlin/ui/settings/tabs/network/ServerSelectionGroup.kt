@@ -18,7 +18,6 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -27,8 +26,11 @@ import androidx.compose.ui.text.font.FontFamily
 import me.him188.ani.app.data.models.preference.DanmakuSettings
 import me.him188.ani.app.data.network.danmaku.AniBangumiSeverBaseUrls
 import me.him188.ani.app.platform.AniServers
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.settings_network_danmaku
+import me.him188.ani.app.ui.lang.settings_network_danmaku_auto
+import me.him188.ani.app.ui.lang.settings_network_danmaku_auto_selected
 import me.him188.ani.app.ui.lang.settings_network_danmaku_connection_test
 import me.him188.ani.app.ui.lang.settings_network_danmaku_global
 import me.him188.ani.app.ui.lang.settings_network_danmaku_global_acceleration
@@ -59,7 +61,7 @@ internal fun SettingsScope.ServerSelectionGroup(
 
         // Danmaku source selection: null = automatic, true = global, false = mainland/HK
         val options = listOf(
-            null to "自动",
+            null to stringResource(Lang.settings_network_danmaku_auto),
             true to stringResource(Lang.settings_network_danmaku_global_acceleration),
             false to stringResource(Lang.settings_network_danmaku_mainland),
         )
@@ -76,7 +78,7 @@ internal fun SettingsScope.ServerSelectionGroup(
                                 } else {
                                     stringResource(Lang.settings_network_danmaku_mainland)
                                 }
-                                "自动选择：$autoSelected"
+                                stringResource(Lang.settings_network_danmaku_auto_selected, autoSelected)
                             }
 
                             true -> stringResource(Lang.settings_network_danmaku_global_acceleration_description)

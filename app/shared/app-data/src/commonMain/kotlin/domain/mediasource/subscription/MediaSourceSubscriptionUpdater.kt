@@ -16,6 +16,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import me.him188.ani.app.data.models.ApiFailure
 import me.him188.ani.app.data.repository.RepositoryAuthorizationException
+import me.him188.ani.app.data.repository.RepositoryContentRestrictedException
 import me.him188.ani.app.data.repository.RepositoryException
 import me.him188.ani.app.data.repository.RepositoryNetworkException
 import me.him188.ani.app.data.repository.RepositoryRateLimitedException
@@ -30,6 +31,8 @@ import me.him188.ani.app.domain.mediasource.codec.MediaSourceArguments
 import me.him188.ani.app.domain.mediasource.codec.MediaSourceCodecManager
 import me.him188.ani.app.domain.mediasource.instance.MediaSourceSave
 import me.him188.ani.app.domain.mediasource.subscription.MediaSourceSubscription.UpdateError
+import me.him188.ani.app.ui.lang.Lang
+import me.him188.ani.app.ui.lang.media_source_subscription_rate_limited
 import me.him188.ani.datasources.api.source.MediaSourceConfig
 import me.him188.ani.utils.logging.error
 import me.him188.ani.utils.logging.info
@@ -43,6 +46,7 @@ import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
+import org.jetbrains.compose.resources.getString
 
 class MediaSourceSubscriptionUpdater(
     private val subscriptions: MediaSourceSubscriptionRepository,
@@ -164,13 +168,13 @@ class MediaSourceSubscriptionUpdater(
                 is RepositoryRateLimitedException ->
                     setResult(
                         null,
-                        UpdateError("请求过于频繁", null), // TODO: 2024/12/3 use ApiFailure.RateLimited
+                        UpdateError(getString(Lang.media_source_subscription_rate_limited), null), // TODO: 2024/12/3 use ApiFailure.RateLimited
                     )
 
                 is RepositoryServiceUnavailableException ->
                     setResult(null, UpdateError(e.toString(), ApiFailure.ServiceUnavailable))
 
-                is RepositoryUnknownException ->
+                is RepositoryContentRestrictedException, is RepositoryUnknownException ->
                     setResult(null, UpdateError(e.toString(), null))
 
                 is RepositoryRequestError ->

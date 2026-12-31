@@ -16,7 +16,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -35,6 +34,7 @@ import me.him188.ani.app.ui.episode.danmaku.danmakuTextConversionText
 import me.him188.ani.app.ui.episode.danmaku.formatDanmakuShiftMillis
 import me.him188.ani.app.ui.episode.danmaku.renderDanmakuMatchMethod
 import me.him188.ani.app.ui.episode.danmaku.renderDanmakuServiceId
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.subject_episode_danmaku_disabled
 import me.him188.ani.app.ui.lang.subject_episode_danmaku_sources_empty

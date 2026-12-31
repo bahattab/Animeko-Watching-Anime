@@ -27,7 +27,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -43,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import me.him188.ani.app.data.models.subject.SubjectInfo
 import me.him188.ani.app.data.models.subject.Tag
 import me.him188.ani.app.ui.foundation.OutlinedTag
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.subject_details_air_date
 import me.him188.ani.app.ui.lang.subject_details_air_date_format
@@ -53,6 +53,7 @@ import me.him188.ani.app.ui.lang.subject_relation_graph_entry
 import me.him188.ani.app.ui.lang.subject_details_show_less
 import me.him188.ani.app.ui.lang.subject_details_show_more
 import me.him188.ani.app.ui.lang.subject_details_total_episodes
+import me.him188.ani.app.ui.subject.renderSubjectTag
 import me.him188.ani.datasources.api.PackedDate
 import org.jetbrains.compose.resources.stringResource
 
@@ -225,7 +226,7 @@ fun SubjectTagsSection(
         ) {
             presentTags.forEach { tag ->
                 OutlinedTag(Modifier.clickable { onClickTag(tag) }) {
-                    Text(tag.name, style = MaterialTheme.typography.labelMedium)
+                    Text(renderSubjectTag(tag.name), style = MaterialTheme.typography.labelMedium)
                 }
             }
         }

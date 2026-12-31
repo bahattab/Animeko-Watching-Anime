@@ -28,7 +28,21 @@ struct iOSApp: App {
 
 	let app: AniIosApplication
 
+	/// 首次启动时把应用语言设为英语. 用户之后在系统设置中为本应用选择的语言优先.
+	private static func applyDefaultLanguageOnce() {
+		let defaults = UserDefaults.standard
+		let appliedKey = "me.him188.ani.defaultLanguageApplied"
+		guard !defaults.bool(forKey: appliedKey) else { return }
+		defaults.set(true, forKey: appliedKey)
+
+		// `defaults` 也包含系统全局的语言列表, 只有应用自己的 domain 能说明用户是否为本应用选择过语言.
+		let appDomain = Bundle.main.bundleIdentifier.flatMap { defaults.persistentDomain(forName: $0) }
+		guard appDomain?["AppleLanguages"] == nil else { return }
+		defaults.set(["en"], forKey: "AppleLanguages")
+	}
+
 	init() {
+		iOSApp.applyDefaultLanguageOnce()
 		SwiftBridgeKt.SwiftBridge = SwiftBridgeImpl()
 		app = AniIosKt.startIosApp()
 	}

@@ -139,6 +139,32 @@
     <string name="tv_update_install_hint">If the installer does not open, allow Animeko TV to install unknown apps in system settings, then select Install again.</string>
     <string name="tv_update_expired_message">This version is no longer supported. Update to keep using Animeko. You can also download the latest version from https://myani.org</string>
     <string name="tv_update_expired_message_with_latest">This version is no longer supported. Update to %1$s to keep using Animeko. You can also download it from https://myani.org</string>
+    <string name="tv_schedule_load_failed">Couldn’t load. Check your network and try again.</string>
+    <string name="tv_retry">Retry</string>
+    <string name="tv_schedule_empty_day">No new anime on this day</string>
+    <string name="tv_search_hint">Enter a keyword, then press Search on the keyboard</string>
+    <string name="tv_search_no_results">No matching anime found</string>
+    <string name="tv_search_placeholder">Search anime…</string>
+    <string name="tv_login_title">Sign in to Animeko</string>
+    <string name="tv_login_subtitle">Enter your email and we’ll send a 6-digit code</string>
+    <string name="tv_login_email">Email address</string>
+    <string name="tv_login_sending">Sending…</string>
+    <string name="tv_login_resend_in">Resend (%1$ss)</string>
+    <string name="tv_login_send_code">Send code</string>
+    <string name="tv_login_enter_code">Enter the code</string>
+    <string name="tv_login_sent_to">Sent to %1$s</string>
+    <string name="tv_login_sent_to_existing">Sent to %1$s · Signing in to an existing account</string>
+    <string name="tv_login_sent_to_new">Sent to %1$s · A new account will be created</string>
+    <string name="tv_login_code">6-digit code</string>
+    <string name="tv_login_verifying">Verifying…</string>
+    <string name="tv_login_sign_in">Sign in</string>
+    <string name="tv_login_reenter_email">Change email</string>
+    <string name="tv_login_error_code">Incorrect code</string>
+    <string name="tv_login_error_email_used">This email is already in use</string>
+    <string name="tv_login_error_rate_limited">Too many requests. Try again later.</string>
+    <string name="tv_login_error_send">Couldn’t send. Check the email address and your network.</string>
+    <string name="tv_login_error_sign_in">Couldn’t sign in. Please try again.</string>
+    <string name="tv_collection_empty">Nothing here yet. Find some anime on the Explore page.</string>
 </resources>
 
 <!--@formatter:on-->

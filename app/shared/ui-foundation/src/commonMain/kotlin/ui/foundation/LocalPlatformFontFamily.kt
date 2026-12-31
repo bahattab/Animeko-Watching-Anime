@@ -18,6 +18,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.intl.LocaleList
+import me.him188.ani.app.ui.lang.isRtl
 
 val LocalPlatformFontFamily = compositionLocalOf<PlatformFontFamily> {
     error("No PlatformFontFamily provided")
@@ -101,6 +102,7 @@ fun cjkFallbackLocaleList(
  *
  * - 当宿主系统本身已是中文且与目标简/繁偏好一致时返回空列表，保留系统默认主字体与原生 CJK 回退；
  * - 仅在非中文系统（如 `en-US`）或跨简繁切换时，为 Windows 与 macOS 返回对应无衬线 CJK 主字体候选；
+ * - 应用语言为阿拉伯语时，Windows 使用含阿拉伯文字形的 Segoe UI，macOS 保留系统默认主字体；
  * - Linux 保持默认行为（返回空列表）。
  */
 fun desktopPrimaryFontCandidates(
@@ -109,6 +111,10 @@ fun desktopPrimaryFontCandidates(
     systemLocale: Locale,
 ): List<String> {
     if (os == DesktopOs.LINUX) return emptyList()
+    if (appLanguage?.isRtl == true) {
+        // CJK 主字体不含阿拉伯文字形
+        return if (os == DesktopOs.WINDOWS) listOf("Segoe UI") else emptyList()
+    }
     val systemCjk = systemLocale.cjkScriptPreferenceOrNull()
     val targetCjk = resolveCjkPreference(appLanguage, systemLocale)
     if (systemCjk == targetCjk) return emptyList()

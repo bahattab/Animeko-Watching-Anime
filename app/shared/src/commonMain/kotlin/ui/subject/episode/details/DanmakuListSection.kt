@@ -40,7 +40,6 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -55,6 +54,7 @@ import me.him188.ani.app.data.models.danmaku.DanmakuQualityFilter
 import me.him188.ani.app.ui.episode.danmaku.DanmakuServiceIcon
 import me.him188.ani.app.ui.episode.danmaku.DanmakuSourceChips
 import me.him188.ani.app.ui.foundation.lists.LazyListVerticalScrollbar
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.danmakuQualityText
 import me.him188.ani.app.ui.lang.danmaku_load_failed

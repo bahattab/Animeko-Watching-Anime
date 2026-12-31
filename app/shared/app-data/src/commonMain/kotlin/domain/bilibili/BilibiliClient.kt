@@ -70,7 +70,7 @@ class BilibiliClient(
         val data = response.requireData()
         when (data.code) {
             0 -> parseLoginSession(data.url, setCookies)?.let { BilibiliLoginPollResult.Confirmed(it) }
-                ?: throw BilibiliApiException(data.code, "登录成功但没有得到 Cookie")
+                ?: throw BilibiliApiException(data.code, "Logged in but received no cookie")
 
             86101 -> BilibiliLoginPollResult.WaitingForScan
             86090 -> BilibiliLoginPollResult.WaitingForConfirmation
@@ -120,13 +120,13 @@ class BilibiliClient(
             json.decodeFromString(BilibiliResponse.serializer(serializer<T>()), body)
         } catch (_: SerializationException) {
             // 异常信息会带上部分响应, 而登录响应里有 Cookie
-            throw BilibiliApiException(-1, "无法解析 ${response.request.url.encodedPath} 的响应")
+            throw BilibiliApiException(-1, "Cannot parse the response of ${response.request.url.encodedPath}")
         }
     }
 
     private fun <T> BilibiliResponse<T>.requireData(): T {
         if (code != 0) throw BilibiliApiException(code, message)
-        return data ?: throw BilibiliApiException(code, "响应中没有数据")
+        return data ?: throw BilibiliApiException(code, "The response contains no data")
     }
 
     @Serializable

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ Copyright (C) 2024-2025 OpenAni and contributors.
+  ~
+  ~ 此源代码的使用受 GNU AFFERO GENERAL PUBLIC LICENSE version 3 许可证的约束, 可以在以下链接找到该许可证.
+  ~ Use of this source code is governed by the GNU AGPLv3 license, which can be found at the following link.
+  ~
+  ~ https://github.com/open-ani/ani/blob/main/LICENSE
+  -->
+
+<!--@formatter:off-->
+
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="settings_media_preference_title">تفضيلات اختيار الموارد</string>
+    <string name="settings_media_preference_description">تعيين تفضيلات اختيار الموارد الافتراضية. يؤثر ذلك في التشغيل عبر الإنترنت والتنزيل المؤقت معًا</string>
+    <string name="settings_media_preference_override_notice">الاختيار الذي تجريه أثناء تشغيل كل أنمي يتجاوز هذه الإعدادات</string>
+    <string name="settings_media_any">أي</string>
+    <string name="settings_media_none">لا شيء</string>
+    <string name="settings_media_subtitle_language">لغة الترجمة</string>
+    <string name="settings_media_resolution">الدقة</string>
+    <string name="settings_media_resolution_description">ستظل مستويات الدقة غير المحددة ظاهرة، لكنها لن تُختار تلقائيًا</string>
+    <string name="settings_media_alliance">مجموعة الترجمة</string>
+    <string name="settings_media_alliance_description">يدعم التعابير النمطية مفصولةً بفواصل. الأولوية الأعلى للتعابير المذكورة أولًا\n\nمثال: 桜都, 喵萌, 北宇治\nتُفضَّل موارد مجموعة الترجمة 桜都 ثم 喵萌 وهكذا</string>
+    <string name="settings_media_advanced_settings">إعدادات متقدمة</string>
+    <string name="settings_media_advanced_settings_description">ضبط دقيق لخوارزمية الاختيار التلقائي لمصدر البيانات. لا تحتاج عادةً إلى تعديل هذه الإعدادات</string>
+    <string name="settings_media_source_web">عبر الإنترنت (موصى به)</string>
+    <string name="settings_media_source_bt">BT</string>
+    <string name="settings_media_source_no_preference">دون تفضيل</string>
+    <string name="settings_media_prefer_source_type">نوع مصدر البيانات المفضّل</string>
+    <string name="settings_media_prefer_source_type_description">المصادر على الإنترنت أسرع تحميلًا لكن دقتها قد تكون أقل، ومصادر BT على العكس</string>
+    <string name="settings_media_fast_select_web">الاختيار السريع للمصادر على الإنترنت</string>
+    <string name="settings_media_fast_select_web_description">الترتيب حسب مصدر البيانات والاختيار فور اكتمال استعلام المصادر الأعلى ترتيبًا دون انتظار المصادر الأخرى. يقلل وقت الانتظار كثيرًا</string>
+    <string name="settings_media_wait_time_none">دون انتظار</string>
+    <string name="settings_media_wait_time_3s">بعد 3 ثوانٍ</string>
+    <string name="settings_media_wait_time_5s">بعد 5 ثوانٍ</string>
+    <string name="settings_media_wait_time_8s">بعد 8 ثوانٍ</string>
+    <string name="settings_media_wait_time_10s">بعد 10 ثوانٍ</string>
+    <string name="settings_media_wait_time_15s">بعد 15 ثانية</string>
+    <string name="settings_media_wait_time_20s">بعد 20 ثانية</string>
+    <string name="settings_media_wait_time_30s">بعد 30 ثانية</string>
+    <string name="settings_media_wait_time_infinite">بلا حدود</string>
+    <string name="settings_media_video_link_resolve_timeout">مهلة تحليل رابط الفيديو</string>
+    <string name="settings_media_video_link_resolve_timeout_description">أقصى مدة مسموح بها لتحليل الرابط النهائي القابل للتشغيل في المصادر على الإنترنت. إذا طال التحليل، يفشل التشغيل أسرع ليبدّل المصدر أو يعيد المحاولة مبكرًا. يُنصح بمدة من 8 إلى 15 ثانية</string>
+    <string name="settings_media_max_wait_time">أقصى وقت انتظار</string>
+    <string name="settings_media_max_wait_time_description">أقصى وقت انتظار لكل استعلام. عند انتهائه، يُختار مصدر بيانات تلقائيًا من المصادر المكتملة وفق تفضيلاتك. إذا كان الوقت قصيرًا جدًا فقد تُتجاهل تفضيلاتك، وإذا كان أطول فسيلبيها بشكل أفضل لكن قد يبطئ بدء التشغيل. يُنصح بمدة من 5 إلى 10 ثوانٍ</string>
+    <string name="settings_media_web_search_cache_ttl">مدة الاحتفاظ بنتائج بحث الويب</string>
+    <string name="settings_media_web_search_cache_ttl_description">إعادة استخدام نتائج بحث مصادر الويب عند تبديل الحلقات أو العودة السريعة إلى المشغّل. المدة الفعلية هي الأصغر بين هذه القيمة والقيمة التي يحددها كل مصدر</string>
+    <string name="settings_media_cache_ttl_none">دون احتفاظ</string>
+    <string name="settings_media_cache_ttl_5min">5 دقائق</string>
+    <string name="settings_media_cache_ttl_15min">15 دقيقة</string>
+    <string name="settings_media_cache_ttl_30min">30 دقيقة</string>
+    <string name="settings_media_cache_ttl_1h">ساعة واحدة</string>
+    <string name="settings_media_cache_ttl_6h">6 ساعات</string>
+    <string name="settings_media_cache_ttl_1d">يوم واحد</string>
+    <string name="settings_media_show_disabled">إظهار مصادر البيانات المعطّلة</string>
+    <string name="settings_media_show_disabled_description">أثناء التشغيل، تُعرض مصادر البيانات المعطّلة في إعدادات «إدارة مصادر البيانات» باللون الرمادي بدلًا من إخفائها. يتيح ذلك تفعيلها مؤقتًا عندما لا تتوفر موارد في المصادر المفضّلة</string>
+    <string name="settings_media_image_captcha_auto_solve">حل رموز التحقق المصورة تلقائيًا</string>
+    <string name="settings_media_image_captcha_auto_solve_description">استخدام النموذج المدمج دون اتصال للتعرف على رموز التحقق المصورة في المصادر على الإنترنت وتجاوزها تلقائيًا دون إدخال يدوي. يجري التعرف على جهازك بالكامل ولا تُرفع أي صور. عند التعطيل، يجب حل الرموز يدويًا</string>
+    <string name="settings_media_hide_no_subtitle">إخفاء الموارد دون ترجمة</string>
+    <string name="settings_media_hide_no_subtitle_description">يمكنه استبعاد بعض الموارد الخام، لكنه قد يستبعد أيضًا موارد لم يُكتشف نوع ترجمتها</string>
+    <string name="settings_media_hide_single_episode">إخفاء موارد BT ذات الحلقة الواحدة بعد عام</string>
+    <string name="settings_media_hide_single_episode_description">تنعدم سرعة موارد الحلقة الواحدة عادةً بعد مرور عام على اكتمال الأنمي</string>
+    <string name="settings_media_prefer_seasons">إعطاء الأولوية لمجموعات الموسم الكامل في موارد BT</string>
+    <string name="settings_media_prefer_seasons_description">موارد الموسم الكامل أسرع عادةً، ويُنصح بتفعيل هذا الخيار</string>
+    <string name="settings_media_auto_enable_last">تفعيل آخر مصدر بيانات فُعّل مؤقتًا بشكل تلقائي</string>
+    <string name="settings_media_auto_enable_last_description">إذا كان مصدر بيانات معطّلًا في إعدادات «إدارة مصادر البيانات» لكنه استُخدم عند مشاهدة أنمي، فسيُفعَّل هذا المصدر تلقائيًا عند تشغيل الأنمي نفسه في المرة التالية</string>
+    <string name="settings_media_auto_cache_none">الإعداد الحالي: دون تخزين تلقائي</string>
+    <string name="settings_media_auto_cache_all">الإعداد الحالي: تخزين جميع الحلقات غير المشاهَدة تلقائيًا، </string>
+    <string name="settings_media_auto_cache_partial">الإعداد الحالي: عدد الحلقات المخزّنة تلقائيًا بعد التقدم الحالي %d، </string>
+    <string name="settings_media_auto_cache_space">المساحة المقدّرة %s لكل أنمي</string>
+    <string name="settings_media_sort_tip">اضغط مطولًا للترتيب، والأولوية للعناصر الأعلى.\nكلما قلّ عدد العناصر المحددة زادت سرعة الاستعلام.</string>
+</resources>

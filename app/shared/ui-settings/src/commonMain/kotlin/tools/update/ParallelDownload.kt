@@ -84,7 +84,7 @@ suspend fun HttpClient.downloadToFile(
         when (val probe = probeDownload(currentUrl, target, onProgress)) {
             is DownloadProbe.Redirect -> {
                 if (++redirects > MAX_REDIRECTS) {
-                    throw DownloadHttpException(HttpStatusCode.Found, "重定向次数过多: $url")
+                    throw DownloadHttpException(HttpStatusCode.Found, "Too many redirects: $url")
                 }
                 currentUrl = resolveRedirect(currentUrl, probe.location)
             }
@@ -133,14 +133,14 @@ private suspend fun HttpClient.probeDownload(
         when {
             status.value in 300..399 -> DownloadProbe.Redirect(
                 response.headers[HttpHeaders.Location]
-                    ?: throw DownloadHttpException(status, "服务器返回了重定向但没有 Location 头"),
+                    ?: throw DownloadHttpException(status, "The server returned a redirect without a Location header"),
             )
 
             status == HttpStatusCode.PartialContent -> {
                 // Content-Range: bytes 0-0/<total>
                 val totalBytes = response.headers[HttpHeaders.ContentRange]
                     ?.substringAfterLast('/')?.toLongOrNull()?.takeIf { it > 0 }
-                    ?: throw DownloadHttpException(status, "服务器返回的 Content-Range 没有文件大小")
+                    ?: throw DownloadHttpException(status, "The Content-Range returned by the server has no file size")
                 DownloadProbe.RangeSupported(response.request.url.toString(), totalBytes)
             }
 
@@ -220,7 +220,7 @@ private suspend fun HttpClient.downloadChunk(
                 when {
                     response.status == HttpStatusCode.PartialContent -> {}
                     // 不读响应体: 服务器没按 Range 返回时响应体是整个文件
-                    response.status.isSuccess() -> throw DownloadHttpException(response.status, "服务器没有按 Range 返回分块")
+                    response.status.isSuccess() -> throw DownloadHttpException(response.status, "The server did not honor the Range request")
                     else -> throw response.toDownloadException()
                 }
                 writeBody(response, file) { read ->
@@ -230,7 +230,7 @@ private suspend fun HttpClient.downloadChunk(
             }
             val expected = range.last - range.first + 1
             if (written != expected) {
-                throw IOException("分块 $range 应有 $expected 字节, 实际收到 $written 字节")
+                throw IOException("Chunk $range should have $expected bytes, but received $written bytes")
             }
             return
         } catch (e: CancellationException) {

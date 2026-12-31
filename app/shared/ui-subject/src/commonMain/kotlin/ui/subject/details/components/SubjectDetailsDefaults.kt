@@ -13,19 +13,19 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import me.him188.ani.app.ui.foundation.OutlinedTag
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.subject.AiringLabel
 import me.him188.ani.app.ui.subject.AiringLabelState
 import me.him188.ani.app.ui.subject.renderSubjectSeason
 import me.him188.ani.datasources.api.PackedDate
 
 object SubjectDetailsDefaults {
-    val TabRowWidth = 80.dp * 3 // 240.dp, 三个 Tab 的宽度
+    val TabRowWidth = 320.dp // 三个 Tab 的宽度, 足够完整显示英文标签
     val MaximumContentWidth = 1300.dp
 }
 

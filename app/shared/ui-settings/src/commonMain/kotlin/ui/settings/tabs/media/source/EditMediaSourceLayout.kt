@@ -28,7 +28,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Switch
-import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
@@ -52,6 +51,7 @@ import kotlinx.coroutines.flow.map
 import me.him188.ani.app.tools.MonoTasker
 import me.him188.ani.app.ui.foundation.BackgroundScope
 import me.him188.ani.app.ui.foundation.HasBackgroundScope
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.settings_media_source_add_button
 import me.him188.ani.app.ui.lang.settings_media_source_cancel
@@ -272,7 +272,7 @@ internal fun EditMediaSourceDialog(
                                     onValueChange = { argument.value = argument.parameter.sanitize(it) },
                                     label = { Text(argument.name) },
                                     placeholder = argument.parameter.placeholder?.let { { Text(it) } },
-                                    supportingText = argument.description?.let { { Text(it) } },
+                                    supportingText = argument.description?.let { { Text(renderMediaSourceText(it)) } },
                                     isError = argument.isError,
                                     shape = MaterialTheme.shapes.medium,
                                 )
@@ -330,7 +330,7 @@ private fun SimpleEnumArgument(argument: SimpleEnumArgumentState, modifier: Modi
                 readOnly = true,
                 singleLine = true,
                 label = { Text(argument.name) },
-                supportingText = argument.description?.let { { Text(it) } },
+                supportingText = argument.description?.let { { Text(renderMediaSourceText(it)) } },
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
                 colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
                 shape = MaterialTheme.shapes.medium,
@@ -367,7 +367,7 @@ private fun BooleanArgument(argument: BooleanArgumentState, modifier: Modifier =
             ProvideTextStyle(MaterialTheme.typography.labelMedium) {
                 argument.description?.let { desc ->
                     Text(
-                        desc,
+                        renderMediaSourceText(desc),
                         Modifier.padding(top = 2.dp),
                     )
                 }

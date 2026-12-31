@@ -21,7 +21,6 @@ import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
-import me.him188.ani.app.data.models.preference.NsfwMode
 import me.him188.ani.client.models.AniFavourite
 import me.him188.ani.client.models.AniSelfRatingInfo
 import me.him188.ani.client.models.AniSubjectCollection
@@ -61,7 +60,7 @@ class SubjectSearchCompletionsTest {
     private suspend fun parseSearchSubjectId(query: String): Int? {
         var requestedId: Int? = null
         SubjectSearchCompletions.flow(
-            query, NsfwMode.HIDE, emptySet(),
+            query, emptySet(),
             getSubject = {
                 requestedId = it
                 null
@@ -73,7 +72,7 @@ class SubjectSearchCompletionsTest {
     private suspend fun parseSearchEpisodeId(query: String): Int? {
         var requestedId: Int? = null
         SubjectSearchCompletions.flow(
-            query, NsfwMode.HIDE, emptySet(), { null },
+            query, emptySet(), { null },
             getEpisodeSubjectId = {
                 requestedId = it
                 null
@@ -84,13 +83,12 @@ class SubjectSearchCompletionsTest {
 
     private suspend fun loadSubjectSearchCompletions(
         query: String,
-        nsfwMode: NsfwMode,
         excludedIds: Set<Int>,
         getSubject: suspend (Int) -> AniSubjectCollection?,
         getEpisodeSubjectId: suspend (Int) -> Int? = { null },
         searchKeywords: suspend (String) -> List<String>,
     ) = SubjectSearchCompletions.flow(
-        query, nsfwMode, excludedIds, getSubject, getEpisodeSubjectId, searchKeywords,
+        query, excludedIds, getSubject, getEpisodeSubjectId, searchKeywords,
     ).last()
 
     @Test
@@ -125,7 +123,7 @@ class SubjectSearchCompletionsTest {
     fun `resolved subject returns name id and unmodified input without keyword lookup`() = runTest {
         val input = "  推荐：$url  "
         val result = loadSubjectSearchCompletions(
-            input, NsfwMode.HIDE, emptySet(),
+            input, emptySet(),
             getSubject = {
                 assertEquals(id, it)
                 subject
@@ -138,7 +136,7 @@ class SubjectSearchCompletionsTest {
     @Test
     fun `deduplicates candidates in order and normalizes only the id candidate`() = runTest {
         suspend fun completions(input: String, name: String = subject.nameCn) = loadSubjectSearchCompletions(
-            input, NsfwMode.HIDE, emptySet(), { subject.copy(nameCn = name) },
+            input, emptySet(), { subject.copy(nameCn = name) },
         ) { error("Unexpected keyword lookup") }
 
         assertEquals(listOf("番剧名称", "$id"), completions("$id"))
@@ -149,7 +147,7 @@ class SubjectSearchCompletionsTest {
     @Test
     fun `uses original title when chinese title is blank`() = runTest {
         val result = loadSubjectSearchCompletions(
-            url, NsfwMode.HIDE, emptySet(), { subject.copy(nameCn = "  ") },
+            url, emptySet(), { subject.copy(nameCn = "  ") },
         ) { error("Unexpected keyword lookup") }
         assertEquals(listOf(subject.name, "$id", url), result)
     }
@@ -169,7 +167,7 @@ class SubjectSearchCompletionsTest {
         val calls = mutableListOf<String>()
         val input = "  推荐：$episodeUrl  "
         val result = loadSubjectSearchCompletions(
-            input, NsfwMode.HIDE, emptySet(),
+            input, emptySet(),
             getSubject = {
                 calls += "subject:$it"
                 subject
@@ -187,7 +185,7 @@ class SubjectSearchCompletionsTest {
     fun `subject links and bare numbers retain priority over episode lookup`() = runTest {
         for (input in listOf("$id", "$episodeUrl $url")) {
             val result = loadSubjectSearchCompletions(
-                input, NsfwMode.HIDE, emptySet(), { subject },
+                input, emptySet(), { subject },
                 getEpisodeSubjectId = { error("Subject ID takes priority") },
             ) { error("Unexpected fallback") }
             assertEquals(listOf(subject.nameCn, "$id", input).distinct(), result)
@@ -201,7 +199,7 @@ class SubjectSearchCompletionsTest {
         )
         for (lookup in lookups) {
             val result = loadSubjectSearchCompletions(
-                episodeUrl, NsfwMode.HIDE, emptySet(), { error("No valid subject ID") }, lookup,
+                episodeUrl, emptySet(), { error("No valid subject ID") }, lookup,
             ) {
                 assertEquals(episodeUrl, it)
                 listOf("fallback")
@@ -219,7 +217,7 @@ class SubjectSearchCompletionsTest {
         )
         for ((excluded, parent) in cases) {
             val result = loadSubjectSearchCompletions(
-                episodeUrl, NsfwMode.HIDE, excluded,
+                episodeUrl, excluded,
                 getSubject = {
                     assertTrue(excluded.isEmpty())
                     parent
@@ -237,7 +235,7 @@ class SubjectSearchCompletionsTest {
     fun `episode and parent lookup share the three second head start and can finish later`() = runTest {
         var keywordStartedAt = -1L
         val result = SubjectSearchCompletions.flow(
-            episodeUrl, NsfwMode.HIDE, emptySet(),
+            episodeUrl, emptySet(),
             getSubject = {
                 delay(3_000)
                 subject
@@ -264,7 +262,7 @@ class SubjectSearchCompletionsTest {
         var cancelled = false
         val job = launch {
             loadSubjectSearchCompletions(
-                episodeUrl, NsfwMode.HIDE, emptySet(), { error("Cancelled episode has no parent") },
+                episodeUrl, emptySet(), { error("Cancelled episode has no parent") },
                 getEpisodeSubjectId = {
                     try {
                         awaitCancellation()
@@ -280,12 +278,11 @@ class SubjectSearchCompletionsTest {
     }
 
     private suspend fun assertFallback(
-        nsfwMode: NsfwMode = NsfwMode.HIDE,
         excludedIds: Set<Int> = emptySet(),
         getSubject: suspend (Int) -> AniSubjectCollection?,
     ) {
         val keywords = mutableListOf<String>()
-        val result = loadSubjectSearchCompletions(url, nsfwMode, excludedIds, getSubject) {
+        val result = loadSubjectSearchCompletions(url, excludedIds, getSubject) {
             keywords += it
             listOf("关键词候选")
         }
@@ -320,16 +317,8 @@ class SubjectSearchCompletionsTest {
     }
 
     @Test
-    fun `nsfw candidates obey each existing mode`() = runTest {
-        val nsfw = subject.copy(nsfw = true)
-        assertFallback(nsfwMode = NsfwMode.HIDE) { nsfw }
-        assertFallback(nsfwMode = NsfwMode.BLUR) { nsfw }
-        assertEquals(
-            listOf(subject.nameCn, "$id", url),
-            loadSubjectSearchCompletions(url, NsfwMode.DISPLAY, emptySet(), { nsfw }) {
-                error("Visible NSFW subject must resolve")
-            },
-        )
+    fun `nsfw candidates fall back to keywords`() = runTest {
+        assertFallback { subject.copy(nsfw = true) }
     }
 
     @Test
@@ -342,7 +331,7 @@ class SubjectSearchCompletionsTest {
         var ordinaryCancelled = false
         var keywordStartedAt = -1L
         val results = SubjectSearchCompletions.flow(
-            url, NsfwMode.HIDE, emptySet(), { delay(10_000); subject },
+            url, emptySet(), { delay(10_000); subject },
         ) {
             keywordStartedAt = currentTime
             try {
@@ -360,7 +349,7 @@ class SubjectSearchCompletionsTest {
     @Test
     fun `specific success within three seconds never starts keyword lookup`() = runTest {
         val result = SubjectSearchCompletions.flow(
-            "$id", NsfwMode.HIDE, emptySet(), {
+            "$id", emptySet(), {
                 delay(2_999)
                 subject
             },
@@ -376,7 +365,7 @@ class SubjectSearchCompletionsTest {
         val ordinary = listOf("普通候选", subject.nameCn, "$id", url)
         val job = launch {
             SubjectSearchCompletions.flow(
-                url, NsfwMode.HIDE, emptySet(), {
+                url, emptySet(), {
                     delay(7_000)
                     subject
                 },
@@ -405,7 +394,7 @@ class SubjectSearchCompletionsTest {
     @Test
     fun `early lookup failure starts fallback immediately`() = runTest {
         val result = SubjectSearchCompletions.flow(
-            url, NsfwMode.HIDE, emptySet(), {
+            url, emptySet(), {
                 delay(100)
                 null
             },
@@ -420,7 +409,7 @@ class SubjectSearchCompletionsTest {
     fun `late filtered lookup keeps already displayed ordinary results without duplicates`() = runTest {
         var keywordCalls = 0
         val result = SubjectSearchCompletions.flow(
-            url, NsfwMode.HIDE, emptySet(), {
+            url, emptySet(), {
                 delay(5_000)
                 subject.copy(nsfw = true)
             },
@@ -435,7 +424,7 @@ class SubjectSearchCompletionsTest {
     @Test
     fun `ordinary failure does not cancel a successful specific lookup`() = runTest {
         val result = SubjectSearchCompletions.flow(
-            url, NsfwMode.HIDE, emptySet(), {
+            url, emptySet(), {
                 delay(7_000)
                 subject
             },
@@ -448,7 +437,7 @@ class SubjectSearchCompletionsTest {
     fun `both parallel lookups failing propagates the keyword error`() = runTest {
         val error = assertFailsWith<IllegalStateException> {
             SubjectSearchCompletions.flow(
-                url, NsfwMode.HIDE, emptySet(), {
+                url, emptySet(), {
                     delay(7_000)
                     error("Subject lookup failed")
                 },
@@ -464,7 +453,7 @@ class SubjectSearchCompletionsTest {
         val results = mutableListOf<List<String>>()
         val job = launch {
             SubjectSearchCompletions.flow(
-                url, NsfwMode.HIDE, emptySet(), {
+                url, emptySet(), {
                     try {
                         awaitCancellation()
                     } finally {
@@ -491,7 +480,7 @@ class SubjectSearchCompletionsTest {
     fun `late failure awaits the one already running keyword request`() = runTest {
         var calls = 0
         val result = SubjectSearchCompletions.flow(
-            url, NsfwMode.HIDE, emptySet(), {
+            url, emptySet(), {
                 delay(4_000)
                 null
             },
@@ -509,7 +498,7 @@ class SubjectSearchCompletionsTest {
     fun `request cancellation propagates without keyword lookup`() = runTest {
         assertFailsWith<CancellationException> {
             loadSubjectSearchCompletions(
-                url, NsfwMode.HIDE, emptySet(), { throw CancellationException("Cancelled") },
+                url, emptySet(), { throw CancellationException("Cancelled") },
             ) { error("Cancellation must not trigger fallback") }
         }
     }
@@ -519,7 +508,7 @@ class SubjectSearchCompletionsTest {
         var started = false
         var cancelled = false
         val job = launch {
-            loadSubjectSearchCompletions(url, NsfwMode.HIDE, emptySet(), {
+            loadSubjectSearchCompletions(url, emptySet(), {
                 started = true
                 try {
                     awaitCancellation()
@@ -537,7 +526,7 @@ class SubjectSearchCompletionsTest {
     @Test
     fun `ordinary input uses the existing trimmed keyword query`() = runTest {
         val result = loadSubjectSearchCompletions(
-            "  普通关键词  ", NsfwMode.HIDE, emptySet(), { error("Not an ID") },
+            "  普通关键词  ", emptySet(), { error("Not an ID") },
         ) {
             assertEquals("普通关键词", it)
             listOf("普通候选")
@@ -548,7 +537,7 @@ class SubjectSearchCompletionsTest {
     @Test
     fun `keyword failure is propagated to paging error handling`() = runTest {
         assertFailsWith<IllegalStateException> {
-            loadSubjectSearchCompletions(url, NsfwMode.HIDE, emptySet(), { null }) {
+            loadSubjectSearchCompletions(url, emptySet(), { null }) {
                 throw IllegalStateException("Keyword search failed")
             }
         }

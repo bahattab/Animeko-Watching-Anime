@@ -132,19 +132,6 @@ fun SearchPageState.toggleTagSelection(
     )
 }
 
-/**
- * 切换筛选栏展示的标签分类. 不在 [tagKinds] 中的已选标签作为自定义标签展示.
- */
-fun SearchPageState.withTagKinds(tagKinds: List<CanonicalTagKind>): SearchPageState {
-    if (tagKinds == searchFilterState.tagKinds) {
-        return this
-    }
-
-    return copy(
-        searchFilterState = buildSearchFilterState(query.tags.orEmpty(), tagKinds),
-    )
-}
-
 fun buildSearchFilterState(
     selectedTags: List<String>,
     tagKinds: List<CanonicalTagKind> = SearchFilterState.DEFAULT_TAG_KINDS,

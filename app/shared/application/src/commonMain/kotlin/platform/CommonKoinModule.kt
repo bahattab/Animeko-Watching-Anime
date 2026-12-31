@@ -66,6 +66,9 @@ import me.him188.ani.app.domain.cast.CastPlayerFactory
 import me.him188.ani.app.domain.cast.DlnaCastService
 import me.him188.ani.app.domain.torrent.TorrentEngineType
 import me.him188.ani.app.domain.torrent.engines.PikPakEngine
+import me.him188.ani.app.domain.translation.ContentTranslationService
+import me.him188.ani.app.domain.translation.GoogleTranslationBackend
+import me.him188.ani.app.domain.translation.LibreTranslateBackend
 import me.him188.ani.torrent.pikpak.PikPakCredentials
 import me.him188.ani.torrent.pikpak.PikPakSessionStoreAdapter
 import me.him188.ani.utils.io.inSystem
@@ -253,6 +256,16 @@ private fun KoinApplication.otherModules(
             maxSessions = browserFactory.recommendedMaxSessions,
         )
     }
+    single<ContentTranslationService> {
+        val client = get<HttpClientProvider>().get(ScopedHttpClientUserAgent.ANI)
+        ContentTranslationService(
+            backgroundScope = coroutineScope,
+            createBackend = { settings ->
+                if (settings.serverUrl.isBlank()) GoogleTranslationBackend(client)
+                else LibreTranslateBackend(client, settings.serverUrl, settings.serverApiKey)
+            },
+        )
+    }
     single<VersionExpiryService> { DefaultVersionExpiryService() }
     // Wire Global HTTP event bus to VersionExpiryService
     run {
@@ -310,7 +323,7 @@ private fun KoinApplication.otherModules(
     }
     single { EpisodeSubjectRepository(aniApiProvider.episodesApi) }
 
-    single<BangumiRelatedPeopleService> { BangumiRelatedPeopleService(get<AniApiProvider>().subjectApi) }
+    single<BangumiRelatedPeopleService> { BangumiRelatedPeopleService(get<AniApiProvider>().subjectApi, get()) }
     single<BangumiCommentService> { BangumiBangumiCommentServiceImpl(get<AniApiProvider>().subjectApi) }
     single<AniEpisodeCommentService> { AniEpisodeCommentService(get<AniApiProvider>().episodesApi) }
     single<AniCommentReportService> { AniCommentReportService(get<AniApiProvider>().commentsApi) }

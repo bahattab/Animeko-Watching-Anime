@@ -1,0 +1,174 @@
+<!--
+  ~ Copyright (C) 2024-2026 OpenAni and contributors.
+  ~
+  ~ 此源代码的使用受 GNU AFFERO GENERAL PUBLIC LICENSE version 3 许可证的约束, 可以在以下链接找到该许可证.
+  ~ Use of this source code is governed by the GNU AGPLv3 license, which can be found at the following link.
+  ~
+  ~ https://github.com/open-ani/ani/blob/main/LICENSE
+  -->
+
+<!--@formatter:off-->
+
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Remote control -->
+    <string name="tv_player_seek_preview">معاينة عند الموضع المحدد</string>
+    <string name="tv_player_remote_confirm">حسنًا</string>
+    <string name="tv_player_remote_back">رجوع</string>
+    <string name="tv_player_seek_jump">انتقال</string>
+    <string name="tv_player_show_recommendations">إظهار التوصيات</string>
+    <string name="tv_player_collapse_recommendations">زر الأعلى أو الرجوع للإغلاق</string>
+    <string name="tv_player_scroll_hint">↑↓ تمرير</string>
+    <string name="tv_player_scroll_reveal_hint">↑↓ تمرير · «موافق» لإظهار المحتوى المخفي</string>
+    <string name="tv_player_scroll_hide_hint">↑↓ تمرير · «موافق» لإخفاء المحتوى مجددًا</string>
+    <string name="tv_player_adjusting">جارٍ الضبط</string>
+    <string name="tv_player_following_host_hint">تتابع المضيف. أوقف المتابعة من %1$s أولًا.</string>
+
+    <string name="tv_rating_controls_hint">←/→ ضبط التقييم · «موافق» للإرسال · «رجوع» للإلغاء</string>
+
+    <!-- Playback -->
+    <string name="video_player_danmaku_on">التعليقات المتحركة مفعّلة</string>
+    <string name="video_player_danmaku_off">التعليقات المتحركة معطّلة</string>
+    <string name="video_player_retry">إعادة محاولة التشغيل</string>
+    <string name="video_player_select_another_source">اختيار مصدر آخر</string>
+    <string name="video_player_fast_forwarding">تقديم سريع بسرعة %1$s ▶▶</string>
+    <string name="video_player_no_subtitle_tracks">لا توجد ترجمات قابلة للتبديل في هذا المورد</string>
+    <string name="video_player_operation_failed">فشلت العملية. أعد المحاولة، وتأكد من تسجيل الدخول لإجراءات الحساب.</string>
+    <string name="video_player_chapter">الفصل</string>
+    <plurals name="video_player_skip_countdown">
+        <item quantity="zero">تخطي %2$s بعد %1$d ثانية</item>
+        <item quantity="one">تخطي %2$s بعد ثانية واحدة (%1$d)</item>
+        <item quantity="two">تخطي %2$s بعد ثانيتين (%1$d)</item>
+        <item quantity="few">تخطي %2$s بعد %1$d ثوانٍ</item>
+        <item quantity="many">تخطي %2$s بعد %1$d ثانية</item>
+        <item quantity="other">تخطي %2$s بعد %1$d ثانية</item>
+    </plurals>
+
+    <!-- Episodes and collection -->
+    <string name="subject_episode_actions">إجراءات الحلقة</string>
+    <string name="subject_episode_play_label">تشغيل %1$s</string>
+    <string name="subject_collection_remove_confirm_short">هل تريد إلغاء متابعة هذا الأنمي؟</string>
+    <string name="subject_collection_keep">الاستمرار في المتابعة</string>
+    <string name="subject_collection_change_only">تغيير حالة المتابعة فقط</string>
+    <string name="subject_collection_mark_all_watched_action">وضع علامة المشاهدة على جميع الحلقات</string>
+
+    <!-- Recommendations -->
+    <string name="subject_episode_recommendations_loading">جارٍ تحميل التوصيات…</string>
+    <string name="subject_episode_recommendations_empty">لا توجد توصيات</string>
+
+    <!-- Empty states -->
+    <string name="foundation_empty_content">لا يوجد محتوى</string>
+    <string name="foundation_loading">جارٍ التحميل…</string>
+    <string name="foundation_anonymous">مجهول</string>
+
+    <!-- Comments -->
+    <string name="comment_read_full">قراءة التعليق كاملًا</string>
+    <string name="comment_full">التعليق الكامل</string>
+    <string name="comment_load_failed">تعذّر تحميل التعليقات</string>
+    <string name="comment_show_hidden">إظهار المحتوى المخفي</string>
+    <string name="comment_hide_hidden">إخفاء المحتوى مجددًا</string>
+    <string name="comment_preview_quote">[اقتباس]</string>
+    <string name="comment_preview_image">[صورة]</string>
+
+    <!-- Danmaku -->
+    <string name="episode_danmaku_sources_timing">مصادر التعليقات المتحركة وتوقيتها</string>
+    <string name="episode_danmaku_timing">ضبط التوقيت</string>
+    <string name="episode_danmaku_match_title">مطابقة التعليقات المتحركة</string>
+    <string name="episode_danmaku_match_instructions">ابحث عن أنمي واختر الحلقة المطابقة</string>
+    <string name="episode_danmaku_match_subject_name">اسم الأنمي</string>
+    <string name="episode_danmaku_match_searching">جارٍ البحث…</string>
+    <string name="episode_danmaku_match_no_results">لا توجد نتائج مطابقة. غيّر الاسم وأعد المحاولة.</string>
+    <string name="episode_danmaku_match_back">العودة إلى نتائج الأنمي</string>
+    <string name="episode_danmaku_match_retry">البحث مجددًا</string>
+    <string name="episode_danmaku_match_empty_query">أدخل اسم أنمي</string>
+    <string name="episode_danmaku_match_failed">تعذّر تحميل النتائج. أعد المحاولة.</string>
+    <string name="episode_danmaku_match_updated">تم تحديث مطابقة التعليقات المتحركة</string>
+    <string name="episode_danmaku_match_approximate">%1$s · %2$s (مطابقة تقريبية)</string>
+    <string name="episode_danmaku_matched_current">مطابق لهذه الحلقة</string>
+    <string name="episode_danmaku_match_with_count">%1$s · التعليقات المتحركة: %2$d</string>
+
+    <!-- Sources -->
+    <string name="media_selector_default_line">الخط الافتراضي</string>
+    <string name="media_selector_select_source_short">المصدر</string>
+    <string name="media_selector_show_excluded">إظهار المصادر المستبعدة</string>
+    <string name="media_selector_source_count">مصادر البيانات: %1$d</string>
+    <string name="media_selector_query_again">البحث مجددًا</string>
+    <string name="media_selector_querying">جارٍ البحث في المصادر…</string>
+    <string name="media_selector_no_online_sources">لا تتوفر مصادر على الإنترنت. أضف مصدرًا من الإعدادات.</string>
+    <string name="media_selector_no_lines">لم يُعثر على خطوط متاحة</string>
+    <string name="media_selector_results_excluded">تم استبعاد النتائج</string>
+    <string name="media_selector_no_resources">لم يُعثر على موارد</string>
+    <string name="media_selector_waiting_query">بانتظار البحث</string>
+    <string name="media_selector_result_count">النتائج: %1$d</string>
+    <string name="media_selector_resource">مورد التشغيل</string>
+    <string name="media_selector_exclusion_manual">مستبعد: %1$s · ما زال بإمكانك اختياره يدويًا</string>
+    <string name="media_selector_exclusion_complete_single_episode">مورد لحلقة واحدة من أنمي مكتمل</string>
+    <string name="media_selector_exclusion_possibly_unsupported">قد لا يدعم المشغّل هذا المورد</string>
+    <string name="media_selector_exclusion_sequel">قد ينتمي إلى جزء لاحق</string>
+    <string name="media_selector_exclusion_other_season">قد ينتمي إلى موسم آخر</string>
+    <string name="media_selector_episode_info_failed">تعذّر تحميل معلومات الحلقة. ابحث مجددًا.</string>
+
+    <!-- Watch together -->
+    <string name="watch_together_leave_explanation">ستتوقف عن متابعة المضيف ويمكنك مواصلة المشاهدة بشكل مستقل.</string>
+    <string name="watch_together_invite_helper">شارك اسم الغرفة وكلمة المرور مع أصدقائك للمشاهدة معًا.</string>
+    <string name="tv_settings_sources_description">عرض المصادر وإدارة توفرها.</string>
+    <string name="tv_settings_subscriptions_description">تفعيل الاشتراك أو تعطيله يبدّل جميع مصادره أيضًا. ويمكن تبديل كل مصدر على حدة.</string>
+    <string name="tv_settings_subscription_sources_count">مصادر البيانات: %1$d</string>
+    <string name="tv_settings_reorder_hint">↑↓ اختيار عنصر · «تحديد» للنقل · «رجوع» لإنهاء الترتيب</string>
+    <string name="tv_settings_moving_hint">↑↓ نقل · «تحديد» لتأكيد الموضع · «رجوع» لإلغاء النقل</string>
+    <string name="tv_settings_open_on_tv">الفتح على هذا التلفاز</string>
+    <string name="tv_settings_scan_link">امسح الرمز بهاتفك لفتح هذه الصفحة</string>
+    <string name="tv_exploration_more_details">مزيد من التفاصيل</string>
+    <string name="tv_nav_schedule">الجدول</string>
+    <string name="tv_login_or">أو</string>
+    <string name="tv_login_qr_title">تسجيل الدخول بهاتفك</string>
+    <string name="tv_login_qr_hint">استخدم «المسح لتسجيل الدخول» في Animeko على هاتفك، أو امسح الرمز بكاميرا الهاتف</string>
+    <string name="tv_login_qr_expires_in">يُحدَّث رمز QR بعد %1$s</string>
+    <string name="tv_login_qr_content_description">رمز QR لتسجيل الدخول</string>
+    <string name="tv_login_qr_loading">جارٍ تحميل رمز QR…</string>
+    <string name="tv_login_qr_scanned">تم المسح</string>
+    <string name="tv_login_qr_scanned_hint">اضغط «تأكيد» على هاتفك</string>
+    <string name="tv_login_qr_scanned_account">الحساب: %1$s</string>
+    <string name="tv_login_qr_success">تم تسجيل الدخول</string>
+    <string name="tv_login_qr_rejected">تم الرفض على هاتفك</string>
+    <string name="tv_login_qr_failed">تعذّر تحميل رمز QR. تحقق من الشبكة</string>
+    <string name="tv_login_qr_refresh">تحديث رمز QR</string>
+    <string name="tv_settings_network">الشبكة</string>
+    <string name="tv_settings_proxy_address_invalid">أدخل عنوان وكيل HTTP(S) أو SOCKS صالحًا</string>
+    <string name="tv_update_download">تنزيل التحديث</string>
+    <string name="tv_update_install">تثبيت</string>
+    <string name="tv_update_cancel_download">إلغاء التنزيل</string>
+    <string name="tv_update_later">لاحقًا</string>
+    <string name="tv_update_downloading">جارٍ التنزيل… %1$s</string>
+    <string name="tv_update_download_failed">فشل التنزيل</string>
+    <string name="tv_update_install_hint">إذا لم يُفتح المثبّت، فاسمح لـ Animeko TV بتثبيت التطبيقات غير المعروفة من إعدادات النظام، ثم اختر «تثبيت» مجددًا.</string>
+    <string name="tv_update_expired_message">لم يعد هذا الإصدار مدعومًا. حدّثه لمواصلة استخدام Animeko. يمكنك أيضًا تنزيل أحدث إصدار من https://myani.org</string>
+    <string name="tv_update_expired_message_with_latest">لم يعد هذا الإصدار مدعومًا. حدّثه إلى %1$s لمواصلة استخدام Animeko. يمكنك أيضًا تنزيله من https://myani.org</string>
+    <string name="tv_schedule_load_failed">تعذّر التحميل. تحقق من الشبكة وحاول مجددًا.</string>
+    <string name="tv_retry">إعادة المحاولة</string>
+    <string name="tv_schedule_empty_day">لا توجد حلقات جديدة في هذا اليوم</string>
+    <string name="tv_search_hint">أدخل كلمة مفتاحية ثم اضغط زر البحث في لوحة المفاتيح</string>
+    <string name="tv_search_no_results">لم يُعثر على أنمي مطابق</string>
+    <string name="tv_search_placeholder">ابحث عن أنمي…</string>
+    <string name="tv_login_title">تسجيل الدخول إلى Animeko</string>
+    <string name="tv_login_subtitle">أدخل بريدك الإلكتروني وسنرسل إليك رمزًا من 6 أرقام</string>
+    <string name="tv_login_email">عنوان البريد الإلكتروني</string>
+    <string name="tv_login_sending">جارٍ الإرسال…</string>
+    <string name="tv_login_resend_in">إعادة الإرسال (%1$s ث)</string>
+    <string name="tv_login_send_code">إرسال الرمز</string>
+    <string name="tv_login_enter_code">أدخل الرمز</string>
+    <string name="tv_login_sent_to">أُرسل إلى %1$s</string>
+    <string name="tv_login_sent_to_existing">أُرسل إلى %1$s · الدخول إلى حساب موجود</string>
+    <string name="tv_login_sent_to_new">أُرسل إلى %1$s · سيُنشأ حساب جديد</string>
+    <string name="tv_login_code">رمز من 6 أرقام</string>
+    <string name="tv_login_verifying">جارٍ التحقق…</string>
+    <string name="tv_login_sign_in">تسجيل الدخول</string>
+    <string name="tv_login_reenter_email">تغيير البريد الإلكتروني</string>
+    <string name="tv_login_error_code">الرمز غير صحيح</string>
+    <string name="tv_login_error_email_used">هذا البريد الإلكتروني مستخدم بالفعل</string>
+    <string name="tv_login_error_rate_limited">طلبات كثيرة جدًا. حاول لاحقًا.</string>
+    <string name="tv_login_error_send">تعذّر الإرسال. تحقق من عنوان البريد ومن الشبكة.</string>
+    <string name="tv_login_error_sign_in">تعذّر تسجيل الدخول. حاول مرة أخرى.</string>
+    <string name="tv_collection_empty">لا شيء هنا بعد. ابحث عن أنمي في صفحة الاستكشاف.</string>
+</resources>
+
+<!--@formatter:on-->

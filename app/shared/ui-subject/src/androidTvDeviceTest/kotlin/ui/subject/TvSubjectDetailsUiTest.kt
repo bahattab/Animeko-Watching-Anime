@@ -358,7 +358,7 @@ class TvSubjectDetailsUiTest {
         val intents = mutableListOf<TvSubjectDetailsIntent>()
         mount({ TvSubjectDetailsUiState(content = content(), loggedIn = true) }, { intents += it }, reference = true)
         onNodeWithText("2024-05").assertIsDisplayed()
-        onNodeWithText("运动").assertIsDisplayed()
+        onNodeWithText("Sports").assertIsDisplayed()
         onNodeWithTag("tv-details-all-episodes").assertExists()
         onNodeWithTag("tv-details-comments-all").assertDoesNotExist()
         val page = onNodeWithTag("tv-subject-details").fetchSemanticsNode().boundsInRoot

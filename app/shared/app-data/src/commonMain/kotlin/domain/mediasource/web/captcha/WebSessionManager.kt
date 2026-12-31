@@ -74,7 +74,8 @@ class InteractiveSolveUi internal constructor(
     val onDismiss: () -> Unit,
     val onRefresh: () -> Unit,
 ) {
-    val title: String get() = normalizedSessionHost(request.pageUrl) ?: "验证码验证"
+    /** 站点 host. 无法从 URL 解析时为 `null`, 由对话框显示默认标题. */
+    val title: String? get() = normalizedSessionHost(request.pageUrl)
 }
 
 /**
