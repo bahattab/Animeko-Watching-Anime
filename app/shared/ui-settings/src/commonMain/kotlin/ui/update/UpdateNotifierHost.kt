@@ -52,6 +52,7 @@ import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.update_snackbar_new_version
 import me.him188.ani.app.ui.lang.update_snackbar_new_version_with_change
 import me.him188.ani.app.ui.lang.update_snackbar_view
+import me.him188.ani.app.ui.settings.tabs.AniHelperDestination
 import me.him188.ani.utils.platform.annotations.TestOnly
 import org.jetbrains.compose.resources.stringResource
 
@@ -157,7 +158,7 @@ fun BoxScope.UpdateNotifier(
             // 提示有新版本
 
             val onDetailsClick =
-                { uriHandler.openUri("https://github.com/open-ani/animeko/releases/tag/v${newVersion.name}") }
+                { uriHandler.openUri(AniHelperDestination.RELEASES) }
 
             when (layoutKind) {
                 UpdateNotifierLayoutKind.POPUP -> {

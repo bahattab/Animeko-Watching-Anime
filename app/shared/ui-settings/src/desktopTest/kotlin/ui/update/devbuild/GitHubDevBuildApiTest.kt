@@ -33,7 +33,7 @@ class GitHubDevBuildApiTest {
     fun `lists commits of the branch with github headers`() = runTest {
         var authorization: String? = "unset"
         val client = gitHubMockClient { request ->
-            assertEquals("/repos/open-ani/animeko/commits", request.url.encodedPath)
+            assertEquals("/repos/bahattab/Animeko-Watching-Anime/commits", request.url.encodedPath)
             assertEquals("main", request.url.parameters["sha"])
             assertEquals("30", request.url.parameters["per_page"])
             assertEquals("application/vnd.github+json", request.headers[HttpHeaders.Accept])
@@ -56,7 +56,7 @@ class GitHubDevBuildApiTest {
     @Test
     fun `lists push runs of the build workflow on the branch`() = runTest {
         val client = gitHubMockClient { request ->
-            assertEquals("/repos/open-ani/animeko/actions/workflows/build.yml/runs", request.url.encodedPath)
+            assertEquals("/repos/bahattab/Animeko-Watching-Anime/actions/workflows/build.yml/runs", request.url.encodedPath)
             assertEquals("main", request.url.parameters["branch"])
             assertEquals("push", request.url.parameters["event"])
             respondJson(RUNS_JSON)
@@ -71,7 +71,7 @@ class GitHubDevBuildApiTest {
     @Test
     fun `lists artifacts by name`() = runTest {
         val client = gitHubMockClient { request ->
-            assertEquals("/repos/open-ani/animeko/actions/artifacts", request.url.encodedPath)
+            assertEquals("/repos/bahattab/Animeko-Watching-Anime/actions/artifacts", request.url.encodedPath)
             assertEquals("ani-macos-aarch64.dmg", request.url.parameters["name"])
             respondJson(artifactsJson("ani-macos-aarch64.dmg"))
         }
@@ -112,10 +112,10 @@ class GitHubDevBuildApiTest {
         val api = GitHubDevBuildApi(client)
         assertEquals(
             "https://blob.example.com/a.zip",
-            api.resolveArtifactDownloadUrl("good", "https://api.github.com/repos/open-ani/animeko/actions/artifacts/10/zip"),
+            api.resolveArtifactDownloadUrl("good", "https://api.github.com/repos/bahattab/Animeko-Watching-Anime/actions/artifacts/10/zip"),
         )
         val e = assertFailsWith<GitHubApiException> {
-            api.resolveArtifactDownloadUrl("bad", "https://api.github.com/repos/open-ani/animeko/actions/artifacts/10/zip")
+            api.resolveArtifactDownloadUrl("bad", "https://api.github.com/repos/bahattab/Animeko-Watching-Anime/actions/artifacts/10/zip")
         }
         assertTrue(e.isUnauthorized)
     }
@@ -129,7 +129,7 @@ class GitHubDevBuildApiTest {
         }
         val timeSource = TestTimeSource()
         val api = GitHubDevBuildApi(client, timeSource = timeSource)
-        val url = api.artifactDownloadUrlProvider("token", "https://api.github.com/repos/open-ani/animeko/actions/artifacts/10/zip")
+        val url = api.artifactDownloadUrlProvider("token", "https://api.github.com/repos/bahattab/Animeko-Watching-Anime/actions/artifacts/10/zip")
 
         assertEquals("https://blob.example.com/a.zip?sig=1", url())
         timeSource += GitHubDevBuildApi.ARTIFACT_URL_REUSE_DURATION - 1.seconds
@@ -168,7 +168,7 @@ class GitHubDevBuildApiTest {
         assertEquals(SHA_A, api.getCommit(null, SHA_A.take(7)).sha)
         val pr = api.getPullRequest(null, 42)
         assertEquals(SHA_A, pr.head.sha)
-        assertEquals("open-ani/animeko", pr.head.repo?.fullName)
+        assertEquals("bahattab/Animeko-Watching-Anime", pr.head.repo?.fullName)
         assertEquals(listOf(200L, 100L), api.listWorkflowRunsForCommit(null, SHA_A).map { it.id })
         assertEquals("success", api.getWorkflowRun(null, 200).conclusion)
         assertEquals(listOf(11L, 10L), api.listRunArtifacts(null, 200).map { it.id })

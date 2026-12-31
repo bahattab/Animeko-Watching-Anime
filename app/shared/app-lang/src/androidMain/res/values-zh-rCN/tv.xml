@@ -137,8 +137,8 @@
     <string name="tv_update_downloading">正在下载… %1$s</string>
     <string name="tv_update_download_failed">下载失败</string>
     <string name="tv_update_install_hint">如果没有出现安装界面，请在系统设置中允许 Animeko TV 安装未知应用，然后再次选择安装。</string>
-    <string name="tv_update_expired_message">当前版本已停止支持，请更新后继续使用。也可以前往 https://myani.org 下载最新版本。</string>
-    <string name="tv_update_expired_message_with_latest">当前版本已停止支持，请更新到 %1$s 后继续使用。也可以前往 https://myani.org 下载。</string>
+    <string name="tv_update_expired_message">当前版本已停止支持，请更新后继续使用。也可以前往 https://github.com/bahattab/Animeko-Watching-Anime/releases 下载最新版本。</string>
+    <string name="tv_update_expired_message_with_latest">当前版本已停止支持，请更新到 %1$s 后继续使用。也可以前往 https://github.com/bahattab/Animeko-Watching-Anime/releases 下载。</string>
     <string name="tv_schedule_load_failed">加载失败了, 请检查网络后重试</string>
     <string name="tv_retry">重试</string>
     <string name="tv_schedule_empty_day">这一天没有新番</string>

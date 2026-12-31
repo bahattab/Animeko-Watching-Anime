@@ -27,7 +27,7 @@ class TvUpdateViewModel(
     val uiState: StateFlow<TvUpdateUiState> = combine(
         presentationFlow, expiry, requested, dismissedVersion,
     ) { presentation, expiry, requested, dismissedVersion ->
-        presentation.toTvUpdateUiState(expiry, requested, dismissedVersion)
+        presentation.toTvUpdateUiState(expiry, requested, dismissedVersion, isUpdateCheckAvailable)
     }.stateIn(backgroundScope, SharingStarted.WhileSubscribed(5_000), TvUpdateUiState())
 
     init {

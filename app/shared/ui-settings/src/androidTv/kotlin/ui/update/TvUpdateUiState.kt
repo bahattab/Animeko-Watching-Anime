@@ -19,7 +19,10 @@ data class TvUpdateUiState(
     val downloadProgress: Float = 0f,
 )
 
-enum class TvUpdatePhase { Checking, CheckFailed, UpToDate, Available, Downloading, DownloadFailed, Downloaded, Installing }
+/**
+ * [Unavailable]: 没有版本服务器, 不能检查更新. 只会在版本已停止支持时显示, 由提示文字给出下载地址.
+ */
+enum class TvUpdatePhase { Unavailable, Checking, CheckFailed, UpToDate, Available, Downloading, DownloadFailed, Downloaded, Installing }
 
 sealed interface TvUpdateIntent {
     data object AutoCheck : TvUpdateIntent
@@ -39,6 +42,7 @@ internal fun AppUpdatePresentation.toTvUpdateUiState(
     expiry: VersionExpiryState?,
     requested: Boolean,
     dismissedVersion: String?,
+    checkAvailable: Boolean = true,
 ): TvUpdateUiState {
     val phase = when (state) {
         is AppUpdateState.Downloading -> TvUpdatePhase.Downloading
@@ -46,6 +50,7 @@ internal fun AppUpdatePresentation.toTvUpdateUiState(
         is AppUpdateState.Downloaded -> TvUpdatePhase.Downloaded
         is AppUpdateState.Installing -> TvUpdatePhase.Installing
         else -> when {
+            !checkAvailable -> TvUpdatePhase.Unavailable
             isCheckingUpdate -> TvUpdatePhase.Checking
             checkUpdateError != null -> TvUpdatePhase.CheckFailed
             newVersion != null -> TvUpdatePhase.Available

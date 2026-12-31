@@ -32,11 +32,17 @@ import me.him188.ani.utils.platform.currentPlatform
 import me.him188.ani.utils.platform.isAndroidTv
 
 /**
- * @param serverUrls 版本 API 的服务器, 按顺序尝试, 前一个失败才用下一个. 端到端测试用它指向本机 mock 的服务器.
+ * @param serverUrls 版本 API 的服务器, 按顺序尝试, 前一个失败才用下一个. 为空时不检查更新, 也不发出任何请求.
+ * 端到端测试用它指向本机 mock 的服务器.
  */
 class UpdateChecker(
     private val serverUrls: List<String> = DEFAULT_SERVER_URLS,
 ) {
+    /**
+     * 是否有可用的版本服务器. 为 `false` 时不能调用 [checkLatestVersion].
+     */
+    val isAvailable: Boolean get() = serverUrls.isNotEmpty()
+
     /**
      * 检查是否有更新的版本. 返回最新版本的信息, 或者 `null` 表示没有新版本.
      */
@@ -119,10 +125,11 @@ class UpdateChecker(
     companion object {
         private val logger = logger<UpdateChecker>()
 
-        val DEFAULT_SERVER_URLS = listOf(
-            "https://danmaku-global.myani.org/",
-            "https://danmaku-cn.myani.org/",
-        )
+        /**
+         * 上游的版本服务器只提供上游的安装包, 安装后会替换掉本仓库的版本, 因此默认没有版本服务器.
+         * 新版本由用户从 [me.him188.ani.app.ui.settings.tabs.AniHelperDestination.RELEASES] 下载.
+         */
+        val DEFAULT_SERVER_URLS: List<String> = emptyList()
         private val json = Json {
             ignoreUnknownKeys = true
         }

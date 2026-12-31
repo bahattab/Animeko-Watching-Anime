@@ -137,8 +137,8 @@
     <string name="tv_update_downloading">Downloading… %1$s</string>
     <string name="tv_update_download_failed">Download failed</string>
     <string name="tv_update_install_hint">If the installer does not open, allow Animeko TV to install unknown apps in system settings, then select Install again.</string>
-    <string name="tv_update_expired_message">This version is no longer supported. Update to keep using Animeko. You can also download the latest version from https://myani.org</string>
-    <string name="tv_update_expired_message_with_latest">This version is no longer supported. Update to %1$s to keep using Animeko. You can also download it from https://myani.org</string>
+    <string name="tv_update_expired_message">This version is no longer supported. Update to keep using Animeko. You can also download the latest version from https://github.com/bahattab/Animeko-Watching-Anime/releases</string>
+    <string name="tv_update_expired_message_with_latest">This version is no longer supported. Update to %1$s to keep using Animeko. You can also download it from https://github.com/bahattab/Animeko-Watching-Anime/releases</string>
     <string name="tv_schedule_load_failed">Couldn’t load. Check your network and try again.</string>
     <string name="tv_retry">Retry</string>
     <string name="tv_schedule_empty_day">No new anime on this day</string>

@@ -111,13 +111,13 @@ class DevBuildsStateTest {
             when {
                 path.endsWith("/actions/runs/200/artifacts") -> respondJson(
                     """{"artifacts": [
-                      {"id": 10, "name": "ani-macos-aarch64.dmg", "size_in_bytes": 1234, "archive_download_url": "https://api.github.com/repos/open-ani/animeko/actions/artifacts/10/zip", "expired": false,
+                      {"id": 10, "name": "ani-macos-aarch64.dmg", "size_in_bytes": 1234, "archive_download_url": "https://api.github.com/repos/bahattab/Animeko-Watching-Anime/actions/artifacts/10/zip", "expired": false,
                        "workflow_run": {"id": 200, "head_sha": "$SHA_A"}},
-                      {"id": 22, "name": "ani-macos-aarch64.zip", "size_in_bytes": 300, "archive_download_url": "https://api.github.com/repos/open-ani/animeko/actions/artifacts/22/zip", "expired": true,
+                      {"id": 22, "name": "ani-macos-aarch64.zip", "size_in_bytes": 300, "archive_download_url": "https://api.github.com/repos/bahattab/Animeko-Watching-Anime/actions/artifacts/22/zip", "expired": true,
                        "workflow_run": {"id": 200, "head_sha": "$SHA_A"}},
-                      {"id": 20, "name": "ani-macos-aarch64.zip", "size_in_bytes": 300, "archive_download_url": "https://api.github.com/repos/open-ani/animeko/actions/artifacts/20/zip", "expired": false,
+                      {"id": 20, "name": "ani-macos-aarch64.zip", "size_in_bytes": 300, "archive_download_url": "https://api.github.com/repos/bahattab/Animeko-Watching-Anime/actions/artifacts/20/zip", "expired": false,
                        "workflow_run": {"id": 200, "head_sha": "$SHA_A"}},
-                      {"id": 21, "name": "ani-macos-aarch64.zip.manifest.json", "size_in_bytes": 30, "archive_download_url": "https://api.github.com/repos/open-ani/animeko/actions/artifacts/21/zip", "expired": false,
+                      {"id": 21, "name": "ani-macos-aarch64.zip.manifest.json", "size_in_bytes": 30, "archive_download_url": "https://api.github.com/repos/bahattab/Animeko-Watching-Anime/actions/artifacts/21/zip", "expired": false,
                        "workflow_run": {"id": 200, "head_sha": "$SHA_A"}}
                     ]}""",
                 )
@@ -428,7 +428,7 @@ class DevBuildsStateTest {
             val state = createState(client, macosSpec, FakeInstaller(), saveDir)
             assertEquals(DevBuildLookupState.Idle, state.lookupState.value)
 
-            val result = state.lookupCommit("https://github.com/open-ani/animeko/commit/$SHA_A")
+            val result = state.lookupCommit("https://github.com/bahattab/Animeko-Watching-Anime/commit/$SHA_A")
             assertNull(result.pullRequest)
             assertEquals(SHA_A, result.commit.sha)
             assertEquals("feat(update): first line", result.commit.title)
@@ -453,7 +453,7 @@ class DevBuildsStateTest {
             val client = fullGitHubMockClient("ani-macos-aarch64.dmg", byteArrayOf())
             val state = createState(client, macosSpec, FakeInstaller(), saveDir)
 
-            val result = state.lookupCommit("https://github.com/open-ani/animeko/pull/42/files")
+            val result = state.lookupCommit("https://github.com/bahattab/Animeko-Watching-Anime/pull/42/files")
             val pr = assertNotNull(result.pullRequest)
             assertEquals(42, pr.number)
             assertEquals("feat: pr title", pr.title)
@@ -504,7 +504,7 @@ class DevBuildsStateTest {
             }
             val state = createState(client, androidSpec, FakeInstaller(), saveDir)
 
-            val result = state.lookupCommit("https://github.com/open-ani/animeko/pull/7")
+            val result = state.lookupCommit("https://github.com/bahattab/Animeko-Watching-Anime/pull/7")
             assertTrue(assertNotNull(result.pullRequest).isFromFork)
             val artifact = assertNotNull(result.commit.artifact)
             assertEquals("ani-android-arm64-v8a-debug.apk", artifact.name)
@@ -518,13 +518,13 @@ class DevBuildsStateTest {
             val client = fullGitHubMockClient("ani-macos-aarch64.dmg", byteArrayOf())
             val state = createState(client, macosSpec, FakeInstaller(), saveDir)
 
-            val run = state.lookupCommit("https://github.com/open-ani/animeko/actions/runs/100/job/1")
+            val run = state.lookupCommit("https://github.com/bahattab/Animeko-Watching-Anime/actions/runs/100/job/1")
             assertEquals(SHA_A, run.commit.sha)
             assertEquals(100, run.commit.build?.id)
             assertEquals(DevBuildStatus.FAILURE, run.commit.build?.status)
             assertNull(run.commit.artifact, "run 100 uploaded nothing")
 
-            val artifact = state.lookupCommit("https://github.com/open-ani/animeko/actions/runs/200/artifacts/10")
+            val artifact = state.lookupCommit("https://github.com/bahattab/Animeko-Watching-Anime/actions/runs/200/artifacts/10")
             assertEquals(SHA_A, artifact.commit.sha)
             assertEquals(200, artifact.commit.build?.id)
             assertEquals(10, artifact.commit.artifact?.id)
@@ -532,7 +532,7 @@ class DevBuildsStateTest {
             // 其他平台的 artifact
             val windows = createState(client, windowsSpec, FakeInstaller(), saveDir)
             val mismatch = assertIs<DevBuildLookupFailure.ArtifactNotForPlatform>(
-                windows.lookupFailure("https://api.github.com/repos/open-ani/animeko/actions/artifacts/10/zip"),
+                windows.lookupFailure("https://api.github.com/repos/bahattab/Animeko-Watching-Anime/actions/artifacts/10/zip"),
             )
             assertEquals("ani-macos-aarch64.dmg", mismatch.artifactName)
         }
@@ -544,7 +544,7 @@ class DevBuildsStateTest {
             val client = gitHubMockClient { error("no requests expected: ${it.url}") }
             val state = createState(client, macosSpec, FakeInstaller(), saveDir)
 
-            val url = "https://github.com/open-ani/animeko/releases/download/v4.12.0/ani-4.12.0-macos-aarch64.dmg"
+            val url = "https://github.com/bahattab/Animeko-Watching-Anime/releases/download/v4.12.0/ani-4.12.0-macos-aarch64.dmg"
             val resolved = assertIs<DevBuildLookupState.Resolved>(state.lookupAndJoin(url))
             assertEquals(DevBuildLookupResult.Package(url, "ani-4.12.0-macos-aarch64.dmg"), resolved.result)
 
@@ -585,7 +585,7 @@ class DevBuildsStateTest {
                 }
             }
             val state = createState(client, macosSpec, installer, saveDir, token = "")
-            val url = "https://github.com/open-ani/animeko/releases/download/v4.12.0/ani-4.12.0-macos-aarch64.dmg"
+            val url = "https://github.com/bahattab/Animeko-Watching-Anime/releases/download/v4.12.0/ani-4.12.0-macos-aarch64.dmg"
 
             state.installPackage(url, "ani-4.12.0-macos-aarch64.dmg", testContext)
             state.joinTasks()

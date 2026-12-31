@@ -141,8 +141,8 @@
     <string name="tv_update_downloading">جارٍ التنزيل… %1$s</string>
     <string name="tv_update_download_failed">فشل التنزيل</string>
     <string name="tv_update_install_hint">إذا لم يُفتح المثبّت، فاسمح لـ Animeko TV بتثبيت التطبيقات غير المعروفة من إعدادات النظام، ثم اختر «تثبيت» مجددًا.</string>
-    <string name="tv_update_expired_message">لم يعد هذا الإصدار مدعومًا. حدّثه لمواصلة استخدام Animeko. يمكنك أيضًا تنزيل أحدث إصدار من https://myani.org</string>
-    <string name="tv_update_expired_message_with_latest">لم يعد هذا الإصدار مدعومًا. حدّثه إلى %1$s لمواصلة استخدام Animeko. يمكنك أيضًا تنزيله من https://myani.org</string>
+    <string name="tv_update_expired_message">لم يعد هذا الإصدار مدعومًا. حدّثه لمواصلة استخدام Animeko. يمكنك أيضًا تنزيل أحدث إصدار من https://github.com/bahattab/Animeko-Watching-Anime/releases</string>
+    <string name="tv_update_expired_message_with_latest">لم يعد هذا الإصدار مدعومًا. حدّثه إلى %1$s لمواصلة استخدام Animeko. يمكنك أيضًا تنزيله من https://github.com/bahattab/Animeko-Watching-Anime/releases</string>
     <string name="tv_schedule_load_failed">تعذّر التحميل. تحقق من الشبكة وحاول مجددًا.</string>
     <string name="tv_retry">إعادة المحاولة</string>
     <string name="tv_schedule_empty_day">لا توجد حلقات جديدة في هذا اليوم</string>

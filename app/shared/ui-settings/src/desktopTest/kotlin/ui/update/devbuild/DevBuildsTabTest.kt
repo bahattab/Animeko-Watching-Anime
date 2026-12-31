@@ -117,7 +117,7 @@ class DevBuildsTabTest {
         fullGitHubMockClient("ani-macos-aarch64.dmg", byteArrayOf(1)),
     ) { (saveDir, installer) ->
         onNodeWithTag(DevBuildsTestTags.LOOKUP_BUTTON).assertIsNotEnabled()
-        onNodeWithTag(DevBuildsTestTags.LOOKUP_FIELD).performTextInput("https://github.com/open-ani/animeko/commit/$SHA_A")
+        onNodeWithTag(DevBuildsTestTags.LOOKUP_FIELD).performTextInput("https://github.com/bahattab/Animeko-Watching-Anime/commit/$SHA_A")
         onNodeWithTag(DevBuildsTestTags.LOOKUP_BUTTON).assertIsEnabled().performClick()
 
         waitUntil(timeoutMillis = 10_000) {

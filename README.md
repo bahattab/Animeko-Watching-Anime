@@ -118,8 +118,12 @@ with [Bangumi][Bangumi], combines many video sources, and supports downloads and
 
 Animeko runs on Android (phones, tablets and TV), iOS, Windows, macOS and Linux.
 
+**[Download this fork](https://github.com/bahattab/Animeko-Watching-Anime/releases/latest)** for Windows, Android phones and Linux.
+The app does not update itself: new versions are published on the [releases page](https://github.com/bahattab/Animeko-Watching-Anime/releases).
+
 The official [stable and beta versions](https://animeko.org/downloads/) are built by the upstream project and do not include this fork's changes.
-To use this fork, [build it yourself](docs/contributing/building.md) (guide in Chinese). For Android:
+
+For other systems, [build it yourself](docs/contributing/building.md) (guide in Chinese). For Android:
 
 ```bash
 ./gradlew :app:android:assembleDefaultDebug

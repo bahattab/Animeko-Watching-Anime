@@ -90,7 +90,7 @@ fun TvSettingsScreen(
     displayModes: List<TvSettingsDisplayMode> = emptyList(),
     onOpenUrl: (String) -> Unit = {},
     onImport: () -> Unit = {},
-    onCheckUpdate: () -> Unit = {},
+    onCheckUpdate: (() -> Unit)? = null,
 ) {
     val focus = rememberTvFocusScope()
     var section by rememberSaveable { mutableStateOf(TvSettingsSection.Appearance) }
