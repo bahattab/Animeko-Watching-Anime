@@ -39,12 +39,12 @@ class DeltaPackageDownloaderOkHttpTest {
     private val saveDir = tempDir.resolve("save").apply { mkdirs() }
 
     private val released = listOf(
-        TestZipEntry("Ani/", null),
-        TestZipEntry("Ani/app/", null),
-        TestZipEntry("Ani/app/a.jar", patternBytes(400_000, seed = 1)),
+        TestZipEntry("Animeko/", null),
+        TestZipEntry("Animeko/app/", null),
+        TestZipEntry("Animeko/app/a.jar", patternBytes(400_000, seed = 1)),
         // 要比 socket 和 channel 的缓冲区大得多: 响应体读到一半失败时, 剩下的部分能否被正确放弃取决于引擎.
-        TestZipEntry("Ani/app/b.jar", randomBytes(16 * 1024 * 1024, seed = 2)),
-        TestZipEntry("Ani/app/c.jar", patternBytes(200_000, seed = 3)),
+        TestZipEntry("Animeko/app/b.jar", randomBytes(16 * 1024 * 1024, seed = 2)),
+        TestZipEntry("Animeko/app/c.jar", patternBytes(200_000, seed = 3)),
     )
     private val packageFile = writeTestZip(tempDir.resolve("release.zip"), released)
     private val packageBytes = packageFile.readBytes()
@@ -111,7 +111,7 @@ class DeltaPackageDownloaderOkHttpTest {
 
     @Test
     fun `directory output falls back to a zip when the first range is garbage`() = runBlocking {
-        writeInstalledFiles(installRoot, released.filter { it.name != "Ani/app/b.jar" })
+        writeInstalledFiles(installRoot, released.filter { it.name != "Animeko/app/b.jar" })
         val client = HttpClient(OkHttp) {
             expectSuccess = true
             install(HttpTimeout)

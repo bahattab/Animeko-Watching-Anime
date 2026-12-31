@@ -73,9 +73,9 @@ class UpdateManagerTest {
     fun `deleteStaleInstallers removes stale staging directories and keeps the one being downloaded`() {
         // 桌面增量下载把新版本拼成 `<发布包名>.staging` 目录
         val keep = manager.saveDir.resolve("ani-6.2.0-beta01-windows-x86_64.zip.staging").apply { createDirectories() }
-        file(keep.resolve("Ani.exe"))
+        file(keep.resolve("Animeko.exe"))
         val stale = manager.saveDir.resolve("ani-6.1.0-windows-x86_64.zip.staging").apply { createDirectories() }
-        file(stale.resolve("Ani.exe"))
+        file(stale.resolve("Animeko.exe"))
         val staleFile = file(manager.saveDir.resolve("ani-6.1.0-windows-x86_64.zip"))
 
         manager.deleteStaleInstallers(listOf("ani-6.2.0-beta01-windows-x86_64.zip"))
@@ -88,9 +88,9 @@ class UpdateManagerTest {
     @Test
     fun `deleteInstalledFiles removes the staging directory of the current version`() {
         val installed = manager.saveDir.resolve("ani-6.2.0-windows-x86_64.zip.staging").apply { createDirectories() }
-        file(installed.resolve("Ani.exe"))
+        file(installed.resolve("Animeko.exe"))
         val other = manager.saveDir.resolve("ani-6.3.0-windows-x86_64.zip.staging").apply { createDirectories() }
-        file(other.resolve("Ani.exe"))
+        file(other.resolve("Animeko.exe"))
 
         manager.deleteInstalledFiles(currentVersion = "6.2.0")
 

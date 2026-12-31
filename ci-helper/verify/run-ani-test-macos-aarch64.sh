@@ -13,7 +13,7 @@
 #   - extracts a DMG directly, OR
 #   - extracts a ZIP that contains a DMG, then extracts that DMG.
 #
-# Finally, it sets ANIMEKO_DESKTOP_TEST_TASK and runs Ani.app.
+# Finally, it sets ANIMEKO_DESKTOP_TEST_TASK and runs Animeko.app.
 #
 # USAGE:
 #   ./run-ani-test-macos-aarch64.sh <path-to-dmg-or-zip> <test-string>
@@ -88,19 +88,19 @@ echo "Step 4: Setting ANIMEKO_DESKTOP_TEST_TASK to '$TEST_STRING'..."
 export ANIMEKO_DESKTOP_TEST_TASK="$TEST_STRING"
 export ANI_DISALLOW_PROJECT_DIRECTORIES_FALLBACK="true"
 
-# The final Ani.app is likely found at:
-#   extracted_dmg/Ani/Ani.app/Contents/MacOS/Ani
+# The final Animeko.app is likely found at:
+#   extracted_dmg/Animeko/Animeko.app/Contents/MacOS/Animeko
 # or
-#   extracted_dmg/Ani.app/Contents/MacOS/Ani
+#   extracted_dmg/Animeko.app/Contents/MacOS/Animeko
 # Adjust as necessary based on your actual structure.
-ANI_BINARY="extracted_dmg/Ani/Ani.app/Contents/MacOS/Ani"
+ANI_BINARY="extracted_dmg/Animeko/Animeko.app/Contents/MacOS/Animeko"
 if [ ! -f "$ANI_BINARY" ]; then
-  # Fallback check in case there's no top-level "Ani" folder:
-  ANI_BINARY_FALLBACK="extracted_dmg/Ani.app/Contents/MacOS/Ani"
+  # Fallback check in case there's no top-level "Animeko" folder:
+  ANI_BINARY_FALLBACK="extracted_dmg/Animeko.app/Contents/MacOS/Animeko"
   if [ -f "$ANI_BINARY_FALLBACK" ]; then
     ANI_BINARY="$ANI_BINARY_FALLBACK"
   else
-    echo "Error: Could not find Ani binary at either:"
+    echo "Error: Could not find Animeko binary at either:"
     echo "       $ANI_BINARY"
     echo "       $ANI_BINARY_FALLBACK"
     ls -R extracted_dmg || true
@@ -108,19 +108,19 @@ if [ ! -f "$ANI_BINARY" ]; then
   fi
 fi
 
-echo "Ani binary found at: $ANI_BINARY"
+echo "Animeko binary found at: $ANI_BINARY"
 echo "Making it executable..."
 chmod +x "$ANI_BINARY"
 
-# --- Step 5: Run Ani.app and capture exit code ---
-echo "Step 5: Running Ani..."
+# --- Step 5: Run Animeko.app and capture exit code ---
+echo "Step 5: Running Animeko..."
 "$ANI_BINARY"
 EXIT_CODE=$?
 
 if [ "$EXIT_CODE" -ne 0 ]; then
-  echo "Error: Ani exited with non-zero code: $EXIT_CODE"
+  echo "Error: Animeko exited with non-zero code: $EXIT_CODE"
   exit $EXIT_CODE
 fi
 
-echo "Success: Ani exited normally (code 0)."
+echo "Success: Animeko exited normally (code 0)."
 exit 0

@@ -43,7 +43,7 @@ class E2eLog(
 )
 
 /**
- * 在 [dir] 下找打包好的应用: [dir] 本身, 或它下面三层以内的 `Ani` (含 `Ani.exe`) 或 `Ani.app`. CI 下载的产物外面可能多一两层目录.
+ * 在 [dir] 下找打包好的应用: [dir] 本身, 或它下面三层以内的 `Animeko` (含 `Animeko.exe`) 或 `Animeko.app`. CI 下载的产物外面可能多一两层目录.
  *
  * 启动器必须可执行: 测试用的是用户装到机器上的那个 bundle, 丢了权限的副本 (比如 7z 解出来的 dmg 内容) 跑不起来, 在这里
  * 就报清楚, 不等每个场景各自失败一遍.
@@ -727,8 +727,8 @@ private sealed class E2ePlatform(val packageOs: String) {
     open fun copyApp(source: File, target: File) = copyTree(source, target)
 
     object Windows : E2ePlatform("windows") {
-        override val appDirName: String get() = "Ani"
-        override fun executable(installDir: File): File = installDir.resolve("Ani.exe")
+        override val appDirName: String get() = "Animeko"
+        override fun executable(installDir: File): File = installDir.resolve("Animeko.exe")
         override fun appRoot(installDir: File): File = installDir
         override fun packageAssetName(version: String): String = zipAssetName(version)
         override fun isUpdaterProcess(info: ProcessHandle.Info): Boolean =
@@ -744,8 +744,8 @@ private sealed class E2ePlatform(val packageOs: String) {
     }
 
     object MacOS : E2ePlatform("macos") {
-        override val appDirName: String get() = "Ani.app"
-        override fun executable(installDir: File): File = installDir.resolve("Contents/MacOS/Ani")
+        override val appDirName: String get() = "Animeko.app"
+        override fun executable(installDir: File): File = installDir.resolve("Contents/MacOS/Animeko")
         override fun appRoot(installDir: File): File = installDir.resolve("Contents")
         override fun packageAssetName(version: String): String = "ani-$version-macos-${hostArch()}.dmg"
 

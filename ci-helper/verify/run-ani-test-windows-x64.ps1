@@ -1,15 +1,15 @@
 <#
 .SYNOPSIS
-  Locate and run Ani.exe either from a directory or by first unzipping a .zip file.
+  Locate and run Animeko.exe either from a directory or by first unzipping a .zip file.
 
 .DESCRIPTION
-  1. If the path is a directory, search that directory for Ani.exe.
-  2. If the path is a .zip file, unzip to extracted_zip, then search for Ani.exe.
-  3. Set ANIMEKO_DESKTOP_TEST_TASK to the second argument and run Ani.exe.
-  4. If Ani.exe exits non-zero, exit with that code. Otherwise, exit with 0.
+  1. If the path is a directory, search that directory for Animeko.exe.
+  2. If the path is a .zip file, unzip to extracted_zip, then search for Animeko.exe.
+  3. Set ANIMEKO_DESKTOP_TEST_TASK to the second argument and run Animeko.exe.
+  4. If Animeko.exe exits non-zero, exit with that code. Otherwise, exit with 0.
 
 .PARAMETER InputPath
-  A directory or a .zip file where Ani.exe is located.
+  A directory or a .zip file where Animeko.exe is located.
 
 .PARAMETER TestString
   The test identifier to assign to ANIMEKO_DESKTOP_TEST_TASK.
@@ -29,7 +29,7 @@ param (
     [string]$TestString
 )
 
-Write-Host "=== Ani Test Runner ==="
+Write-Host "=== Animeko Test Runner ==="
 
 # --- Step 1: Validate input path ---
 if (!(Test-Path -Path $InputPath)) {
@@ -50,7 +50,7 @@ else {
     $extension = [System.IO.Path]::GetExtension($InputPath).ToLower()
 
     if ($extension -eq ".zip") {
-        Write-Host "Detected a .zip file. Will unzip and then search for Ani.exe."
+        Write-Host "Detected a .zip file. Will unzip and then search for Animeko.exe."
 
         # Cleanup old extracted folder
         if (Test-Path "extracted_zip") {
@@ -72,29 +72,29 @@ else {
     }
 }
 
-# --- Step 3: Search for Ani.exe ---
-Write-Host "Searching for 'Ani.exe' under '$aniSearchRoot'..."
-$aniExe = Get-ChildItem -Path $aniSearchRoot -Filter "Ani.exe" -Recurse -Force | Select-Object -First 1
+# --- Step 3: Search for Animeko.exe ---
+Write-Host "Searching for 'Animeko.exe' under '$aniSearchRoot'..."
+$aniExe = Get-ChildItem -Path $aniSearchRoot -Filter "Animeko.exe" -Recurse -Force | Select-Object -First 1
 
 if (-not $aniExe) {
-    Write-Error "Error: Ani.exe not found in '$aniSearchRoot'."
+    Write-Error "Error: Animeko.exe not found in '$aniSearchRoot'."
     exit 1
 }
 
-Write-Host "Found Ani.exe at: $($aniExe.FullName)"
+Write-Host "Found Animeko.exe at: $($aniExe.FullName)"
 
-# --- Step 4: Set environment variable & run Ani.exe ---
+# --- Step 4: Set environment variable & run Animeko.exe ---
 Write-Host "Setting ANIMEKO_DESKTOP_TEST_TASK to '$TestString'..."
 $env:ANIMEKO_DESKTOP_TEST_TASK = $TestString
 $env:ANI_DISALLOW_PROJECT_DIRECTORIES_FALLBACK = "true"
 
-Write-Host "Running Ani.exe..."
+Write-Host "Running Animeko.exe..."
 $process = Start-Process -FilePath $aniExe.FullName -Wait -PassThru
 
 if ($process.ExitCode -ne 0) {
-    Write-Error "Ani.exe exited with code $($process.ExitCode)."
+    Write-Error "Animeko.exe exited with code $($process.ExitCode)."
     exit $process.ExitCode
 }
 
-Write-Host "Success: Ani.exe exited with code 0."
+Write-Host "Success: Animeko.exe exited with code 0."
 exit 0

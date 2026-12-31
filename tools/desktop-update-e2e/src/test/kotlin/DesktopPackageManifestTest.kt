@@ -35,17 +35,17 @@ class DesktopPackageManifestTest {
     private val tempDir: File = Files.createTempDirectory("desktop-package-manifest-test").toFile()
 
     private val contents = linkedMapOf(
-        "Ani/app/a.jar" to ByteArray(20_000) { (it % 97).toByte() },
-        "Ani/app/stored.bin" to "stored, not compressed".toByteArray(),
-        "Ani/runtime/bin/中文名.dat" to "non-ascii name".toByteArray(),
-        "Ani/empty.txt" to ByteArray(0),
+        "Animeko/app/a.jar" to ByteArray(20_000) { (it % 97).toByte() },
+        "Animeko/app/stored.bin" to "stored, not compressed".toByteArray(),
+        "Animeko/runtime/bin/中文名.dat" to "non-ascii name".toByteArray(),
+        "Animeko/empty.txt" to ByteArray(0),
     )
 
     private fun writePackage(name: String = "package.zip"): File {
         val file = tempDir.resolve(name)
         ZipOutputStream(file.outputStream()).use { out ->
             out.setComment("release package")
-            out.putNextEntry(ZipEntry("Ani/").apply { time = 1_700_000_000_000L })
+            out.putNextEntry(ZipEntry("Animeko/").apply { time = 1_700_000_000_000L })
             out.closeEntry()
             for ((entryName, bytes) in contents) {
                 val entry = ZipEntry(entryName).apply {
@@ -110,9 +110,9 @@ class DesktopPackageManifestTest {
         val manifest = readDesktopPackageManifest(writePackage())
         val byName = manifest.entries.associateBy { it.name }
 
-        assertEquals(ZipEntry.STORED, byName.getValue("Ani/app/stored.bin").method)
-        assertEquals(ZipEntry.DEFLATED, byName.getValue("Ani/app/a.jar").method)
-        val directory = byName.getValue("Ani/")
+        assertEquals(ZipEntry.STORED, byName.getValue("Animeko/app/stored.bin").method)
+        assertEquals(ZipEntry.DEFLATED, byName.getValue("Animeko/app/a.jar").method)
+        val directory = byName.getValue("Animeko/")
         assertTrue(directory.isDirectory)
         assertNull(directory.sha256)
         // 目录没有内容, 但 ZipOutputStream 仍会为它写一段空的 deflate 流, compressedSize 不一定是 0.

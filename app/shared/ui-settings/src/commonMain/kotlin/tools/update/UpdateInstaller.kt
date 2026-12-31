@@ -160,7 +160,7 @@ class PackagePreparationException(message: String, cause: Throwable? = null) : E
 
 enum class InstallationFailureReason {
     /**
-     * 未支持的安装目录结构. 例如 Windows 上未找到 `Ani.exe`
+     * 未支持的安装目录结构. 例如 Windows 上未找到 `Animeko.exe`
      */
     UNSUPPORTED_FILE_STRUCTURE,
 

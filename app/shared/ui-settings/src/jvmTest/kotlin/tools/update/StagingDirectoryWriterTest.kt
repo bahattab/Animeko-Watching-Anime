@@ -31,8 +31,8 @@ class StagingDirectoryWriterTest {
     private val tempDir = createTempDirectory("staging-writer-test").toFile()
 
     private fun packageWith(content: ByteArray): Pair<File, DesktopPackageEntry> {
-        val zip = writeTestZip(tempDir.resolve("package.zip"), listOf(TestZipEntry("Ani/app/data.bin", content)))
-        val entry = manifestOf(zip).entries.single { it.name == "Ani/app/data.bin" }
+        val zip = writeTestZip(tempDir.resolve("package.zip"), listOf(TestZipEntry("Animeko/app/data.bin", content)))
+        val entry = manifestOf(zip).entries.single { it.name == "Animeko/app/data.bin" }
         return zip to entry
     }
 
@@ -108,7 +108,7 @@ class StagingDirectoryWriterTest {
         runBlocking {
             StagingDirectoryWriter(staging, stripTopLevel = false).writeRawEntry(entry) { it.write(rawData(zip, entry)) }
         }
-        assertTrue(staging.resolve("Ani/app/data.bin").isFile)
+        assertTrue(staging.resolve("Animeko/app/data.bin").isFile)
         assertFalse(staging.resolve("app").exists())
     }
 

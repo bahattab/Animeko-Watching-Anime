@@ -174,7 +174,7 @@ compose.desktop {
                     *formats.toTypedArray(),
                 )
             }
-            packageName = "Ani"
+            packageName = "Animeko"
             description = project.description
             vendor = "Him188"
 

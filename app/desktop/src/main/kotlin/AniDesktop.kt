@@ -514,7 +514,7 @@ object AniDesktop {
             AniSystemTray(
                 state = trayState,
                 icon = appIcon,
-                tooltip = "Ani",
+                tooltip = "Animeko",
                 onExit = exitApplicationSavingWindowState,
             )
 
@@ -532,7 +532,7 @@ object AniDesktop {
                     )
                 },
                 state = windowState,
-                title = "Ani",
+                title = "Animeko",
                 icon = appIcon,
                 alwaysOnTop = alwaysOnTopState.value,
                 // 只在没有任何节点消费按键时才会走到这里 (通常是没有焦点, 例如侧边栏关闭后清除了焦点).

@@ -93,19 +93,19 @@
     <string name="settings_debug_metered_network">计费网络信息</string>
     <string name="settings_debug_others">其他</string>
     <string name="settings_debug_get_bangumi_token">获取 Bangumi access token</string>
-    <string name="settings_debug_get_ani_token">获取 Ani access token</string>
+    <string name="settings_debug_get_ani_token">获取 Animeko access token</string>
     <string name="settings_debug_copied">已复制: %1$s</string>
     <string name="settings_debug_install_package">安装包</string>
     <string name="settings_debug_install_package_on_drop">拖拽安装包以安装</string>
-    <string name="settings_debug_install_package_on_drop_description">将安装包 (%1$s) 拖入 Ani 窗口，确认后自动安装并重启，用于试用测试版本</string>
+    <string name="settings_debug_install_package_on_drop_description">将安装包 (%1$s) 拖入 Animeko 窗口，确认后自动安装并重启，用于试用测试版本</string>
     <string name="settings_debug_install_package_confirm_title">安装这个版本？</string>
-    <string name="settings_debug_install_package_confirm_message">Ani 会立即退出，用这个安装包覆盖当前版本后自动重启。设置和数据不受影响，安装包不会被删除。</string>
+    <string name="settings_debug_install_package_confirm_message">Animeko 会立即退出，用这个安装包覆盖当前版本后自动重启。设置和数据不受影响，安装包不会被删除。</string>
     <string name="settings_debug_install_package_confirm">安装并重启</string>
     <string name="settings_debug_install_package_cancel">取消</string>
     <string name="settings_debug_install_package_unsupported">不支持的安装包，仅支持：%1$s</string>
     <string name="settings_debug_install_package_drop_title">松手以安装</string>
     <string name="settings_debug_install_package_drop_unknown_name">安装包</string>
-    <string name="settings_debug_install_package_drop_meta">Ani 将退出，覆盖当前 %1$s 后自动重启</string>
+    <string name="settings_debug_install_package_drop_meta">Animeko 将退出，覆盖当前 %1$s 后自动重启</string>
     <string name="settings_debug_install_package_drop_supported_hint">%1$s 安装包</string>
     <string name="settings_debug_install_package_drop_badge">开发者功能 · 拖拽安装包以安装</string>
     <string name="settings_debug_install_package_confirm_new_version">新版本</string>
@@ -163,7 +163,7 @@
     <string name="settings_debug_dev_builds_comparing_installed">正在比对已安装的文件…</string>
     <string name="settings_debug_dev_builds_installing">正在安装…</string>
     <string name="settings_debug_dev_builds_confirm_title">安装这个 commit？</string>
-    <string name="settings_debug_dev_builds_confirm_message_desktop">将下载 %1$s（%2$s）。随后 Ani 会退出，用它覆盖当前版本后自动重启。设置和数据不受影响。</string>
+    <string name="settings_debug_dev_builds_confirm_message_desktop">将下载 %1$s（%2$s）。随后 Animeko 会退出，用它覆盖当前版本后自动重启。设置和数据不受影响。</string>
     <string name="settings_debug_dev_builds_confirm_message_android">将下载 %1$s（%2$s），然后打开系统安装器。APK 使用发布密钥签名，不能覆盖安装到调试版本上。</string>
     <string name="settings_debug_dev_builds_confirm_message_manual">将下载 %1$s（%2$s）。下载完成后请手动用它替换当前的 AppImage。</string>
     <string name="settings_debug_dev_builds_confirm_install">下载并安装</string>
@@ -198,7 +198,7 @@
     <string name="settings_help_telegram">Telegram</string>
     <string name="settings_help_github">GitHub</string>
     <string name="settings_help_feedback">反馈问题</string>
-    <string name="settings_help_website">Ani 官网</string>
+    <string name="settings_help_website">Animeko 官网</string>
     <string name="settings_about_version">版本号</string>
     <string name="settings_about_release_notes">更新说明</string>
     <string name="settings_about_website">官网</string>
@@ -322,7 +322,7 @@
     <string name="settings_mediasource_selector_episodes_supporting">CSS Selector 表达式。期望返回一些元素，将会提取每个元素的 text 作为剧集名称。如果元素是 &lt;a&gt;，则还会默认读取 href 作为剧集的链接。也可以在下面的设置中用其他方式提取链接。如果元素不为&lt;a&gt;，即名称和链接不在相同元素的情况，则需配置下面的设置来提取链接</string>
     <string name="settings_mediasource_selector_episode_links_label">提取剧集链接列表 (可选)</string>
     <string name="settings_mediasource_selector_episode_links_supporting">可选的 CSS Selector 表达式。如果上一个设置中提取到的剧集元素不为&lt;a&gt;，则需要配置此项提取链接</string>
-    <string name="settings_mediasource_selector_unsupported_format">当前版本不支持该配置类型：%1$s\n\n这可能是导入了一个在更高版本编辑的配置导致的\n可升级 Ani 或切换到其他配置类型</string>
+    <string name="settings_mediasource_selector_unsupported_format">当前版本不支持该配置类型：%1$s\n\n这可能是导入了一个在更高版本编辑的配置导致的\n可升级 Animeko 或切换到其他配置类型</string>
     <string name="settings_mediasource_test_keyword">关键词</string>
     <string name="settings_mediasource_test_random">随机</string>
     <string name="settings_mediasource_test_episode_sort">剧集序号</string>
@@ -573,7 +573,7 @@
     <string name="settings_mediasource_cancel">取消</string>
     <string name="settings_mediasource_clipboard_empty">剪贴板内容为空</string>
     <string name="settings_mediasource_multiple_configs">剪贴板内容包含多个数据源配置，当前导入功能只支持单个配置</string>
-    <string name="settings_mediasource_invalid_content">剪贴板内容无效，请检查数据源类型 (Selector 还是 RSS) 以及导出时使用的 Ani 的版本</string>
+    <string name="settings_mediasource_invalid_content">剪贴板内容无效，请检查数据源类型 (Selector 还是 RSS) 以及导出时使用的 Animeko 的版本</string>
     <string name="settings_mediasource_unsupported_factory">数据源类型不受支持，请先升级软件</string>
     <string name="settings_mediasource_unsupported_version">数据源版本不受支持，请先升级软件</string>
     <string name="settings_mediasource_close">关闭</string>
@@ -843,7 +843,7 @@
     <string name="login_other_methods">其他登录方式</string>
 
     <!-- OAuth -->
-    <string name="oauth_bangumi_description">授权 Bangumi 账号，可以同步你的观看记录到 Bangumi 或便捷登录 Ani</string>
+    <string name="oauth_bangumi_description">授权 Bangumi 账号，可以同步你的观看记录到 Bangumi 或便捷登录 Animeko</string>
     <string name="oauth_authorize_title">授权 %1$s 登录</string>
     <string name="oauth_bind_account">绑定 %1$s 账号</string>
     <string name="oauth_sign_in_or_sign_up">登录 / 注册</string>
@@ -858,7 +858,7 @@
     <string name="oauth_bangumi_help_cant_receive_email">无法收到邮箱验证码</string>
     <string name="oauth_bangumi_help_activation_failed">注册时一直激活失败</string>
     <string name="oauth_bangumi_help_others">其他问题</string>
-    <string name="oauth_bangumi_help_bangumi_desc_content">Bangumi 番组计划是一个中文互联网的 ACGN 内容分享与交流网站，致力于提供一个轻松便捷独特的交流与沟通环境。\nBangumi 提供了番剧索引、番剧收藏、追番进度等功能，Ani 可以将你的观看记录同步至 Bangumi。</string>
+    <string name="oauth_bangumi_help_bangumi_desc_content">Bangumi 番组计划是一个中文互联网的 ACGN 内容分享与交流网站，致力于提供一个轻松便捷独特的交流与沟通环境。\nBangumi 提供了番剧索引、番剧收藏、追番进度等功能，Animeko 可以将你的观看记录同步至 Bangumi。</string>
     <string name="oauth_bangumi_help_website_blocked_content">请在系统设置中更换默认浏览器，推荐使用 Google Chrome、Microsoft Edge 或 Mozilla Firefox。</string>
     <string name="oauth_bangumi_help_register_choose_content">选择“管理 ACG 收藏与收视进度，分享交流”这一项。</string>
     <string name="oauth_bangumi_help_wrong_captcha_content">如果没有验证码输入框，可以尝试多点几次密码输入框；如果输错了验证码，需要刷新页面后再重新登录。</string>
@@ -1757,7 +1757,7 @@
     <string name="settings_watch_together_description">加入房间，与好友同步播放进度</string>
     <string name="watch_together_bubble">一起看</string>
     <string name="watch_together_login_required">登录后才能使用一起看</string>
-    <string name="watch_together_login_description">房间使用你的 Ani 账号识别成员并保护会话安全。</string>
+    <string name="watch_together_login_description">房间使用你的 Animeko 账号识别成员并保护会话安全。</string>
     <string name="watch_together_login">去登录</string>
     <string name="watch_together_room_name">房间名</string>
     <string name="watch_together_password">密码</string>
@@ -2007,7 +2007,7 @@
     <string name="settings_mediasource_jsonapi_play_copy">复制</string>
     <string name="bilibili_import_title">从哔哩哔哩导入</string>
     <string name="bilibili_import_settings_description">把哔哩哔哩的追番和观看进度导入收藏</string>
-    <string name="bilibili_import_intro">扫码登录哔哩哔哩后，Ani 读取你的追番，对应到 Bangumi 条目，先列出要做的修改，确认后才导入。收藏只会新增或推进，不会撤销已有的进度。哔哩哔哩的登录只用于这次导入，不会保存。</string>
+    <string name="bilibili_import_intro">扫码登录哔哩哔哩后，Animeko 读取你的追番，对应到 Bangumi 条目，先列出要做的修改，确认后才导入。收藏只会新增或推进，不会撤销已有的进度。哔哩哔哩的登录只用于这次导入，不会保存。</string>
     <string name="bilibili_import_limitations">只能对应 bangumi-data 收录的番。“看到第 N 话”会把第 N 话之前的剧集标为看过。</string>
     <string name="bilibili_import_start">扫码登录</string>
     <string name="bilibili_import_qr_content_description">哔哩哔哩登录二维码</string>

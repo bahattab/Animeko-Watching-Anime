@@ -605,7 +605,7 @@ object WindowsUpdateInstaller : DesktopUpdateInstaller {
             ?.forEach { it.deleteRecursively() }
     }
 
-    private const val APP_EXECUTABLE = "Ani.exe"
+    private const val APP_EXECUTABLE = "Animeko.exe"
     private const val UPDATER_EXECUTABLE = "ani_update.exe"
     private const val UPDATER_TEMP_DIR_PREFIX = "ani-update-"
 }

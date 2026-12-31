@@ -93,19 +93,19 @@
     <string name="settings_debug_metered_network">معلومات الشبكة محدودة البيانات</string>
     <string name="settings_debug_others">أخرى</string>
     <string name="settings_debug_get_bangumi_token">الحصول على رمز وصول Bangumi</string>
-    <string name="settings_debug_get_ani_token">الحصول على رمز وصول Ani</string>
+    <string name="settings_debug_get_ani_token">الحصول على رمز وصول Animeko</string>
     <string name="settings_debug_copied">تم النسخ: %1$s</string>
     <string name="settings_debug_install_package">حزمة التثبيت</string>
     <string name="settings_debug_install_package_on_drop">إفلات حزمة التثبيت لتثبيتها</string>
-    <string name="settings_debug_install_package_on_drop_description">أفلِت حزمة تثبيت (%1$s) على نافذة Ani لتثبيتها وإعادة التشغيل بعد التأكيد. مفيد لتجربة الإصدارات الاختبارية</string>
+    <string name="settings_debug_install_package_on_drop_description">أفلِت حزمة تثبيت (%1$s) على نافذة Animeko لتثبيتها وإعادة التشغيل بعد التأكيد. مفيد لتجربة الإصدارات الاختبارية</string>
     <string name="settings_debug_install_package_confirm_title">هل تريد تثبيت هذا الإصدار؟</string>
-    <string name="settings_debug_install_package_confirm_message">سيُغلق Ani فورًا ويستبدل الإصدار الحالي بهذه الحزمة ثم يُعاد تشغيله تلقائيًا. لن تتأثر إعداداتك وبياناتك، ولن تُحذف الحزمة.</string>
+    <string name="settings_debug_install_package_confirm_message">سيُغلق Animeko فورًا ويستبدل الإصدار الحالي بهذه الحزمة ثم يُعاد تشغيله تلقائيًا. لن تتأثر إعداداتك وبياناتك، ولن تُحذف الحزمة.</string>
     <string name="settings_debug_install_package_confirm">تثبيت وإعادة التشغيل</string>
     <string name="settings_debug_install_package_cancel">إلغاء</string>
     <string name="settings_debug_install_package_unsupported">حزمة تثبيت غير مدعومة. الصيغ المدعومة: %1$s</string>
     <string name="settings_debug_install_package_drop_title">أفلِت للتثبيت</string>
     <string name="settings_debug_install_package_drop_unknown_name">حزمة التثبيت</string>
-    <string name="settings_debug_install_package_drop_meta">سيُغلق Ani ويستبدل الإصدار الحالي %1$s ثم يُعاد تشغيله تلقائيًا</string>
+    <string name="settings_debug_install_package_drop_meta">سيُغلق Animeko ويستبدل الإصدار الحالي %1$s ثم يُعاد تشغيله تلقائيًا</string>
     <string name="settings_debug_install_package_drop_supported_hint">حزم %1$s</string>
     <string name="settings_debug_install_package_drop_badge">ميزة للمطورين · أفلِت حزمة التثبيت لتثبيتها</string>
     <string name="settings_debug_install_package_confirm_new_version">إصدار جديد</string>
@@ -163,7 +163,7 @@
     <string name="settings_debug_dev_builds_comparing_installed">جارٍ المقارنة بالملفات المثبّتة…</string>
     <string name="settings_debug_dev_builds_installing">جارٍ التثبيت…</string>
     <string name="settings_debug_dev_builds_confirm_title">هل تريد تثبيت هذا الإيداع؟</string>
-    <string name="settings_debug_dev_builds_confirm_message_desktop">سيُنزَّل %1$s ‏(%2$s). بعدها سيُغلق Ani ويستبدل الإصدار الحالي به ثم يُعاد تشغيله تلقائيًا. لن تتأثر إعداداتك وبياناتك.</string>
+    <string name="settings_debug_dev_builds_confirm_message_desktop">سيُنزَّل %1$s ‏(%2$s). بعدها سيُغلق Animeko ويستبدل الإصدار الحالي به ثم يُعاد تشغيله تلقائيًا. لن تتأثر إعداداتك وبياناتك.</string>
     <string name="settings_debug_dev_builds_confirm_message_android">سيُنزَّل %1$s ‏(%2$s)، ثم يُفتح مثبّت النظام. ملف APK موقّع بمفتاح الإصدار ولا يمكن تثبيته فوق نسخة تصحيح.</string>
     <string name="settings_debug_dev_builds_confirm_message_manual">سيُنزَّل %1$s ‏(%2$s). بعد ذلك استبدل ملف AppImage الحالي به يدويًا.</string>
     <string name="settings_debug_dev_builds_confirm_install">تنزيل وتثبيت</string>
@@ -198,7 +198,7 @@
     <string name="settings_help_telegram">Telegram</string>
     <string name="settings_help_github">GitHub</string>
     <string name="settings_help_feedback">إرسال ملاحظات</string>
-    <string name="settings_help_website">موقع Ani الرسمي</string>
+    <string name="settings_help_website">موقع Animeko الرسمي</string>
     <string name="settings_about_version">الإصدار</string>
     <string name="settings_about_release_notes">ملاحظات الإصدار</string>
     <string name="settings_about_website">الموقع الإلكتروني</string>
@@ -319,7 +319,7 @@
     <string name="settings_mediasource_selector_episodes_supporting">تعبير محدِّد CSS. يُتوقع أن يعيد عناصر يُستخدم نص كل منها اسمًا للحلقة.\nإذا كان العنصر &lt;a&gt;، فستُقرأ قيمة href رابطًا للحلقة افتراضيًا. ويمكنك ضبط الإعدادات التالية لاستخراج الرابط بطريقة أخرى.\nإذا لم يكن العنصر &lt;a&gt;، فعليك ضبط الإعدادات التالية لاستخراج الرابط.</string>
     <string name="settings_mediasource_selector_episode_links_label">استخراج روابط الحلقات (اختياري)</string>
     <string name="settings_mediasource_selector_episode_links_supporting">تعبير محدِّد CSS اختياري. إذا لم تكن عناصر الحلقات المستخرجة سابقًا &lt;a&gt;، فعليك ضبط هذا الخيار لاستخراج الرابط.</string>
-    <string name="settings_mediasource_selector_unsupported_format">لا يدعم هذا الإصدار نوع الإعداد: %1$s\n\nقد يكون السبب استيراد إعداد حُرِّر في إصدار أحدث.\nحدِّث Ani أو بدّل إلى نوع إعداد آخر.</string>
+    <string name="settings_mediasource_selector_unsupported_format">لا يدعم هذا الإصدار نوع الإعداد: %1$s\n\nقد يكون السبب استيراد إعداد حُرِّر في إصدار أحدث.\nحدِّث Animeko أو بدّل إلى نوع إعداد آخر.</string>
     <string name="settings_mediasource_test_keyword">كلمة البحث</string>
     <string name="settings_mediasource_test_random">عشوائي</string>
     <string name="settings_mediasource_test_episode_sort">رقم الحلقة</string>
@@ -539,7 +539,7 @@
     <string name="settings_mediasource_cancel">إلغاء</string>
     <string name="settings_mediasource_clipboard_empty">الحافظة فارغة</string>
     <string name="settings_mediasource_multiple_configs">تحتوي الحافظة على إعدادات عدة مصادر بيانات، بينما يدعم الاستيراد حاليًا إعداد مصدر واحد فقط</string>
-    <string name="settings_mediasource_invalid_content">محتوى الحافظة غير صالح. تحقق من نوع مصدر البيانات (Selector أو RSS) ومن إصدار Ani المستخدم في التصدير</string>
+    <string name="settings_mediasource_invalid_content">محتوى الحافظة غير صالح. تحقق من نوع مصدر البيانات (Selector أو RSS) ومن إصدار Animeko المستخدم في التصدير</string>
     <string name="settings_mediasource_unsupported_factory">نوع مصدر البيانات غير مدعوم، يُرجى ترقية البرنامج</string>
     <string name="settings_mediasource_unsupported_version">إصدار مصدر البيانات غير مدعوم، يُرجى ترقية البرنامج</string>
     <string name="settings_mediasource_close">إغلاق</string>
@@ -803,7 +803,7 @@
     <string name="login_other_methods">طرق أخرى لتسجيل الدخول</string>
 
     <!-- OAuth -->
-    <string name="oauth_bangumi_description">امنح الإذن لحسابك على Bangumi لمزامنة سجل المشاهدة معه أو لتسجيل الدخول إلى Ani بسهولة أكبر.</string>
+    <string name="oauth_bangumi_description">امنح الإذن لحسابك على Bangumi لمزامنة سجل المشاهدة معه أو لتسجيل الدخول إلى Animeko بسهولة أكبر.</string>
     <string name="oauth_authorize_title">السماح بتسجيل الدخول عبر %1$s</string>
     <string name="oauth_bind_account">ربط حساب %1$s</string>
     <string name="oauth_sign_in_or_sign_up">تسجيل الدخول / إنشاء حساب</string>
@@ -818,7 +818,7 @@
     <string name="oauth_bangumi_help_cant_receive_email">لا يصلني رمز التحقق عبر البريد الإلكتروني</string>
     <string name="oauth_bangumi_help_activation_failed">يستمر فشل تفعيل الحساب أثناء التسجيل</string>
     <string name="oauth_bangumi_help_others">مشكلات أخرى</string>
-    <string name="oauth_bangumi_help_bangumi_desc_content">Bangumi موقع صيني لمجتمع ACGN مخصص للمشاركة والنقاش.\nيوفر Bangumi فهارس الأنمي وقوائم المتابعة وتتبع تقدم المشاهدة. يمكن لـ Ani مزامنة سجل مشاهدتك معه.</string>
+    <string name="oauth_bangumi_help_bangumi_desc_content">Bangumi موقع صيني لمجتمع ACGN مخصص للمشاركة والنقاش.\nيوفر Bangumi فهارس الأنمي وقوائم المتابعة وتتبع تقدم المشاهدة. يمكن لـ Animeko مزامنة سجل مشاهدتك معه.</string>
     <string name="oauth_bangumi_help_website_blocked_content">غيّر المتصفح الافتراضي من إعدادات النظام. يُنصح باستخدام Google Chrome أو Microsoft Edge أو Mozilla Firefox.</string>
     <string name="oauth_bangumi_help_register_choose_content">اختر الخيار الخاص بإدارة مجموعات ACG وتقدم المشاهدة ثم مشاركتها ومناقشتها.</string>
     <string name="oauth_bangumi_help_wrong_captcha_content">إذا لم يظهر حقل رمز التحقق المرئي، فاضغط على حقل كلمة المرور عدة مرات. وإذا أدخلت الرمز خطأً، فحدّث الصفحة قبل تسجيل الدخول مجددًا.</string>
@@ -1717,7 +1717,7 @@
     <string name="settings_watch_together_description">انضم إلى غرفة وحافظ على تزامن التشغيل مع أصدقائك</string>
     <string name="watch_together_bubble">المشاهدة معًا</string>
     <string name="watch_together_login_required">سجّل الدخول لاستخدام المشاهدة معًا</string>
-    <string name="watch_together_login_description">تستخدم الغرف حسابك على Ani للتعرف على الأعضاء وحماية جلستك.</string>
+    <string name="watch_together_login_description">تستخدم الغرف حسابك على Animeko للتعرف على الأعضاء وحماية جلستك.</string>
     <string name="watch_together_login">تسجيل الدخول</string>
     <string name="watch_together_room_name">اسم الغرفة</string>
     <string name="watch_together_password">كلمة المرور</string>
@@ -1967,7 +1967,7 @@
     <string name="settings_mediasource_jsonapi_play_copy">نسخ</string>
     <string name="bilibili_import_title">الاستيراد من Bilibili</string>
     <string name="bilibili_import_settings_description">استيراد الأنمي الذي تتابعه وتقدم المشاهدة من Bilibili</string>
-    <string name="bilibili_import_intro">سجّل الدخول إلى Bilibili بمسح رمز QR. يقرأ Ani الأنمي الذي تتابعه ويطابقه مع أعمال Bangumi، ويعرض التغييرات قبل استيراد أي شيء. تُضاف الأعمال أو تتقدم حالتها فقط ولا تتراجع أبدًا. يُستخدم تسجيل الدخول إلى Bilibili لهذا الاستيراد فقط ولا يُحفظ.</string>
+    <string name="bilibili_import_intro">سجّل الدخول إلى Bilibili بمسح رمز QR. يقرأ Animeko الأنمي الذي تتابعه ويطابقه مع أعمال Bangumi، ويعرض التغييرات قبل استيراد أي شيء. تُضاف الأعمال أو تتقدم حالتها فقط ولا تتراجع أبدًا. يُستخدم تسجيل الدخول إلى Bilibili لهذا الاستيراد فقط ولا يُحفظ.</string>
     <string name="bilibili_import_limitations">يمكن مطابقة الأنمي المدرج في bangumi-data فقط. التقدم «شوهد حتى الحلقة N» يضع علامة المشاهدة على الحلقات السابقة للحلقة N.</string>
     <string name="bilibili_import_start">المسح لتسجيل الدخول</string>
     <string name="bilibili_import_qr_content_description">رمز QR لتسجيل الدخول إلى Bilibili</string>

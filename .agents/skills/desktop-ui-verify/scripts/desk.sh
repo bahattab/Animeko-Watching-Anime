@@ -5,7 +5,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-PROC="${ANI_DESKTOP_PROCESS:-Ani}"
+PROC="${ANI_DESKTOP_PROCESS:-Animeko}"
 OUT_DIR="${ANI_UI_OUT_DIR:-${TMPDIR:-/tmp}/animeko-ui-verify}"
 
 cmd="${1:-help}"
@@ -206,7 +206,7 @@ PY
 
   help|*)
     cat <<'EOF'
-Animeko desktop UI verification toolbox (macOS). Set ANI_DESKTOP_PROCESS to override the process name (default Ani).
+Animeko desktop UI verification toolbox (macOS). Set ANI_DESKTOP_PROCESS to override the process name (default Animeko).
 click/type/key/screenshot need macOS Accessibility permission for the terminal running them.
 
   build [gradle args]         build the distributable .app (JCEF JBR auto-selected)

@@ -5,13 +5,13 @@ $env:ANIMEKO_DESKTOP_TEST_ARGV_0 = "https://d.myani.org/v4.0.0-release-checksum-
 
 # Run the executable
 
-Write-Host "Running Ani.exe..."
-$process = Start-Process -FilePath ".\Ani.exe" -Wait -PassThru
+Write-Host "Running Animeko.exe..."
+$process = Start-Process -FilePath ".\Animeko.exe" -Wait -PassThru
 
 if ($process.ExitCode -ne 0)
 {
-    Write-Error "Ani.exe exited with code $( $process.ExitCode )."
+    Write-Error "Animeko.exe exited with code $( $process.ExitCode )."
     exit $process.ExitCode
 }
 
-Write-Host "Success: Ani.exe exited with code 0."
+Write-Host "Success: Animeko.exe exited with code 0."

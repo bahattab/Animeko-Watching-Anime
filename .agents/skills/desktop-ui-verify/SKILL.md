@@ -132,9 +132,9 @@ Other desktop Gradle tasks observed here: `:app:desktop:runDistributable`, `:app
 
 ## Environment facts
 
-- Desktop main class: `me.him188.ani.app.desktop.AniDesktop`; System Events process name `Ani` (override with `ANI_DESKTOP_PROCESS`), but the CGWindow **owner name is `Animeko`** — window lookups therefore match by PID, not name.
+- Desktop main class: `me.him188.ani.app.desktop.AniDesktop`; System Events process name `Animeko` (override with `ANI_DESKTOP_PROCESS`), but the CGWindow **owner name is `Animeko`** — window lookups therefore match by PID, not name.
 - App data dir: `AppFolderResolver` with app name `Ani` (`Ani-debug` in debug builds), observed at `~/Library/Application Support/me.Him188.Ani/`.
-- Healthy launch spawns JCEF helper processes (`jcef Helper (GPU)` etc.) next to the main process — `pgrep -fl "Ani.app/Contents/MacOS"` is a quick liveness check.
+- Healthy launch spawns JCEF helper processes (`jcef Helper (GPU)` etc.) next to the main process — `pgrep -fl "Animeko.app/Contents/MacOS"` is a quick liveness check.
 - `app/desktop/build.gradle.kts` supports `ANI_COMPOSE_JAVA_HOME`; the JBR must be the major version set by `jvm.toolchain.version` (25) and contain `jmods/jcef.jmod` and `lib/libjcef.dylib`.
 - macOS ships bash 3.2 — scripts here must stay bash-3.2 compatible (no `mapfile`, no `declare -A`).
 - The May-2026 desktop compile blocker (`CommonKoinModule.kt` ApiInvoker type mismatch) was verified FIXED on 2026-07-05: `:app:shared:application:compileKotlinDesktop` passes.

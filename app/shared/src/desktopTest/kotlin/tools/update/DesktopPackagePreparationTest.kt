@@ -46,28 +46,28 @@ class DesktopPackagePreparationTest {
     }
 
     private val windowsPackage = linkedMapOf<String, ByteArray?>(
-        "Ani/" to null,
-        "Ani/Ani.exe" to "exe".toByteArray(),
-        "Ani/app/" to null,
-        "Ani/app/a.jar" to ByteArray(100_000) { it.toByte() },
+        "Animeko/" to null,
+        "Animeko/Animeko.exe" to "exe".toByteArray(),
+        "Animeko/app/" to null,
+        "Animeko/app/a.jar" to ByteArray(100_000) { it.toByte() },
     )
 
     @Test
     fun `windows package is extracted without the top-level directory`() {
         val zip = zip("pkg.zip", windowsPackage)
-        val staging = runBlocking { DesktopPackagePreparation.prepareWindowsPackage(zip, "Ani.exe") }
+        val staging = runBlocking { DesktopPackagePreparation.prepareWindowsPackage(zip, "Animeko.exe") }
         assertEquals(tempDir.resolve("pkg.zip.staging"), staging)
-        assertEquals("exe", staging.resolve("Ani.exe").readText())
-        assertEquals(windowsPackage.getValue("Ani/app/a.jar")!!.toList(), staging.resolve("app/a.jar").readBytes().toList())
-        assertFalse(staging.resolve("Ani").exists())
+        assertEquals("exe", staging.resolve("Animeko.exe").readText())
+        assertEquals(windowsPackage.getValue("Animeko/app/a.jar")!!.toList(), staging.resolve("app/a.jar").readBytes().toList())
+        assertFalse(staging.resolve("Animeko").exists())
         assertEquals(emptyList(), leftoverPartDirectories())
     }
 
     @Test
     fun `windows package without the executable is rejected`() {
-        val zip = zip("pkg.zip", linkedMapOf("Ani/" to null, "Ani/app/a.jar" to "jar".toByteArray()))
+        val zip = zip("pkg.zip", linkedMapOf("Animeko/" to null, "Animeko/app/a.jar" to "jar".toByteArray()))
         assertFailsWith<PackagePreparationException> {
-            runBlocking { DesktopPackagePreparation.prepareWindowsPackage(zip, "Ani.exe") }
+            runBlocking { DesktopPackagePreparation.prepareWindowsPackage(zip, "Animeko.exe") }
         }
         assertFalse(tempDir.resolve("pkg.zip.staging").exists())
         assertEquals(emptyList(), leftoverPartDirectories())
@@ -83,8 +83,8 @@ class DesktopPackagePreparationTest {
                 writeText("stale")
             }
         }
-        val staging = runBlocking { DesktopPackagePreparation.prepareWindowsPackage(zip, "Ani.exe") }
-        assertTrue(staging.resolve("Ani.exe").isFile)
+        val staging = runBlocking { DesktopPackagePreparation.prepareWindowsPackage(zip, "Animeko.exe") }
+        assertTrue(staging.resolve("Animeko.exe").isFile)
         assertFalse(staging.resolve("app/stale.jar").exists())
         assertEquals(emptyList(), leftoverPartDirectories())
     }
@@ -99,14 +99,14 @@ class DesktopPackagePreparationTest {
             parentFile.mkdirs()
             writeText("stale")
         }
-        val staging = runBlocking { DesktopPackagePreparation.prepareWindowsPackage(zip, "Ani.exe") }
+        val staging = runBlocking { DesktopPackagePreparation.prepareWindowsPackage(zip, "Animeko.exe") }
         assertFalse(staging.resolve("stale.txt").exists())
-        assertTrue(staging.resolve("Ani.exe").isFile)
+        assertTrue(staging.resolve("Animeko.exe").isFile)
     }
 
     @Test
     fun `entries escaping the target directory are rejected`() {
-        val zip = zip("evil.zip", linkedMapOf("Ani/Ani.exe" to "exe".toByteArray(), "Ani/../../evil.txt" to "evil".toByteArray()))
+        val zip = zip("evil.zip", linkedMapOf("Animeko/Animeko.exe" to "exe".toByteArray(), "Animeko/../../evil.txt" to "evil".toByteArray()))
         val into = tempDir.resolve("into").apply { mkdirs() }
         assertFailsWith<IllegalStateException> { DesktopPackagePreparation.extractZip(zip, into, stripCommonRoot = true) }
         assertFalse(tempDir.resolve("evil.txt").exists())
@@ -115,7 +115,7 @@ class DesktopPackagePreparationTest {
     @Test
     fun `corrupted entries are detected`() {
         val content = ByteArray(1000) { 1 }
-        val zip = zip("corrupt.zip", linkedMapOf("Ani/data.bin" to content), stored = true)
+        val zip = zip("corrupt.zip", linkedMapOf("Animeko/data.bin" to content), stored = true)
         // STORED entry 的数据原样在 zip 里, 改一个字节就与 CRC 不符
         val bytes = zip.readBytes()
         val dataStart = bytes.indexOfData(content)
@@ -127,9 +127,9 @@ class DesktopPackagePreparationTest {
 
     @Test
     fun `common root requires every entry to share the first segment`() {
-        assertEquals("Ani", DesktopPackagePreparation.commonRoot(listOf("Ani/", "Ani/Ani.exe", "Ani/app/a.jar")))
-        assertNull(DesktopPackagePreparation.commonRoot(listOf("Ani/Ani.exe", "Other/b.txt")))
-        assertNull(DesktopPackagePreparation.commonRoot(listOf("readme.txt", "Ani/Ani.exe")))
+        assertEquals("Animeko", DesktopPackagePreparation.commonRoot(listOf("Animeko/", "Animeko/Animeko.exe", "Animeko/app/a.jar")))
+        assertNull(DesktopPackagePreparation.commonRoot(listOf("Animeko/Animeko.exe", "Other/b.txt")))
+        assertNull(DesktopPackagePreparation.commonRoot(listOf("readme.txt", "Animeko/Animeko.exe")))
         assertNull(DesktopPackagePreparation.commonRoot(emptyList()))
     }
 

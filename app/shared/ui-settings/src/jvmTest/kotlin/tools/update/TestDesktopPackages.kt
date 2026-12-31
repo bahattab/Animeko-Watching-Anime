@@ -117,7 +117,7 @@ internal fun zipContents(zip: File): Map<String, ByteArray> = ZipFile(zip).use {
 }
 
 /**
- * 把 [entries] 里有内容的文件写到 [root] 下, 作为已安装目录. 名字的第一段 (如 `Ani/`) 去掉.
+ * 把 [entries] 里有内容的文件写到 [root] 下, 作为已安装目录. 名字的第一段 (如 `Animeko/`) 去掉.
  */
 internal fun writeInstalledFiles(root: File, entries: List<TestZipEntry>) {
     for (entry in entries) {

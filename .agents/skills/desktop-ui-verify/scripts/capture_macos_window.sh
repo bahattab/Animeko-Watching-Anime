@@ -2,7 +2,7 @@
 set -euo pipefail
 
 out="${1:?usage: capture_macos_window.sh /absolute/path/to/output.png [process-name] [width] [height]}"
-process="${2:-Ani}"
+process="${2:-Animeko}"
 width="${3:-1440}"
 height="${4:-900}"
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
@@ -35,7 +35,7 @@ OSA
 # Prefer capture by window id: unlike rect capture, it shows the target window's own
 # content even when other windows overlap it (the desktop may be in active use).
 # Match by pid: the CGWindow owner name is the app display name (e.g. "Animeko"), not
-# the System Events process name (e.g. "Ani").
+# the System Events process name (e.g. "Animeko").
 app_pid="$(pgrep -xn "$process" || true)"
 if [[ -n "$app_pid" ]]; then
   window_id="$(swift "$script_dir/find_window_id.swift" --pid "$app_pid" 2>/dev/null || true)"

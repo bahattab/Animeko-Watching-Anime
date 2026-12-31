@@ -346,7 +346,7 @@ class DevBuildsStateTest {
     @Test
     fun `windows zip package is handed to the installer`() = runTest {
         withTempDir { saveDir ->
-            val archive = zipBytes("Ani/Ani.exe" to byteArrayOf(1, 2), "Ani/app/x.jar" to byteArrayOf(3))
+            val archive = zipBytes("Animeko/Animeko.exe" to byteArrayOf(1, 2), "Animeko/app/x.jar" to byteArrayOf(3))
             val installer = FakeInstaller()
             val client = fullGitHubMockClient("ani-windows-x64.zip", archive)
             val state = createState(client, windowsSpec, installer, saveDir)
