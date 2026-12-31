@@ -45,7 +45,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
@@ -77,6 +76,7 @@ import me.him188.ani.app.navigation.LocalNavigator
 import me.him188.ani.app.ui.foundation.ifThen
 import me.him188.ani.app.ui.foundation.interaction.onRightClickIfSupported
 import me.him188.ani.app.ui.foundation.navigation.BackHandler
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.settings_media_source_add
 import me.him188.ani.app.ui.lang.settings_media_source_bt
@@ -624,7 +624,7 @@ private fun mediaSourceSummary(item: MediaSourcePresentation): String {
     return listOfNotNull(
         mediaSourceTypeLabel(source.location, source.kind),
         item.info.tier?.let { "T${it.value}" },
-        item.info.description?.takeIf { it.isNotBlank() },
+        item.info.description?.takeIf { it.isNotBlank() }?.let { renderMediaSourceText(it) },
     ).joinToString(" · ")
 }
 
@@ -685,7 +685,7 @@ internal fun SelectMediaSourceTemplateDialog(
                             },
                             content = {
                                 item.info.description?.let {
-                                    Text(it)
+                                    Text(renderMediaSourceText(it))
                                 }
                             },
                         )

@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -48,6 +47,7 @@ import me.him188.ani.app.data.models.subject.SubjectCollectionStats
 import me.him188.ani.app.data.models.subject.nameCn
 import me.him188.ani.app.ui.foundation.avatar.AvatarImage
 import me.him188.ani.app.ui.foundation.ifThen
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.subject_details_characters
 import me.him188.ani.app.ui.lang.subject_details_characters_with_count
@@ -63,6 +63,8 @@ import me.him188.ani.app.ui.rating.renderScore
 import me.him188.ani.app.ui.subject.details.components.PersonCard
 import me.him188.ani.app.ui.subject.person.PeoplePreviewTarget
 import me.him188.ani.app.ui.subject.person.rememberPeopleClickHandler
+import me.him188.ani.app.ui.subject.renderCharacterRole
+import me.him188.ani.app.ui.subject.renderPersonPosition
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
@@ -253,7 +255,7 @@ private fun CharacterAvatarCell(
             textAlign = TextAlign.Center,
         )
         Text(
-            cv ?: info.role.nameCn,
+            cv ?: renderCharacterRole(info.role),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
@@ -346,7 +348,7 @@ private fun StaffGrid(
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Text(
-                    person.position.nameCn ?: "",
+                    renderPersonPosition(person.position) ?: "",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -389,7 +391,7 @@ private fun StaffKeyValueList(
                     .clickable { onClick(person) },
             ) {
                 Text(
-                    person.position.nameCn ?: "",
+                    renderPersonPosition(person.position) ?: "",
                     Modifier.width(labelWidth),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,

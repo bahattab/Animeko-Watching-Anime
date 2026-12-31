@@ -17,11 +17,11 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.QuestionMark
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import me.him188.ani.app.domain.mediasource.test.MatchTag
 import me.him188.ani.app.ui.foundation.OutlinedTag
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.settings_mediasource_rss_match_tag_match
 import me.him188.ani.app.ui.lang.settings_mediasource_rss_match_tag_missing

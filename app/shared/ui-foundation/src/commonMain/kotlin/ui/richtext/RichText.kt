@@ -63,6 +63,7 @@ import me.him188.ani.app.ui.external.placeholder.placeholder
 import me.him188.ani.app.ui.foundation.AsyncImage
 import me.him188.ani.app.ui.foundation.ClickableText
 import me.him188.ani.app.ui.foundation.ifThen
+import me.him188.ani.app.ui.foundation.text.translateContent
 import me.him188.ani.app.ui.foundation.widgets.Toaster
 import org.jetbrains.compose.resources.painterResource
 
@@ -236,8 +237,9 @@ object RichTextDefaults {
 
                 when (e) {
                     is UIRichElement.Annotated.Text -> {
-                        elementLength = e.content.length
-                        append(e.content)
+                        val text = if (e.code) e.content else translateContent(e.content)
+                        elementLength = text.length
+                        append(text)
 
                         if (e.mask) {
                             // 为这个 text 片段添加遮罩 annotation，用于处理点击遮罩的事件

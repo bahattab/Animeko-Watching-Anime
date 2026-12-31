@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -28,8 +27,10 @@ import androidx.compose.ui.unit.dp
 import me.him188.ani.app.data.models.subject.PersonInfo
 import me.him188.ani.app.data.models.subject.RelatedCharacterInfo
 import me.him188.ani.app.data.models.subject.RelatedPersonInfo
-import me.him188.ani.app.data.models.subject.nameCn
 import me.him188.ani.app.ui.foundation.avatar.AvatarImage
+import me.him188.ani.app.ui.foundation.text.Text
+import me.him188.ani.app.ui.subject.renderCharacterRole
+import me.him188.ani.app.ui.subject.renderPersonPosition
 
 /** 人物卡行: 方圆角头像 + 名字 + `职位/角色 (· CV)`. 用于角色/制作人员的"查看全部"列表. */
 @Composable
@@ -37,7 +38,7 @@ fun PersonCard(info: RelatedPersonInfo, modifier: Modifier = Modifier) {
     PersonCard(
         avatarUrl = info.personInfo.imageMedium,
         name = info.personInfo.displayName,
-        relation = info.position.nameCn ?: "",
+        relation = renderPersonPosition(info.position) ?: "",
         modifier = modifier,
     )
 }
@@ -47,7 +48,7 @@ fun PersonCard(info: RelatedCharacterInfo, modifier: Modifier = Modifier) {
     PersonCard(
         avatarUrl = info.character.imageMedium,
         name = info.character.displayName,
-        relation = info.role.nameCn,
+        relation = renderCharacterRole(info.role),
         modifier = modifier,
         actorName = remember(info) { getFirstName(info.character.actors) },
     )

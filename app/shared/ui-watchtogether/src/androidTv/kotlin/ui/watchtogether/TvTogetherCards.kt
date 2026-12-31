@@ -55,7 +55,6 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Text
 import me.him188.ani.app.ui.foundation.avatar.AvatarImage
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.subject_episode_default_title
@@ -78,6 +77,7 @@ import me.him188.ani.app.ui.watchtogether.WatchTogetherPlaybackPresentation
 import me.him188.ani.app.ui.watchtogether.stateIconAndText
 import me.him188.ani.app.ui.watchtogether.watchTogetherStatusText
 import me.him188.ani.tv.ui.foundation.formatPlaybackTime
+import me.him188.ani.tv.ui.foundation.text.Text
 import me.him188.ani.tv.ui.foundation.widgets.LocalTvOptionColors
 import me.him188.ani.tv.ui.foundation.widgets.TvOptionDefaults
 import org.jetbrains.compose.resources.stringResource

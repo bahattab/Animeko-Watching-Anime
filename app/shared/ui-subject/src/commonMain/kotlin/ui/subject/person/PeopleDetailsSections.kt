@@ -22,6 +22,7 @@ import androidx.compose.ui.platform.testTag
 import me.him188.ani.app.ui.comment.EditCommentSheet
 import me.him188.ani.app.ui.comment.thread.CommentThreadHostContent
 import me.him188.ani.app.ui.comment.thread.CommentThreadPane
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.person_details_write_comment
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -39,7 +40,6 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable

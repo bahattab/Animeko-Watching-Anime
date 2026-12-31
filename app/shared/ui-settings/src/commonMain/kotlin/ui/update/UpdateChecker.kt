@@ -21,6 +21,7 @@ import me.him188.ani.app.data.network.protocol.ReleaseClass
 import me.him188.ani.app.data.network.protocol.ReleaseUpdatesDetailedResponse
 import me.him188.ani.app.platform.currentAniBuildConfig
 import me.him188.ani.app.tools.TimeFormatter
+import me.him188.ani.app.tools.getTimeFormatterStrings
 import me.him188.ani.utils.coroutines.withExceptionCollector
 import me.him188.ani.utils.ktor.getPlatformKtorEngine
 import me.him188.ani.utils.logging.error
@@ -106,9 +107,9 @@ class UpdateChecker(
         return updates.last().let { latest ->
             NewVersion(
                 name = latest.version,
-                changelogs = updates.asReversed().asSequence().take(10).filter { it.version != currentVersion }.map {
+                changelogs = updates.asReversed().take(10).filter { it.version != currentVersion }.map {
                     Changelog(it.version, formatTime(it.publishTime), it.description)
-                }.toList(),
+                },
                 downloadUrlAlternatives = latest.downloadUrlAlternatives,
                 publishedAt = formatTime(latest.publishTime),
             )
@@ -126,9 +127,9 @@ class UpdateChecker(
             ignoreUnknownKeys = true
         }
 
-        private fun formatTime(
+        private suspend fun formatTime(
             seconds: Long,
-        ): String = kotlin.runCatching { TimeFormatter().format(seconds * 1000) }.getOrElse { seconds.toString() }
+        ): String = kotlin.runCatching { TimeFormatter(strings = getTimeFormatterStrings()).format(seconds * 1000) }.getOrElse { seconds.toString() }
     }
 }
 

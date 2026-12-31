@@ -1,10 +1,12 @@
 package me.him188.ani.app.ui.settings.tabs.app
 
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.text.intl.Locale
 import me.him188.ani.app.data.models.preference.UISettings
+import me.him188.ani.app.ui.foundation.text.LocalContentTranslator
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.SupportedLocales
 import me.him188.ani.app.ui.lang.renderLocale
@@ -28,7 +30,10 @@ internal actual fun SettingsScope.LanguageSettingsPlatform(
     DropdownItem(
         selected = { uiSettings.appLanguage },
         values = { listOf<Locale?>(null) + SupportedLocales },
-        itemText = { Text(renderLocale(it)) },
+        itemText = {
+            // 语言以自身的名称显示
+            CompositionLocalProvider(LocalContentTranslator provides null) { Text(renderLocale(it)) }
+        },
         onSelect = {
             state.update(uiSettings.copy(appLanguage = it))
         },

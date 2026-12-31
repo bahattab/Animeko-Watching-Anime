@@ -16,6 +16,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.*
 import me.him188.ani.app.data.models.preference.NsfwMode
 import me.him188.ani.app.data.models.subject.*
+import me.him188.ani.app.data.models.subject.effectiveNsfwMode
 import me.him188.ani.app.data.repository.Repository
 import me.him188.ani.app.data.repository.RepositoryException
 import me.him188.ani.app.data.repository.RepositoryUnknownException
@@ -130,9 +131,7 @@ class FollowedSubjectsRepository(
                     now,
                     subjectCollectionInfo.recurrence,
                 ),
-                nsfwMode =
-                    if (subjectCollectionInfo.subjectInfo.nsfw) nsfwMode
-                    else NsfwMode.DISPLAY,
+                nsfwMode = subjectCollectionInfo.subjectInfo.effectiveNsfwMode(nsfwMode),
             )
         }.toList()
     }.flowOn(defaultDispatcher)

@@ -42,7 +42,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -93,6 +92,7 @@ import me.him188.ani.app.platform.LocalContext
 import me.him188.ani.app.platform.files
 import me.him188.ani.app.ui.foundation.IMAGE_VIEWER_TEST_TAG
 import me.him188.ani.app.ui.foundation.LocalSketch
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.foundation.widgets.LocalToaster
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.image_viewer_close

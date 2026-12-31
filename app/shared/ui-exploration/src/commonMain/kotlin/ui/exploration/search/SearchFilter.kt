@@ -26,7 +26,6 @@ import androidx.compose.material3.InputChip
 import androidx.compose.material3.InputChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
@@ -44,6 +43,7 @@ import me.him188.ani.app.data.models.preference.NsfwMode
 import me.him188.ani.app.data.models.schedule.AnimeSeason
 import me.him188.ani.app.data.models.subject.CanonicalTagKind
 import me.him188.ani.app.ui.foundation.ProvideCompositionLocalsForPreview
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.exploration_search_filter_audience
 import me.him188.ani.app.ui.lang.exploration_search_filter_category
@@ -59,6 +59,7 @@ import me.him188.ani.app.ui.lang.exploration_search_filter_setting
 import me.him188.ani.app.ui.lang.exploration_search_filter_source
 import me.him188.ani.app.ui.lang.exploration_search_filter_technology
 import me.him188.ani.app.ui.lang.exploration_search_filter_year_all
+import me.him188.ani.app.ui.subject.renderSubjectTag
 import me.him188.ani.utils.platform.annotations.TestOnly
 import org.jetbrains.compose.resources.stringResource
 import kotlin.random.Random
@@ -183,7 +184,7 @@ fun SearchFilterChip(
         DropdownMenu(expanded = showDropdown, onDismissRequest = { showDropdown = false }) {
             for (value in state.values) {
                 DropdownMenuItem(
-                    text = { Text(value) },
+                    text = { Text(renderSubjectTag(value)) },
                     {
                         onClickItemText(value)
                         showDropdown = false
@@ -311,12 +312,13 @@ fun SeasonFilterChip(
     )
 }
 
+@Composable
 private fun renderChipLabel(
     state: SearchFilterChipState,
     labels: SearchFilterLabels,
 ): String {
     if (state.hasSelection) {
-        return state.selected.joinToString(",")
+        return state.selected.map { renderSubjectTag(it) }.joinToString(", ")
     }
     return when (state.kind) {
         CanonicalTagKind.Audience -> labels.audience

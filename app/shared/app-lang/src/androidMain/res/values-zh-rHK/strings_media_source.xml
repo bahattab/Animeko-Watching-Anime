@@ -1,0 +1,22 @@
+<resources>
+    <string name="media_source_desc_local_cache">本地緩存</string>
+    <string name="media_source_desc_bangumi">提供觀看記錄數據</string>
+    <string name="media_source_desc_selector">通用 CSS Selector 數據源</string>
+    <string name="media_source_desc_json_api">通用 JSON 接口數據源</string>
+    <string name="media_source_desc_rss">通用 RSS BT 數據源</string>
+    <string name="media_source_desc_dmhy">動漫資源聚合網站</string>
+    <string name="media_source_desc_ikaros">專注於 ACGMN 的內容管理系統 (CMS)</string>
+    <string name="media_source_arg_username">用户名</string>
+    <string name="media_source_arg_password">密碼</string>
+    <string name="media_source_arg_server_url">服務器地址\n示例: http://localhost:8096</string>
+    <string name="media_source_arg_emby_user_id">User ID, 可在 Emby "控制枱 - 用户" 中選擇一個用户, 在瀏覽器地址欄找到 "userId=" 後面的內容\n示例: cc91f58d951648829c90115520f6adec</string>
+    <string name="media_source_arg_emby_api_key">API Key, 可在 Emby "控制枱 - API 秘鑰" 中添加\n示例: b7292a71d51a6bf3a31036086a6d2e23</string>
+    <string name="media_source_arg_play_mode">播放模式: download 使用原始下載接口; stream 使用流媒體接口</string>
+    <string name="media_source_arg_transcode">僅 stream 模式使用。開啓後由服務端轉碼輸出 HLS 流，關閉則直出原流 (static=true)</string>
+    <string name="media_source_arg_bitrate">僅 stream 模式使用。視頻目標碼率上限 (Mbps)，默認 20</string>
+    <string name="media_source_arg_bitrate_transcode">僅 stream 轉碼模式使用。視頻目標碼率上限 (Mbps)，默認 20</string>
+    <string name="media_source_arg_jellyfin_auth">認證方式: apiKey 使用 User ID 與 API Key; usernamePassword 使用用户名與密碼登錄</string>
+    <string name="media_source_arg_jellyfin_user_id">僅 API Key 模式使用。可在 Jellyfin "控制枱 - 用户" 中選擇一個用户, 在瀏覽器地址欄找到 "userId=" 後面的內容</string>
+    <string name="media_source_arg_jellyfin_api_key">僅 API Key 模式使用。可在 Jellyfin "控制枱 - API 秘鑰" 中添加</string>
+    <string name="media_source_arg_password_mode_only">僅用户名密碼模式使用</string>
+</resources>

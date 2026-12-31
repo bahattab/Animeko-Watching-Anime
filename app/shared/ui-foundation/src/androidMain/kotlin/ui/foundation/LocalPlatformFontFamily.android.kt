@@ -16,6 +16,8 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.intl.Locale
 import me.him188.ani.app.platform.createAppLocaleController
+import me.him188.ani.utils.platform.currentPlatform
+import me.him188.ani.utils.platform.isAndroidTv
 
 @Composable
 actual fun rememberPlatformFontFamily(appLanguage: Locale?): PlatformFontFamily {
@@ -24,7 +26,8 @@ actual fun rememberPlatformFontFamily(appLanguage: Locale?): PlatformFontFamily 
     val currentLocale = Locale.current
     val localeController = remember(context) { createAppLocaleController(context) }
     val effectiveAppLanguage = remember(appLanguage, configuration, localeController) {
-        appLanguage ?: localeController.languageTag?.let(::Locale)
+        // 手机端的语言由 AppLocaleController 管理, 不写入 UISettings
+        if (currentPlatform().isAndroidTv()) appLanguage else localeController.languageTag?.let(::Locale)
     }
     val systemLocale = remember(configuration, currentLocale) {
         val locales = Resources.getSystem().configuration.locales

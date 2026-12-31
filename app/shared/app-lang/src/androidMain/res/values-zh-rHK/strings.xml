@@ -2005,6 +2005,17 @@
     <string name="bilibili_import_error">匯入失敗：%1$s</string>
     <string name="bilibili_import_retry">重新開始</string>
     <string name="bilibili_import_nothing">沒有需要匯入的內容</string>
+    <string name="captcha_browser_title">驗證碼驗證</string>
+    <string name="captcha_browser_confirm">完成</string>
+    <string name="captcha_browser_back">返回</string>
+    <string name="captcha_browser_refresh">刷新</string>
+    <string name="account_email_format_invalid">郵箱格式不正確</string>
+    <string name="media_source_subscription_rate_limited">請求過於頻繁</string>
+    <string name="episode_group_range">第 %1$s-%2$s 話</string>
+    <string name="search_history_delete">刪除 %1$s</string>
+    <string name="media_selector_summary_querying">正在查詢數據源</string>
+    <string name="media_selector_summary_select">請選擇數據源</string>
+    <string name="media_selector_summary_switch">切換數據源</string>
 </resources>
 
 <!--@formatter:on-->

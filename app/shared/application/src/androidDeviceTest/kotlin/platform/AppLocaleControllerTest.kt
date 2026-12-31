@@ -15,6 +15,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.LocaleList
 import android.os.SystemClock
+import android.view.View
 import androidx.activity.compose.setContent
 import androidx.compose.material3.Text
 import androidx.compose.runtime.SideEffect
@@ -89,6 +90,21 @@ class AppLocaleControllerTest {
                 select(scenario, "en")
                 InstrumentationRegistry.getInstrumentation().waitForIdleSync()
                 scenario.onActivity { assertSame(original, it) }
+            } finally {
+                select(scenario, null)
+            }
+        }
+    }
+
+    @Test
+    fun supportsArabicRightToLeft() {
+        withActivity { scenario ->
+            try {
+                select(scenario, "ar")
+                assertLanguage(scenario, "ar", "اللغة")
+                scenario.onActivity {
+                    assertEquals(View.LAYOUT_DIRECTION_RTL, it.resources.configuration.layoutDirection)
+                }
             } finally {
                 select(scenario, null)
             }

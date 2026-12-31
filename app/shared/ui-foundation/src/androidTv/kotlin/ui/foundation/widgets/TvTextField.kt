@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.SurfaceDefaults
-import androidx.tv.material3.Text
+import me.him188.ani.tv.ui.foundation.text.Text
 
 /**
  * TV 文本输入框: BasicTextField + tv Surface 壳, 配合系统软键盘.

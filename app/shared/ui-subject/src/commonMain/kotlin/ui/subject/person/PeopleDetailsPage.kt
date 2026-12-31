@@ -31,7 +31,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -67,6 +66,7 @@ import me.him188.ani.app.ui.foundation.ImageViewer
 import me.him188.ani.app.ui.foundation.ImageViewerHandler
 import me.him188.ani.app.ui.foundation.animation.AniAnimatedVisibility
 import me.him188.ani.app.ui.foundation.rememberImageViewerHandler
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.foundation.theme.AniThemeDefaults
 import me.him188.ani.app.ui.foundation.theme.LocalAppChromeHazeState
 import me.him188.ani.app.ui.foundation.theme.appChromeFrostedGlass
@@ -84,6 +84,8 @@ import me.him188.ani.app.ui.subject.details.layout.SubjectDetailsLayoutParams
 import me.him188.ani.app.ui.subject.details.sections.SectionHeader
 import me.him188.ani.app.ui.subject.details.sections.SubjectSummarySection
 import me.him188.ani.app.ui.subject.details.sections.ViewAllSheet
+import me.him188.ani.app.ui.subject.renderCharacterRole
+import me.him188.ani.app.ui.subject.renderPersonWorkRoles
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -470,7 +472,7 @@ private fun PersonStrips(
     ) { work ->
         PeopleSubjectCard(
             subject = work.subject,
-            caption = work.roleNames.firstOrNull(),
+            caption = renderPersonWorkRoles(work).firstOrNull(),
             onClick = { navigation.onClickSubject(work.subject) },
         )
     }
@@ -500,7 +502,7 @@ private fun PersonStrips(
             PersonCard(
                 avatarUrl = work.subject.imageLarge,
                 name = work.subject.displayName,
-                relation = work.roleNames.joinToString("、"),
+                relation = renderPersonWorkRoles(work).joinToString(" · "),
                 modifier = Modifier
                     .clip(MaterialTheme.shapes.small)
                     .clickable { navigation.onClickSubject(work.subject) },
@@ -583,7 +585,7 @@ private fun CharacterStrips(
     ) { item ->
         PeopleSubjectCard(
             subject = item.subject,
-            caption = item.role.nameCn,
+            caption = renderCharacterRole(item.role),
             onClick = { navigation.onClickSubject(item.subject) },
         )
     }
@@ -597,7 +599,7 @@ private fun CharacterStrips(
             PersonCard(
                 avatarUrl = item.subject.imageLarge,
                 name = item.subject.displayName,
-                relation = item.role.nameCn,
+                relation = renderCharacterRole(item.role),
                 modifier = Modifier
                     .clip(MaterialTheme.shapes.small)
                     .clickable { navigation.onClickSubject(item.subject) },

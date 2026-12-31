@@ -21,7 +21,9 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -84,16 +86,21 @@ open class SearchViewModel(
     private val searchState = PagingSearchState(
         createPager = { scope ->
             val rawQuery = queryFlow.value.normalized()
-            val query = rawQuery.withNsfwFilter(nsfwSettingFlow.value)
 
-            subjectSearchRepository.searchSubjects(
-                searchQuery = query,
-                ignoreDoneAndDropped = {
-                    settingsRepository.uiSettings.flow.map {
-                        it.searchSettings.ignoreDoneAndDroppedSubjects
-                    }.first()
-                },
-            ).combine(nsfwSettingFlow) { data, nsfwMode ->
+            flow {
+                // 等待读取到用户设置, 避免使用 nsfwSettingFlow 的初始值过滤
+                val nsfwSetting = settingsRepository.uiSettings.flow.first().searchSettings.nsfwMode
+                emitAll(
+                    subjectSearchRepository.searchSubjects(
+                        searchQuery = rawQuery.withNsfwFilter(nsfwSetting),
+                        ignoreDoneAndDropped = {
+                            settingsRepository.uiSettings.flow.map {
+                                it.searchSettings.ignoreDoneAndDroppedSubjects
+                            }.first()
+                        },
+                    ),
+                )
+            }.combine(nsfwSettingFlow) { data, nsfwMode ->
                 data.map { subject ->
                     SubjectPreviewItemInfo.compute(
                         subject.subjectInfo,

@@ -10,7 +10,6 @@
 package me.him188.ani.app.videoplayer.ui.progress
 
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
@@ -29,6 +28,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import me.him188.ani.app.ui.foundation.AbstractViewModel
 import me.him188.ani.app.ui.foundation.dialogs.PlatformPopupProperties
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.*
 import org.openani.mediamp.metadata.AudioTrack
 import org.openani.mediamp.metadata.TrackGroup

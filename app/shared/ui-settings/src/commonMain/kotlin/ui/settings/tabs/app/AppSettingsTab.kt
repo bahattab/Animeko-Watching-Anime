@@ -19,7 +19,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ArrowOutward
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -33,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -62,6 +62,7 @@ import me.him188.ani.app.ui.foundation.SteppedSlider
 import me.him188.ani.app.ui.foundation.animation.AniAnimatedVisibility
 import me.him188.ani.app.ui.foundation.animation.LocalAniMotionScheme
 import me.him188.ani.app.ui.foundation.quantizeSliderValue
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.danmakuQualityDescription
 import me.him188.ani.app.ui.lang.danmakuQualityText
@@ -86,6 +87,13 @@ import me.him188.ani.app.ui.lang.settings_app_nsfw_display
 import me.him188.ani.app.ui.lang.settings_app_nsfw_hide
 import me.him188.ani.app.ui.lang.settings_app_search
 import me.him188.ani.app.ui.lang.settings_app_subject_title
+import me.him188.ani.app.ui.lang.settings_app_translate_content
+import me.him188.ani.app.ui.lang.settings_app_translate_content_description
+import me.him188.ani.app.ui.lang.settings_app_translation
+import me.him188.ani.app.ui.lang.settings_app_translation_server
+import me.him188.ani.app.ui.lang.settings_app_translation_server_description
+import me.him188.ani.app.ui.lang.settings_app_translation_server_key
+import me.him188.ani.app.ui.lang.settings_app_translation_server_key_description
 import me.him188.ani.app.ui.lang.settings_app_use_original_title
 import me.him188.ani.app.ui.lang.settings_app_use_original_title_description
 import me.him188.ani.app.ui.lang.settings_player
@@ -102,6 +110,7 @@ import me.him188.ani.app.ui.lang.settings_player_background_behavior_background_
 import me.him188.ani.app.ui.lang.settings_player_background_behavior_description
 import me.him188.ani.app.ui.lang.settings_player_background_behavior_pause
 import me.him188.ani.app.ui.lang.settings_player_auto_switch_media_on_error
+import me.him188.ani.app.ui.settings.framework.components.TextFieldItem
 import me.him188.ani.app.utils.formatSpeedValue
 import me.him188.ani.app.ui.lang.settings_player_default_playback_speed
 import me.him188.ani.app.ui.lang.settings_player_default_playback_speed_description
@@ -376,6 +385,49 @@ fun SettingsScope.AppearanceGroup(
             title = { Text(stringResource(Lang.settings_app_use_original_title)) },
             description = { Text(stringResource(Lang.settings_app_use_original_title_description)) },
         )
+    }
+
+    Group(title = { Text(stringResource(Lang.settings_app_translation)) }, useThinHeader = true) {
+        val translation = uiSettings.translation
+        SwitchItem(
+            checked = translation.enabled,
+            onCheckedChange = {
+                state.update(uiSettings.copy(translation = translation.copy(enabled = it)))
+            },
+            title = { Text(stringResource(Lang.settings_app_translate_content)) },
+            description = { Text(stringResource(Lang.settings_app_translate_content_description)) },
+        )
+        AniAnimatedVisibility(translation.enabled) {
+            Column {
+                TextFieldItem(
+                    value = translation.serverUrl,
+                    title = { Text(stringResource(Lang.settings_app_translation_server)) },
+                    description = { Text(stringResource(Lang.settings_app_translation_server_description)) },
+                    placeholder = { Text("Google") },
+                    onValueChangeCompleted = {
+                        state.update(uiSettings.copy(translation = translation.copy(serverUrl = it)))
+                    },
+                    sanitizeValue = { it.trim() },
+                    isErrorProvider = {
+                        it.isNotBlank() && !it.startsWith("http://") && !it.startsWith("https://")
+                    },
+                )
+                AniAnimatedVisibility(translation.serverUrl.isNotBlank()) {
+                    TextFieldItem(
+                        value = translation.serverApiKey,
+                        title = { Text(stringResource(Lang.settings_app_translation_server_key)) },
+                        description = { Text(stringResource(Lang.settings_app_translation_server_key_description)) },
+                        onValueChangeCompleted = {
+                            state.update(uiSettings.copy(translation = translation.copy(serverApiKey = it)))
+                        },
+                        sanitizeValue = { it.trim() },
+                        exposedItem = { if (it.isNotEmpty()) Text("••••••") },
+                        visualTransformation = PasswordVisualTransformation(),
+                        showVisibilityToggle = true,
+                    )
+                }
+            }
+        }
     }
 }
 

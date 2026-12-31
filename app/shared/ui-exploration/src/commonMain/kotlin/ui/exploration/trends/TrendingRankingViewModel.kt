@@ -19,6 +19,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import me.him188.ani.app.data.models.preference.NsfwMode
+import me.him188.ani.app.data.models.subject.effectiveNsfwMode
 import me.him188.ani.app.data.models.trending.TrendingRankingItemInfo
 import me.him188.ani.app.data.network.TrendsRepository
 import me.him188.ani.app.data.repository.user.SettingsRepository
@@ -45,7 +46,7 @@ class TrendingRankingViewModel(private val koin: Koin = GlobalKoin) : AbstractVi
         nsfwModeFlow,
     ) { data, nsfwMode ->
         data
-            .filter { nsfwMode != NsfwMode.HIDE || !it.subject.subjectInfo.nsfw }
+            .filter { it.subject.subjectInfo.effectiveNsfwMode(nsfwMode) != NsfwMode.HIDE }
             .map { it.toPresentation(nsfwMode) }
     }.cachedIn(backgroundScope)
 

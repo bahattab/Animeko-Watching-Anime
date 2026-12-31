@@ -17,7 +17,9 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.intl.Locale
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.flow.Flow
@@ -30,6 +32,7 @@ import kotlinx.coroutines.flow.take
 import me.him188.ani.app.data.models.preference.EpisodeProgressSettings
 import me.him188.ani.app.data.models.preference.SubjectAppearanceSettings
 import me.him188.ani.app.data.models.preference.ThemeSettings
+import me.him188.ani.app.data.models.preference.TranslationSettings
 import me.him188.ani.app.data.repository.user.SettingsRepository
 import me.him188.ani.app.data.repository.user.UserRepository
 import me.him188.ani.app.domain.foundation.HttpClientProvider
@@ -41,11 +44,13 @@ import me.him188.ani.app.domain.mediasource.web.captcha.WebSessionManager
 import me.him188.ani.app.domain.session.SessionState
 import me.him188.ani.app.domain.session.SessionStateProvider
 import me.him188.ani.app.domain.torrent.engines.PikPakEngine
+import me.him188.ani.app.domain.translation.ContentTranslationService
 import me.him188.ani.app.navigation.BrowserNavigator
 import me.him188.ani.app.navigation.MainScreenPage
 import me.him188.ani.app.navigation.NavRoutes
 import me.him188.ani.app.tools.LocalTimeFormatter
 import me.him188.ani.app.tools.TimeFormatter
+import me.him188.ani.app.tools.rememberTimeFormatter
 import me.him188.ani.app.ui.foundation.AbstractViewModel
 import me.him188.ani.app.ui.foundation.LocalPlatform
 import me.him188.ani.app.ui.foundation.LocalPlatformFontFamily
@@ -61,8 +66,11 @@ import me.him188.ani.app.ui.foundation.navigation.LocalBackDispatcher
 import me.him188.ani.app.ui.foundation.navigation.onBackNavigationInput
 import me.him188.ani.app.ui.foundation.rememberAniSketchInstance
 import me.him188.ani.app.ui.foundation.rememberPlatformFontFamily
+import me.him188.ani.app.ui.foundation.text.LocalContentTranslator
+import me.him188.ani.app.ui.foundation.text.rememberContentTranslator
 import me.him188.ani.app.ui.foundation.theme.AniTheme
 import me.him188.ani.app.ui.foundation.theme.LocalThemeSettings
+import me.him188.ani.app.ui.lang.isRtl
 import me.him188.ani.torrent.pikpak.PikPakNotEnoughSpaceException
 import me.him188.ani.utils.ktor.ScopedHttpClient
 import me.him188.ani.utils.platform.isMobile
@@ -79,6 +87,8 @@ class AniAppState(
     val appLanguage: Locale?,
     val episodeProgressSettings: EpisodeProgressSettings,
     val subjectAppearanceSettings: SubjectAppearanceSettings,
+    val translationSettings: TranslationSettings,
+    val contentTranslationService: ContentTranslationService,
 )
 
 @Stable
@@ -90,6 +100,7 @@ class AniAppViewModel : AbstractViewModel(), KoinComponent {
     private val userRepository: UserRepository by inject()
     private val sessionStateProvider: SessionStateProvider by inject()
     private val pikPakEngine: PikPakEngine by inject()
+    private val contentTranslationService: ContentTranslationService by inject()
 
     private val imageLoaderClient = httpClientProvider.get(ScopedHttpClientUserAgent.ANI)
 
@@ -124,6 +135,8 @@ class AniAppViewModel : AbstractViewModel(), KoinComponent {
             uiSettings.appLanguage,
             uiSettings.episodeProgress,
             uiSettings.subjectAppearance,
+            uiSettings.translation,
+            contentTranslationService,
         )
     }.shareInBackground(
         started = SharingStarted.Eagerly,
@@ -147,11 +160,17 @@ fun AniApp(
 
     CompositionLocalProvider(
         LocalSketch provides rememberAniSketchInstance(appState.imageLoaderClient),
-        LocalTimeFormatter provides remember { TimeFormatter() },
+        LocalTimeFormatter provides rememberTimeFormatter(),
         LocalThemeSettings provides appState.themeSettings,
         LocalEpisodeProgressSettings provides appState.episodeProgressSettings,
         LocalSubjectAppearanceSettings provides appState.subjectAppearanceSettings,
+        LocalContentTranslator provides rememberContentTranslator(
+            appState.contentTranslationService,
+            appState.translationSettings,
+            Locale.current.toLanguageTag(),
+        ),
         LocalPlatformFontFamily provides rememberPlatformFontFamily(appState.appLanguage),
+        LocalLayoutDirection provides if (Locale.current.isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr,
         LocalActiveInputSource provides remember { ActiveInputSourceState() },
     ) {
         val backDispatcher = LocalBackDispatcher.current

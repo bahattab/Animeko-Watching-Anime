@@ -29,7 +29,6 @@ import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -49,11 +48,13 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import me.him188.ani.app.data.models.subject.SubjectInfo
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.foundation_loading
 import me.him188.ani.app.ui.lang.subject_details_no_episodes
 import me.him188.ani.app.ui.subject.AiringLabelState
 import me.him188.ani.app.ui.subject.rememberSubjectStatusStrings
+import me.him188.ani.app.ui.subject.renderSubjectTag
 import me.him188.ani.datasources.api.topic.UnifiedCollectionType
 import me.him188.ani.tv.ui.foundation.widgets.TvOptionsRow
 import me.him188.ani.tv.ui.subject.TvSubjectDetailsContentState
@@ -238,7 +239,8 @@ fun TvDetailsMetadata(
         }
         detailsMainTag(info)?.let {
             Text(
-                it, color = TvSubjectDetailsDefaults.SecondaryContent, style = style, maxLines = 1,
+                renderSubjectTag(it),
+                color = TvSubjectDetailsDefaults.SecondaryContent, style = style, maxLines = 1,
                 modifier = Modifier.widthIn(max = 180.dp), overflow = TextOverflow.Ellipsis,
             )
         }

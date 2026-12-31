@@ -28,7 +28,6 @@ import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material3.Icon
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
@@ -51,6 +50,7 @@ import me.him188.ani.app.data.models.subject.RelatedSubjectInfo
 import me.him188.ani.app.data.models.subject.SubjectRelation
 import me.him188.ani.app.data.models.subject.nameCn
 import me.him188.ani.app.ui.foundation.AsyncImage
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.subject_details_relation_compilation
 import me.him188.ani.app.ui.lang.subject_details_relation_derived
@@ -59,6 +59,7 @@ import me.him188.ani.app.ui.lang.subject_details_relation_prequel
 import me.him188.ani.app.ui.lang.subject_details_relation_sequel
 import me.him188.ani.app.ui.lang.subject_details_relation_special
 import me.him188.ani.app.ui.subject.episode.list.EpisodeListItem
+import me.him188.ani.app.ui.subject.renderPersonPosition
 import me.him188.ani.tv.ui.foundation.focus.TvFocusDefaults
 import me.him188.ani.tv.ui.foundation.focus.tvCardFocusBorder
 import me.him188.ani.tv.ui.foundation.focus.tvLongPressKey
@@ -155,7 +156,7 @@ internal fun TvCharacterCard(info: RelatedCharacterInfo, modifier: Modifier = Mo
 
 @Composable
 internal fun TvStaffCard(info: RelatedPersonInfo, modifier: Modifier = Modifier, onClick: () -> Unit) =
-    TvDetailsPersonCard(info.personInfo.imageMedium, info.personInfo.displayName, info.position.nameCn.orEmpty(),
+    TvDetailsPersonCard(info.personInfo.imageMedium, info.personInfo.displayName, renderPersonPosition(info.position).orEmpty(),
         onClick, modifier, portrait = info.personInfo.type == PersonType.Individual)
 
 @Composable

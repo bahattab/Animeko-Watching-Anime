@@ -64,7 +64,7 @@ class SubjectProgressState(
             is ContinueWatchingStatus.NotOnAir -> {
                 val date = s.airDate.toLocalDateOrNull()
                 if (date != null) {
-                    val week = weekFormatter.format(date)
+                    val week = weekFormatter.format(date, strings.weekFormatter)
                     strings.startsOn(week)
                 } else {
                     strings.notOnAir
@@ -75,7 +75,7 @@ class SubjectProgressState(
             is ContinueWatchingStatus.Watched -> {
                 val date = s.nextEpisodeAirDate.toLocalDateOrNull()
                 if (date != null) {
-                    val week = weekFormatter.format(date)
+                    val week = weekFormatter.format(date, strings.weekFormatter)
                     strings.updatesOn(week)
                 } else {
                     strings.watched(renderEpAndSort(s.episodeEp, s.episodeSort))

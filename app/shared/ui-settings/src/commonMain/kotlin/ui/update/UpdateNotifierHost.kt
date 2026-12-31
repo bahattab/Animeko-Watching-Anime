@@ -24,7 +24,6 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -48,7 +47,13 @@ import me.him188.ani.app.ui.foundation.animation.AniAnimatedVisibility
 import me.him188.ani.app.ui.foundation.layout.currentWindowAdaptiveInfo1
 import me.him188.ani.app.ui.foundation.layout.isHeightAtLeastMedium
 import me.him188.ani.app.ui.foundation.layout.isWidthAtLeastMedium
+import me.him188.ani.app.ui.foundation.text.Text
+import me.him188.ani.app.ui.lang.Lang
+import me.him188.ani.app.ui.lang.update_snackbar_new_version
+import me.him188.ani.app.ui.lang.update_snackbar_new_version_with_change
+import me.him188.ani.app.ui.lang.update_snackbar_view
 import me.him188.ani.utils.platform.annotations.TestOnly
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun BoxScope.UpdateNotifier(
@@ -252,16 +257,17 @@ private fun MobileSnackbar(
     onShowDetailsClick: () -> Unit,
     onDismissChanged: (Boolean) -> Unit,
 ) {
-    LaunchedEffect(version.name) {
+    val majorChange = version.majorChanges.firstOrNull()
+    val message = if (majorChange == null) {
+        stringResource(Lang.update_snackbar_new_version, version.name)
+    } else {
+        stringResource(Lang.update_snackbar_new_version_with_change, version.name, majorChange)
+    }
+    val actionLabel = stringResource(Lang.update_snackbar_view)
+    LaunchedEffect(version.name, message, actionLabel) {
         val result = hostState.showSnackbar(
-            message = buildString {
-                append("新版本 ${version.name}")
-
-                version.majorChanges.firstOrNull()?.let {
-                    append("：$it")
-                }
-            },
-            actionLabel = "查看",
+            message = message,
+            actionLabel = actionLabel,
             withDismissAction = true,
             duration = SnackbarDuration.Indefinite,
         )

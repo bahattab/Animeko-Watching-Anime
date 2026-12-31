@@ -2042,6 +2042,17 @@
     <string name="bilibili_import_error">导入失败：%1$s</string>
     <string name="bilibili_import_retry">重新开始</string>
     <string name="bilibili_import_nothing">没有需要导入的内容</string>
+    <string name="captcha_browser_title">验证码验证</string>
+    <string name="captcha_browser_confirm">完成</string>
+    <string name="captcha_browser_back">返回</string>
+    <string name="captcha_browser_refresh">刷新</string>
+    <string name="account_email_format_invalid">邮箱格式不正确</string>
+    <string name="media_source_subscription_rate_limited">请求过于频繁</string>
+    <string name="episode_group_range">第 %1$s-%2$s 话</string>
+    <string name="search_history_delete">删除 %1$s</string>
+    <string name="media_selector_summary_querying">正在查询数据源</string>
+    <string name="media_selector_summary_select">请选择数据源</string>
+    <string name="media_selector_summary_switch">切换数据源</string>
 </resources>
 
 <!--@formatter:on-->

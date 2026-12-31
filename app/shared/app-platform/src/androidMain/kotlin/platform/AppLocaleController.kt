@@ -16,9 +16,15 @@ import android.os.Build
 import android.os.LocaleList
 import androidx.annotation.MainThread
 import androidx.core.app.LocaleManagerCompat
+import me.him188.ani.app.ui.lang.DefaultAppLocale
+import me.him188.ani.utils.platform.currentPlatform
+import me.him188.ani.utils.platform.isAndroidTv
 
 /**
  * Android app language selection. A null language tag follows the system language.
+ * [DefaultAppLocale] applies until the user makes a selection, including following the system.
+ *
+ * On Android TV the host selects the language from its own settings, so there is no default here.
  *
  * Hosts must call [wrapBaseContext] from Activity.attachBaseContext and [applyDefaultLocale]
  * before creating their UI and after configuration changes.
@@ -44,16 +50,29 @@ private class AndroidAppLocaleController(context: Context) : AppLocaleController
     private val preferences = appContext.getSharedPreferences("app_locales", Context.MODE_PRIVATE)
 
     init {
-        if (Build.VERSION.SDK_INT >= 33 && !preferences.getBoolean("migrated_to_system", false)) {
+        if (Build.VERSION.SDK_INT >= 33) {
             val manager = appContext.getSystemService(LocaleManager::class.java)
-            // Preserve the pre-Android-13 selection across an OS upgrade, unless the system has one.
             val savedTags = preferences.getString("language_tags", null)
-            if (manager.applicationLocales.isEmpty && !savedTags.isNullOrEmpty()) {
-                manager.applicationLocales = LocaleList.forLanguageTags(savedTags)
+            if (!preferences.getBoolean("migrated_to_system", false)) {
+                // Preserve the pre-Android-13 selection across an OS upgrade, unless the system has one.
+                if (manager.applicationLocales.isEmpty && !savedTags.isNullOrEmpty()) {
+                    manager.applicationLocales = LocaleList.forLanguageTags(savedTags)
+                }
+                preferences.edit().putBoolean("migrated_to_system", true).apply()
             }
-            preferences.edit().putBoolean("migrated_to_system", true).apply()
+            // The system stores "no selection" and "follow the system" alike, so the default is applied only once.
+            if (!preferences.getBoolean("default_applied_to_system", false)) {
+                preferences.edit().putBoolean("default_applied_to_system", true).apply()
+                // Saved empty tags are an explicit choice to follow the system.
+                if (manager.applicationLocales.isEmpty && savedTags == null && defaultTags.isNotEmpty()) {
+                    manager.applicationLocales = LocaleList.forLanguageTags(defaultTags)
+                }
+            }
         }
     }
+
+    private val defaultTags: String
+        get() = if (currentPlatform().isAndroidTv()) "" else DefaultAppLocale.toLanguageTag()
 
     private val languageTags: String
         get() = if (Build.VERSION.SDK_INT >= 33) {
@@ -61,7 +80,7 @@ private class AndroidAppLocaleController(context: Context) : AppLocaleController
         } else {
             // LocaleManagerCompat can read selections persisted by released AppCompat-based versions.
             preferences.getString("language_tags", null)
-                ?: LocaleManagerCompat.getApplicationLocales(appContext).toLanguageTags()
+                ?: LocaleManagerCompat.getApplicationLocales(appContext).toLanguageTags().ifEmpty { defaultTags }
         }
 
     override val languageTag: String?

@@ -9,7 +9,6 @@
 
 package me.him188.ani.app.ui.oauth
 
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -20,6 +19,7 @@ import kotlinx.coroutines.launch
 import me.him188.ani.app.domain.session.auth.OAuthPlatform
 import me.him188.ani.app.platform.LocalContext
 import me.him188.ani.app.platform.navigation.rememberAsyncBrowserNavigator
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.*
 import me.him188.ani.app.ui.login.EmailLoginScreenLayout
 import org.jetbrains.compose.resources.*

@@ -31,7 +31,6 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -42,8 +41,14 @@ import androidx.compose.ui.unit.dp
 import me.him188.ani.app.ui.foundation.ProvideCompositionLocalsForPreview
 import me.him188.ani.app.ui.foundation.animation.LocalAniMotionScheme
 import me.him188.ani.app.ui.foundation.text.ProvideContentColor
+import me.him188.ani.app.ui.foundation.text.Text
+import me.him188.ani.app.ui.lang.Lang
+import me.him188.ani.app.ui.lang.media_selector_summary_querying
+import me.him188.ani.app.ui.lang.media_selector_summary_select
+import me.him188.ani.app.ui.lang.media_selector_summary_switch
 import me.him188.ani.utils.platform.annotations.TestOnly
 import kotlin.time.Duration.Companion.seconds
+import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -95,7 +100,7 @@ fun MediaSelectorSummaryBanner(
                         ) {
                             LoadingIndicator(Modifier.size(20.dp))
                             Text(
-                                "正在查询数据源",
+                                stringResource(Lang.media_selector_summary_querying),
                                 style = MaterialTheme.typography.titleSmall,
                                 softWrap = false,
                             )
@@ -114,7 +119,7 @@ fun MediaSelectorSummaryBanner(
                                     Modifier.size(20.dp),
                                 )
                                 Text(
-                                    "请选择数据源",
+                                    stringResource(Lang.media_selector_summary_select),
                                     style = MaterialTheme.typography.titleSmall,
                                     softWrap = false,
                                 )
@@ -156,7 +161,7 @@ fun MediaSelectorSummaryBanner(
 
             Icon(
                 Icons.Rounded.SyncAlt,
-                contentDescription = "切换数据源",
+                contentDescription = stringResource(Lang.media_selector_summary_switch),
                 Modifier.size(20.dp),
             )
         }

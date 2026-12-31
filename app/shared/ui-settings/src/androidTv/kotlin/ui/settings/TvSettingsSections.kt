@@ -32,6 +32,8 @@ import me.him188.ani.app.ui.lang.settings_app_nsfw_blur
 import me.him188.ani.app.ui.lang.settings_app_nsfw_content
 import me.him188.ani.app.ui.lang.settings_app_nsfw_display
 import me.him188.ani.app.ui.lang.settings_app_nsfw_hide
+import me.him188.ani.app.ui.lang.settings_app_translate_content
+import me.him188.ani.app.ui.lang.settings_app_translate_content_description
 import me.him188.ani.app.ui.lang.settings_danmaku_add_regex_filter
 import me.him188.ani.app.ui.lang.settings_danmaku_export_to_clipboard
 import me.him188.ani.app.ui.lang.settings_danmaku_import_from_clipboard
@@ -154,6 +156,12 @@ internal fun TvSettingsItems.appearance() {
         description = stringResource(Lang.settings_search_visibility_description),
     ) { value ->
         onIntent(TvSettingsIntent.Appearance { copy(searchSettings = searchSettings.copy(ignoreDoneAndDroppedSubjects = value)) })
+    }
+    toggle(
+        "translate-content", stringResource(Lang.settings_app_translate_content), appearance.translation.enabled,
+        description = stringResource(Lang.settings_app_translate_content_description),
+    ) { value ->
+        onIntent(TvSettingsIntent.Appearance { copy(translation = translation.copy(enabled = value)) })
     }
 }
 

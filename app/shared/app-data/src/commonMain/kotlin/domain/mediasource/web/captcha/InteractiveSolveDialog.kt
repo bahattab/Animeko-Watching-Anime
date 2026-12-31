@@ -37,6 +37,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import me.him188.ani.app.ui.lang.Lang
+import me.him188.ani.app.ui.lang.captcha_browser_back
+import me.him188.ani.app.ui.lang.captcha_browser_confirm
+import me.him188.ani.app.ui.lang.captcha_browser_refresh
+import me.him188.ani.app.ui.lang.captcha_browser_title
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * app 根部唯一的交互解决对话框 host. 消费 [WebSessionManager.interactiveUi].
@@ -77,20 +83,20 @@ fun InteractiveSolveDialog(ui: InteractiveSolveUi) {
                         IconButton(onClick = ui.onDismiss) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                                contentDescription = "返回",
+                                contentDescription = stringResource(Lang.captcha_browser_back),
                                 tint = Color.White,
                             )
                         }
                         IconButton(onClick = ui.onRefresh) {
                             Icon(
                                 imageVector = Icons.Rounded.Refresh,
-                                contentDescription = "刷新",
+                                contentDescription = stringResource(Lang.captcha_browser_refresh),
                                 tint = Color.White,
                             )
                         }
                     }
                     Text(
-                        text = ui.title,
+                        text = ui.title ?: stringResource(Lang.captcha_browser_title),
                         color = Color.White,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -104,7 +110,7 @@ fun InteractiveSolveDialog(ui: InteractiveSolveUi) {
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Check,
-                            contentDescription = "完成",
+                            contentDescription = stringResource(Lang.captcha_browser_confirm),
                             tint = Color.White,
                         )
                     }

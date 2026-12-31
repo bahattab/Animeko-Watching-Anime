@@ -1,0 +1,22 @@
+<resources>
+    <string name="media_source_desc_local_cache">Local cache</string>
+    <string name="media_source_desc_bangumi">Provides watch history data</string>
+    <string name="media_source_desc_selector">Generic CSS selector source</string>
+    <string name="media_source_desc_json_api">Generic JSON API source</string>
+    <string name="media_source_desc_rss">Generic RSS BT source</string>
+    <string name="media_source_desc_dmhy">Anime resource aggregator</string>
+    <string name="media_source_desc_ikaros">Content management system (CMS) focused on ACGMN</string>
+    <string name="media_source_arg_username">Username</string>
+    <string name="media_source_arg_password">Password</string>
+    <string name="media_source_arg_server_url">Server address\nExample: http://localhost:8096</string>
+    <string name="media_source_arg_emby_user_id">User ID. In Emby, open Dashboard &gt; Users, choose a user, and copy the text after “userId=” in the browser address bar.\nExample: cc91f58d951648829c90115520f6adec</string>
+    <string name="media_source_arg_emby_api_key">API key. Add one in Emby under Dashboard &gt; API Keys.\nExample: b7292a71d51a6bf3a31036086a6d2e23</string>
+    <string name="media_source_arg_play_mode">Playback mode: download uses the original download API; stream uses the streaming API</string>
+    <string name="media_source_arg_transcode">Used in stream mode only. When on, the server transcodes to an HLS stream; when off, the original stream is sent as is (static=true)</string>
+    <string name="media_source_arg_bitrate">Used in stream mode only. Maximum target video bitrate (Mbps), 20 by default</string>
+    <string name="media_source_arg_bitrate_transcode">Used only when transcoding in stream mode. Maximum target video bitrate (Mbps), 20 by default</string>
+    <string name="media_source_arg_jellyfin_auth">Authentication: apiKey uses a user ID and API key; usernamePassword signs in with a username and password</string>
+    <string name="media_source_arg_jellyfin_user_id">Used in API key mode only. In Jellyfin, open Dashboard &gt; Users, choose a user, and copy the text after “userId=” in the browser address bar.</string>
+    <string name="media_source_arg_jellyfin_api_key">Used in API key mode only. Add one in Jellyfin under Dashboard &gt; API Keys.</string>
+    <string name="media_source_arg_password_mode_only">Used in username and password mode only</string>
+</resources>

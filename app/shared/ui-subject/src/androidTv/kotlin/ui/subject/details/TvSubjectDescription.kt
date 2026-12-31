@@ -18,7 +18,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Subject
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -30,9 +29,11 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.subject_details_no_summary
 import me.him188.ani.app.ui.lang.subject_details_summary
+import me.him188.ani.app.ui.subject.renderSubjectTag
 import me.him188.ani.tv.ui.foundation.focus.tvFocusAnchor
 import me.him188.ani.tv.ui.foundation.focus.tvFocusExit
 import me.him188.ani.tv.ui.foundation.focus.tvFocusLink
@@ -76,7 +77,7 @@ internal fun TvSubjectDescription(
                     details.info.tags.distinctBy { it.name }.forEach { tag ->
                         key(tag.name) {
                             TvDetailsAction(
-                                label = tag.name,
+                                label = renderSubjectTag(tag.name),
                                 onClick = { onTag(tag.name) },
                                 modifier = Modifier.tvFocusAnchor(focus, TvDetailsKey("tag:${tag.name}"))
                                     .testTag("tv-description-tag:${tag.name}"),

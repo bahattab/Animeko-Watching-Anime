@@ -63,6 +63,7 @@ import me.him188.ani.app.data.models.subject.SubjectRecurrence
 import me.him188.ani.app.data.models.subject.SubjectTmdbArt
 import me.him188.ani.app.data.models.subject.Tag
 import me.him188.ani.app.data.models.subject.TmdbImage
+import me.him188.ani.app.data.models.subject.effectiveNsfwMode
 import me.him188.ani.app.data.network.EpisodeService
 import me.him188.ani.app.data.network.SubjectService
 import me.him188.ani.app.data.persistent.database.dao.EpisodeCollectionDao
@@ -773,7 +774,7 @@ private fun SubjectCollectionEntity.toSubjectCollectionInfo(
         cachedStaffUpdated = cachedStaffUpdated,
         cachedCharactersUpdated = cachedCharactersUpdated,
         lastUpdated = lastUpdated,
-        nsfwMode = if (nsfw) nsfwModeSettings else NsfwMode.DISPLAY,
+        nsfwMode = subjectInfo.effectiveNsfwMode(nsfwModeSettings),
         relations = relations ?: SubjectRelations.Empty,
     )
 }

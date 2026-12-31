@@ -18,7 +18,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Fullscreen
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -49,6 +48,7 @@ import me.him188.ani.app.data.models.subject.PersonType
 import me.him188.ani.app.data.models.subject.nameCn
 import me.him188.ani.app.ui.comment.CommentOverlayCleanupEffect
 import me.him188.ani.app.ui.foundation.AsyncImage
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.comment_preview_image
 import me.him188.ani.app.ui.lang.comment_preview_quote
@@ -67,6 +67,8 @@ import me.him188.ani.app.ui.lang.settings_mediasource_retry
 import me.him188.ani.app.ui.lang.subject_details_no_summary
 import me.him188.ani.app.ui.richtext.RichText
 import me.him188.ani.app.ui.search.renderLoadErrorMessage
+import me.him188.ani.app.ui.subject.renderCharacterRole
+import me.him188.ani.app.ui.subject.renderPersonWorkRoles
 import me.him188.ani.tv.ui.foundation.focus.TvAnchoredBringIntoViewSpec
 import me.him188.ani.tv.ui.foundation.focus.rememberTvFocusScope
 import me.him188.ani.tv.ui.foundation.focus.tvBackKey
@@ -151,7 +153,7 @@ internal fun TvPeopleDetailsScreen(
             subjects?.let { add(peopleSection("works", stringResource(Lang.person_details_character_subjects), it,
                 placeholder = { TvDetailsLandscapePlaceholder(it) },
                 key = { record -> record.subject.subjectId.toString() }) { record, itemModifier ->
-                TvPeopleWorkCard(record.subject, record.role.nameCn.orEmpty(), itemModifier) { navigate(TvPeopleIntent.OpenSubject(record.subject)) }
+                TvPeopleWorkCard(record.subject, renderCharacterRole(record.role), itemModifier) { navigate(TvPeopleIntent.OpenSubject(record.subject)) }
             }) }
         }
         if (state.target.kind == TvPeopleKind.VoiceActor) casts?.let {
@@ -166,7 +168,7 @@ internal fun TvPeopleDetailsScreen(
             add(peopleSection("works", stringResource(Lang.person_details_works), it,
                 placeholder = { TvDetailsLandscapePlaceholder(it) },
                 key = { record -> record.subject.subjectId.toString() }) { record, itemModifier ->
-                TvPeopleWorkCard(record.subject, record.roleNames.joinToString(" · "), itemModifier) {
+                TvPeopleWorkCard(record.subject, renderPersonWorkRoles(record).joinToString(" · "), itemModifier) {
                     navigate(TvPeopleIntent.OpenSubject(record.subject))
                 }
             })

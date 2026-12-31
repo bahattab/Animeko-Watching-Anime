@@ -37,6 +37,17 @@ class TimeFormatterTest {
     private val timeFormatter = TimeFormatter(
         formatterWithTime = formatter,
         getTimeNow = { fixedTime },
+        strings = TimeFormatterStrings(
+            justNow = "刚刚",
+            secondsAgo = "%1\$s 秒前",
+            secondsLater = "%1\$s 秒后",
+            minutesAgo = "%1\$s 分钟前",
+            minutesLater = "%1\$s 分钟后",
+            hoursAgo = "%1\$s 小时前",
+            hoursLater = "%1\$s 小时后",
+            daysAgo = "%1\$s 天前",
+            daysLater = "%1\$s 天后",
+        ),
     )
 
     @Test

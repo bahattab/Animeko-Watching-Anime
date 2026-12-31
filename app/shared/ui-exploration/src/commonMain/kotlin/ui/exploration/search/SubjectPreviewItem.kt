@@ -12,7 +12,6 @@ package me.him188.ani.app.ui.exploration.search
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
@@ -27,6 +26,7 @@ import me.him188.ani.app.data.models.subject.RatingInfo
 import me.him188.ani.app.data.models.subject.SubjectAiringInfo
 import me.him188.ani.app.data.models.subject.SubjectAiringKind
 import me.him188.ani.app.data.models.subject.SubjectInfo
+import me.him188.ani.app.data.models.subject.effectiveNsfwMode
 import me.him188.ani.app.data.models.subject.kind
 import me.him188.ani.app.data.models.subject.nameCnOrName
 import me.him188.ani.app.data.models.subject.nameOrNameCn
@@ -36,12 +36,14 @@ import me.him188.ani.app.ui.foundation.LocalSubjectAppearanceSettings
 import me.him188.ani.app.ui.foundation.ProvideCompositionLocalsForPreview
 import me.him188.ani.app.ui.foundation.layout.currentWindowAdaptiveInfo1
 import me.him188.ani.app.ui.foundation.layout.paneVerticalPadding
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.exploration_search_staff_prefix
 import me.him188.ani.app.ui.lang.subject_airing_total_episodes_completed
 import me.him188.ani.app.ui.lang.subject_airing_total_episodes_scheduled
 import me.him188.ani.app.ui.rating.RatingText
 import me.him188.ani.app.ui.subject.getSubjectSeasonText
+import me.him188.ani.app.ui.subject.getSubjectTagText
 import me.him188.ani.utils.platform.annotations.TestOnly
 import org.jetbrains.compose.resources.getString
 
@@ -99,11 +101,10 @@ class SubjectPreviewItemInfo(
                     .apply { sortByDescending { it.count } }
                     .asSequence()
 
-                append(
-                    (sourceTag + genreTags)
-                        .take(3)
-                        .joinToString(" / ") { it.name },
-                )
+                (sourceTag + genreTags).take(3).forEachIndexed { index, tag ->
+                    if (index != 0) append(" / ")
+                    append(getSubjectTagText(tag.name))
+                }
             }
             val staff = relatedPersonList?.let {
                 val persons = relatedPersonList.asSequence()
@@ -154,7 +155,7 @@ class SubjectPreviewItemInfo(
                 actors,
                 rating = subjectInfo.ratingInfo,
                 nsfw = subjectInfo.nsfw,
-                nsfwMode = if (subjectInfo.nsfw) nsfwModeSettings else NsfwMode.DISPLAY,
+                nsfwMode = subjectInfo.effectiveNsfwMode(nsfwModeSettings),
                 hide = hide,
                 originalTitle = subjectInfo.nameOrNameCn,
             )

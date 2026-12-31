@@ -20,7 +20,6 @@ import androidx.compose.material.icons.rounded.People
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
@@ -30,6 +29,7 @@ import me.him188.ani.app.domain.media.cache.MediaCacheState
 import me.him188.ani.app.torrent.api.TorrentHandleState
 import me.him188.ani.app.ui.download.components.renderFileSize
 import me.him188.ani.app.ui.download.components.renderSpeed
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.cache_details_download_state
 import me.him188.ani.app.ui.lang.cache_details_engine_not_running

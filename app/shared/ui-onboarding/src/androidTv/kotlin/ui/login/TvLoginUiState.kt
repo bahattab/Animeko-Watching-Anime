@@ -9,6 +9,8 @@
 
 package me.him188.ani.tv.ui.login
 
+import org.jetbrains.compose.resources.StringResource
+
 enum class TvLoginStep { Email, Otp }
 
 data class TvLoginUiState(
@@ -16,7 +18,7 @@ data class TvLoginUiState(
     val otp: String = "",
     val step: TvLoginStep = TvLoginStep.Email,
     val busy: Boolean = false,
-    val error: String? = null,
+    val error: StringResource? = null,
     val resendRemainSec: Long = 0,
     val isExistingAccount: Boolean? = null,
     val qr: TvQrLoginUiState = TvQrLoginUiState.Loading,

@@ -34,7 +34,6 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Text
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.watch_together_cancel
 import me.him188.ani.app.ui.lang.watch_together_disband
@@ -43,6 +42,7 @@ import me.him188.ani.app.ui.lang.watch_together_follow_host_desc
 import me.him188.ani.app.ui.lang.watch_together_join
 import me.him188.ani.app.ui.lang.watch_together_joining
 import me.him188.ani.app.ui.lang.watch_together_leave
+import me.him188.ani.tv.ui.foundation.text.Text
 import me.him188.ani.tv.ui.foundation.widgets.LocalTvOptionColors
 import me.him188.ani.tv.ui.foundation.widgets.TvOptionDefaults
 import me.him188.ani.tv.ui.foundation.widgets.TvOptionRow

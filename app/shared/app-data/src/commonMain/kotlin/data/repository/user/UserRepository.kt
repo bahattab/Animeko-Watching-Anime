@@ -39,6 +39,8 @@ import me.him188.ani.app.domain.session.InvalidSessionReason
 import me.him188.ani.app.domain.session.SessionManager
 import me.him188.ani.app.domain.session.SessionState
 import me.him188.ani.app.domain.session.SessionStateProvider
+import me.him188.ani.app.ui.lang.Lang
+import me.him188.ani.app.ui.lang.account_email_format_invalid
 import me.him188.ani.client.apis.BangumiAniApi
 import me.him188.ani.client.apis.OAuthAniApi
 import me.him188.ani.client.apis.UserAniApi
@@ -59,6 +61,7 @@ import me.him188.ani.utils.logging.logger
 import me.him188.ani.utils.logging.warn
 import kotlin.coroutines.CoroutineContext
 import kotlin.uuid.Uuid
+import org.jetbrains.compose.resources.getString
 
 class UserRepository(
     private val dataStore: DataStore<SelfInfo?>,
@@ -226,7 +229,7 @@ class UserRepository(
                     if (e.response.status == HttpStatusCode.UnprocessableEntity) {
                         // 邮箱不正确
                         throw RepositoryRequestError(
-                            localizedMessage = "邮箱格式不正确", // TODO: localize
+                            localizedMessage = getString(Lang.account_email_format_invalid),
                             cause = e,
                         )
                     }

@@ -23,6 +23,7 @@ import android.graphics.drawable.Icon
 import android.os.Build
 import android.os.Parcelable
 import kotlinx.parcelize.Parcelize
+import me.him188.ani.app.data.R
 import me.him188.ani.datasources.api.topic.FileSize
 import me.him188.ani.datasources.api.topic.FileSize.Companion.bytes
 import me.him188.ani.utils.logging.logger
@@ -45,8 +46,20 @@ class ServiceNotification(
 ) {
     private val notificationService by lazy { context.getSystemService(NOTIFICATION_SERVICE) as NotificationManager }
 
-    var notificationAppearance = defaultNotificationAppearance
-        private set
+    // context 在 Service 的字段初始化阶段还不能读取资源, 所以延迟创建
+    private val defaultNotificationAppearance by lazy {
+        NotificationAppearance(
+            name = context.getString(R.string.torrent_service_name),
+            titleIdle = context.getString(R.string.torrent_service_title_idle),
+            titleWorking = context.getString(R.string.torrent_service_title_working),
+            content = context.getString(R.string.torrent_service_content),
+            stopActionText = context.getString(R.string.torrent_service_stop),
+            icon = Icon.createWithBitmap(Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888)),
+        )
+    }
+    private var customNotificationAppearance: NotificationAppearance? = null
+    val notificationAppearance: NotificationAppearance
+        get() = customNotificationAppearance ?: defaultNotificationAppearance
     private var notificationOpenActivityIntent: Intent? = null
     private val stopServiceIntent by lazy {
         PendingIntent.getService(
@@ -71,7 +84,7 @@ class ServiceNotification(
      * For services that know their own appearance and therefore do not carry it through an [Intent].
      */
     fun setAppearance(appearance: NotificationAppearance, openActivityIntent: Intent?) {
-        notificationAppearance = appearance
+        customNotificationAppearance = appearance
         notificationOpenActivityIntent = openActivityIntent
     }
 
@@ -79,17 +92,14 @@ class ServiceNotification(
         // parse notification appearance first if present
         val appearance = intent?.getParcelable<NotificationAppearance>("notification_appearance")
         if (appearance != null) {
-            notificationAppearance = appearance
+            customNotificationAppearance = appearance
             return
         }
 
         val name = intent.getStringOrDefault("app_name") {
             defaultNotificationAppearance.name
         }
-        // TODO
-        val titleIdle = "BT 下载服务正在运行"/*intent.getStringOrDefault("app_service_title_text_idle") {
-            defaultNotificationAppearance.titleIdle
-        }*/
+        val titleIdle = defaultNotificationAppearance.titleIdle
         val titleWorking = intent.getStringOrDefault("app_service_title_text_working") {
             defaultNotificationAppearance.titleWorking
         }
@@ -103,7 +113,7 @@ class ServiceNotification(
             .let { if (it == -1) defaultNotificationAppearance.icon else Icon.createWithResource(context, it) }
         notificationOpenActivityIntent = intent?.getParcelable<Intent>("open_activity_intent")
 
-        notificationAppearance = NotificationAppearance(
+        customNotificationAppearance = NotificationAppearance(
             name = name,
             titleIdle = titleIdle,
             titleWorking = titleWorking,
@@ -213,15 +223,6 @@ class ServiceNotification(
         private const val TORRENT_NOTIFICATION_CHANNEL_ID =
             "me.him188.ani.app.domain.torrent.service.AniTorrentService"
         private val logger = logger<ServiceNotification>()
-
-        private val defaultNotificationAppearance = NotificationAppearance(
-            name = "Animeko BT 引擎服务",
-            titleIdle = "BT 下载服务正在运行",
-            titleWorking = "正在下载 %1\$d 个资源",
-            content = "下载：%1\$s，上传：%2\$s",
-            stopActionText = "停止",
-            icon = Icon.createWithBitmap(Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888)),
-        )
     }
 }
 

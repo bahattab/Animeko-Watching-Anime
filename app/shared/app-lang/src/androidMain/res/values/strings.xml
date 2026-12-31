@@ -2002,6 +2002,17 @@
     <string name="bilibili_import_error">Import failed: %1$s</string>
     <string name="bilibili_import_retry">Start over</string>
     <string name="bilibili_import_nothing">Nothing to import</string>
+    <string name="captcha_browser_title">Verification</string>
+    <string name="captcha_browser_confirm">Done</string>
+    <string name="captcha_browser_back">Back</string>
+    <string name="captcha_browser_refresh">Refresh</string>
+    <string name="account_email_format_invalid">Invalid email address format</string>
+    <string name="media_source_subscription_rate_limited">Too many requests. Please try again later.</string>
+    <string name="episode_group_range">Episodes %1$s–%2$s</string>
+    <string name="search_history_delete">Remove %1$s</string>
+    <string name="media_selector_summary_querying">Querying sources</string>
+    <string name="media_selector_summary_select">Select a source</string>
+    <string name="media_selector_summary_switch">Switch source</string>
 </resources>
 
 <!--@formatter:on-->

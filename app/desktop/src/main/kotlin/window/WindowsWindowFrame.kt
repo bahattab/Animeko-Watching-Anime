@@ -30,7 +30,6 @@ import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -82,6 +81,7 @@ import me.him188.ani.app.ui.foundation.layout.LocalPlatformWindow
 import me.him188.ani.app.ui.foundation.layout.LocalTitleBarInsets
 import me.him188.ani.app.ui.foundation.layout.ZeroInsets
 import me.him188.ani.app.ui.foundation.layout.isSystemInFullscreen
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.desktop.generated.resources.Res
 import me.him188.ani.desktop.generated.resources.ic_fluent_arrow_minimize_28_regular
 import me.him188.ani.desktop.generated.resources.ic_fluent_dismiss_48_regular

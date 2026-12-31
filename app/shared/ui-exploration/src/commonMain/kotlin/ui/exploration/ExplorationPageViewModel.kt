@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import me.him188.ani.app.data.models.preference.NsfwMode
+import me.him188.ani.app.data.models.subject.effectiveNsfwMode
 import me.him188.ani.app.data.models.subject.subjectInfo
 import me.him188.ani.app.data.network.RecommendationRepository
 import me.him188.ani.app.data.network.TrendsRepository
@@ -62,8 +63,7 @@ open class ExplorationPageViewModel(private val koin: Koin = GlobalKoin) : Abstr
             settingsRepository.uiSettings.flow.map { it.searchSettings.nsfwMode },
             followedSubjectsRepository.followedSubjectsPager(),
         ) { nsfwMode, subjects ->
-            if (nsfwMode != NsfwMode.HIDE) return@combine subjects
-            subjects.filter { !it.subjectInfo.nsfw }
+            subjects.filter { it.subjectInfo.effectiveNsfwMode(nsfwMode) != NsfwMode.HIDE }
         }.cachedIn(backgroundScope),
         recommendationPager = recommendationRepository.recommendedSubjectsPager().cachedIn(backgroundScope),
         horizontalScrollTipFlow = horizontalScrollTipFlow,

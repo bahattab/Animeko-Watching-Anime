@@ -1,0 +1,12 @@
+<resources>
+    <string name="time_seconds_ago">%1$s sec ago</string>
+    <string name="time_seconds_later">in %1$s sec</string>
+    <string name="time_minutes_later">in %1$s min</string>
+    <string name="time_hours_later">in %1$s hr</string>
+    <string name="time_days_ago">%1$s d ago</string>
+    <string name="time_days_later">in %1$s d</string>
+    <string name="time_today">Today</string>
+    <string name="time_tomorrow">Tomorrow</string>
+    <string name="time_day_after_tomorrow">In 2 days</string>
+    <string name="time_date">%4$s %3$s, %1$s</string>
+</resources>

@@ -11,7 +11,6 @@ package me.him188.ani.app.videoplayer.ui.progress
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.LocalTextStyle
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
@@ -24,6 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.videoplayer.ui.PlaybackSpeedControllerState
 import kotlin.math.roundToLong
 

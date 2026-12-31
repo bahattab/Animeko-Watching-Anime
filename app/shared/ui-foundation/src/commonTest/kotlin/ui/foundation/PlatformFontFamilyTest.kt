@@ -196,4 +196,13 @@ class PlatformFontFamilyTest {
             assertEquals(localeList, style.localeList)
         }
     }
+
+    @Test
+    fun `arabic app language uses fonts with arabic glyphs`() {
+        val arabic = Locale("ar")
+        for (system in listOf(Locale("en-US"), Locale("zh-CN"), Locale("ar-SA"))) {
+            assertEquals(listOf("Segoe UI"), desktopPrimaryFontCandidates(DesktopOs.WINDOWS, arabic, system))
+            assertEquals(emptyList(), desktopPrimaryFontCandidates(DesktopOs.MACOS, arabic, system))
+        }
+    }
 }

@@ -18,19 +18,24 @@ import me.him188.ani.app.data.models.preference.PlayerKernelConfig
 import me.him188.ani.app.data.models.preference.VideoScaffoldConfig
 import me.him188.ani.app.ui.foundation.ProvideCompositionLocalsForPreview
 import me.him188.ani.app.ui.framework.runAniComposeUiTest
+import me.him188.ani.app.ui.lang.Lang
+import me.him188.ani.app.ui.lang.settings_danmaku_confirm
 import me.him188.ani.app.ui.settings.SettingsTab
 import me.him188.ani.app.ui.settings.framework.SettingsState
 import me.him188.ani.app.ui.settings.framework.rememberTestSettingsState
 import me.him188.ani.utils.platform.annotations.TestOnly
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import org.jetbrains.compose.resources.stringResource
 
 @OptIn(TestOnly::class)
 class MpvOptionsItemTest {
     @Test
     fun `confirming the dialog saves all entered lines`() = runAniComposeUiTest {
         lateinit var state: SettingsState<PlayerKernelConfig>
+        lateinit var confirmText: String
         setContent {
+            confirmText = stringResource(Lang.settings_danmaku_confirm)
             ProvideCompositionLocalsForPreview {
                 SettingsTab {
                     state = rememberTestSettingsState(PlayerKernelConfig.Default)
@@ -43,7 +48,7 @@ class MpvOptionsItemTest {
         waitForIdle()
 
         onNodeWithTag(MpvOptionsItemTestTags.TEXT_FIELD).performTextInput("hwdec=auto\nprofile=fast")
-        onNodeWithText("确认").performClick()
+        onNodeWithText(confirmText).performClick()
 
         waitUntil { state.value.mpvOptions == listOf("hwdec=auto", "profile=fast") }
     }

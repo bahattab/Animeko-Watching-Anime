@@ -15,5 +15,6 @@
     <string name="app_service_title_text_working">Downloading %1$d resource(s)</string>
     <string name="app_service_content_text">DOWN: %1$s, UP: %2$s</string>
     <string name="app_service_stop_text">STOP</string>
-
+    <string name="legacy_torrent_cache_unsupported">Caches from the old BT engine are no longer supported. Please cache again.</string>
+    <string name="external_player_chooser_title">Choose a player</string>
 </resources>

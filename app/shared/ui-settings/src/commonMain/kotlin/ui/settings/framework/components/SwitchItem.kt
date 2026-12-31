@@ -11,10 +11,10 @@ package me.him188.ani.app.ui.settings.framework.components
 
 import androidx.compose.foundation.clickable
 import androidx.compose.material3.Switch
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.settings.SettingsTab
 
 

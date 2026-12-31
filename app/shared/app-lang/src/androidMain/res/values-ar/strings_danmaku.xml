@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ Copyright (C) 2024-2026 OpenAni and contributors.
+  ~
+  ~ 此源代码的使用受 GNU AFFERO GENERAL PUBLIC LICENSE version 3 许可证的约束, 可以在以下链接找到该许可证.
+  ~ Use of this source code is governed by the GNU AGPLv3 license, which can be found at the following link.
+  ~
+  ~ https://github.com/open-ani/ani/blob/main/LICENSE
+  -->
+
+<resources>
+    <string name="danmaku_quality">جودة التعليقات المتحركة</string>
+    <string name="danmaku_quality_all">الكل</string>
+    <string name="danmaku_quality_standard">قياسية</string>
+    <string name="danmaku_quality_high_only">الأفضل فقط</string>
+    <string name="danmaku_quality_all_description">إظهار التعليقات المتحركة بجميع التقييمات. تبقى عوامل التصفية الأخرى سارية.</string>
+    <string name="danmaku_quality_standard_description">إخفاء التعليقات المتحركة منخفضة التقييم والاحتفاظ بغير المقيّمة.</string>
+    <string name="danmaku_quality_high_only_description">إظهار التعليقات المتحركة الأعلى تقييمًا فقط. تُخفى غير المقيّمة.</string>
+    <string name="danmaku_quality_scope">ينطبق على جميع الحلقات</string>
+    <string name="danmaku_quality_current">جودة التعليقات المتحركة · %1$s</string>
+    <string name="danmaku_quality_empty">لا توجد تعليقات متحركة تطابق إعداد الجودة هذا</string>
+    <string name="danmaku_load_failed">تعذّر تحميل التعليقات المتحركة</string>
+    <string name="danmaku_sources_disabled">جميع مصادر التعليقات المتحركة معطّلة</string>
+    <string name="danmaku_quality_switch">التبديل إلى %1$s</string>
+    <string name="danmaku_send_hidden_by_quality">تم الإرسال. يخفي مرشّح الجودة لديك هذا التعليق المتحرك.</string>
+
+    <string name="danmaku_send_rejected">لا يمكن إرسال هذا التعليق المتحرك</string>
+    <string name="danmaku_send_rate_limited">ترسل بوتيرة سريعة جدًا. أعد المحاولة لاحقًا</string>
+    <string name="danmaku_send_suspended">حسابك موقوف ولا يمكنه إرسال تعليقات متحركة</string>
+    <string name="danmaku_send_login_required">سجّل الدخول لإرسال تعليقات متحركة</string>
+    <string name="danmaku_send_failed">تعذّر إرسال التعليق المتحرك. تحقق من الاتصال وأعد المحاولة</string>
+</resources>

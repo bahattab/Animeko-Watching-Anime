@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pikpak_cache_service_name">ذاكرة Animeko السحابية</string>
+    <string name="pikpak_cache_service_title_idle">خدمة التخزين السحابي قيد التشغيل</string>
+    <string name="pikpak_cache_service_title_working">جارٍ تخزين الموارد: %1$d</string>
+    <string name="pikpak_cache_service_content">التنزيل: %1$s</string>
+    <string name="pikpak_cache_service_pause_all">إيقاف الكل مؤقتًا</string>
+    <string name="torrent_service_name">خدمة محرك BT في Animeko</string>
+    <string name="torrent_service_title_idle">خدمة تنزيل BT قيد التشغيل</string>
+    <string name="torrent_service_title_working">جارٍ تنزيل الموارد: %1$d</string>
+    <string name="torrent_service_content">تنزيل: %1$s، رفع: %2$s</string>
+    <string name="torrent_service_stop">إيقاف</string>
+</resources>

@@ -28,7 +28,6 @@ import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.Done
 import androidx.compose.material.icons.rounded.Undo
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -38,8 +37,23 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
+import me.him188.ani.app.ui.lang.tv_login_code
+import me.him188.ani.app.ui.lang.tv_login_email
+import me.him188.ani.app.ui.lang.tv_login_enter_code
 import me.him188.ani.app.ui.lang.tv_login_or
+import me.him188.ani.app.ui.lang.tv_login_reenter_email
+import me.him188.ani.app.ui.lang.tv_login_resend_in
+import me.him188.ani.app.ui.lang.tv_login_send_code
+import me.him188.ani.app.ui.lang.tv_login_sending
+import me.him188.ani.app.ui.lang.tv_login_sent_to
+import me.him188.ani.app.ui.lang.tv_login_sent_to_existing
+import me.him188.ani.app.ui.lang.tv_login_sent_to_new
+import me.him188.ani.app.ui.lang.tv_login_sign_in
+import me.him188.ani.app.ui.lang.tv_login_subtitle
+import me.him188.ani.app.ui.lang.tv_login_title
+import me.him188.ani.app.ui.lang.tv_login_verifying
 import me.him188.ani.tv.ui.foundation.focus.TvFocusKey
 import me.him188.ani.tv.ui.foundation.focus.TvFocusScope
 import me.him188.ani.tv.ui.foundation.focus.rememberTvFocusScope
@@ -74,7 +88,7 @@ fun TvLoginScreen(
 ) {
     val step = uiState.step
     val busy = uiState.busy
-    val error = uiState.error
+    val error = uiState.error?.let { stringResource(it) }
     val resendRemainSec = uiState.resendRemainSec
     val focus = rememberTvFocusScope()
     focus.Resolver()
@@ -103,8 +117,8 @@ fun TvLoginScreen(
     ) {
         when (step) {
             TvLoginStep.Email -> TvLoginStepSection(
-                title = "登录 Animeko",
-                subtitle = "输入邮箱, 我们将发送 6 位验证码",
+                title = stringResource(Lang.tv_login_title),
+                subtitle = stringResource(Lang.tv_login_subtitle),
                 field = {
                     TvTextField(
                         value = uiState.email,
@@ -112,7 +126,7 @@ fun TvLoginScreen(
                         modifier = Modifier.fillMaxWidth(0.85f)
                             .tvFocusAnchor(focus, TvLoginFocus.Field)
                             .tvFocusHotkey(focus, Key.DirectionDown to TvLoginFocus.Submit),
-                        placeholder = "邮箱地址",
+                        placeholder = stringResource(Lang.tv_login_email),
                         keyboardOptions = KeyboardOptions(
                             keyboardType = KeyboardType.Email,
                             imeAction = ImeAction.Send,
@@ -123,9 +137,9 @@ fun TvLoginScreen(
                 buttons = {
                     TvHeroButton(
                         text = when {
-                            busy -> "发送中…"
-                            resendRemainSec > 0 -> "重新发送 (${resendRemainSec}s)"
-                            else -> "发送验证码"
+                            busy -> stringResource(Lang.tv_login_sending)
+                            resendRemainSec > 0 -> stringResource(Lang.tv_login_resend_in, resendRemainSec.toString())
+                            else -> stringResource(Lang.tv_login_send_code)
                         },
                         icon = Icons.AutoMirrored.Rounded.Send,
                         filled = true,
@@ -139,15 +153,15 @@ fun TvLoginScreen(
             TvLoginStep.Otp -> {
                 val otp = uiState.otp
                 TvLoginStepSection(
-                    title = "输入验证码",
-                    subtitle = buildString {
-                        append("已发送至 ${uiState.email}")
+                    title = stringResource(Lang.tv_login_enter_code),
+                    subtitle = stringResource(
                         when (uiState.isExistingAccount) {
-                            true -> append(" · 登录已有账号")
-                            false -> append(" · 将注册新账号")
-                            null -> {}
-                        }
-                    },
+                            true -> Lang.tv_login_sent_to_existing
+                            false -> Lang.tv_login_sent_to_new
+                            null -> Lang.tv_login_sent_to
+                        },
+                        uiState.email,
+                    ),
                     field = {
                         TvTextField(
                             value = otp,
@@ -155,7 +169,7 @@ fun TvLoginScreen(
                             modifier = Modifier.fillMaxWidth(0.55f)
                                 .tvFocusAnchor(focus, TvLoginFocus.Field)
                                 .tvFocusHotkey(focus, Key.DirectionDown to TvLoginFocus.Submit),
-                            placeholder = "6 位验证码",
+                            placeholder = stringResource(Lang.tv_login_code),
                             keyboardOptions = KeyboardOptions(
                                 keyboardType = KeyboardType.Number,
                                 imeAction = ImeAction.Done,
@@ -165,7 +179,7 @@ fun TvLoginScreen(
                     },
                     buttons = {
                         TvHeroButton(
-                            text = if (busy) "验证中…" else "登录",
+                            text = if (busy) stringResource(Lang.tv_login_verifying) else stringResource(Lang.tv_login_sign_in),
                             icon = Icons.Rounded.Done,
                             filled = true,
                             onClick = { onIntent(TvLoginIntent.SubmitOtp) },
@@ -173,7 +187,7 @@ fun TvLoginScreen(
                             modifier = Modifier.tvFocusAnchor(focus, TvLoginFocus.Submit),
                         )
                         TvHeroButton(
-                            text = "重新输入邮箱",
+                            text = stringResource(Lang.tv_login_reenter_email),
                             icon = Icons.Rounded.Undo,
                             filled = false,
                             onClick = {

@@ -57,7 +57,7 @@ data class SelfInfoDisplay(
 fun SelfInfo?.calculateDisplay(): SelfInfoDisplay {
     val selfInfo = this
     if (selfInfo == null) {
-        return SelfInfoDisplay("加载中...", "") // placeholder, no need to be localized
+        return SelfInfoDisplay("", "") // UI shows its own localized loading text
     }
 
     if (selfInfo.nickname.isNotEmpty()) {
