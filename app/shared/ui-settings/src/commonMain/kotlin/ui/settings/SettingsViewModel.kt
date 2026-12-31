@@ -327,7 +327,7 @@ open class SettingsViewModel : AbstractSettingsViewModel(), KoinComponent {
     )
 
     val debugTriggerState = DebugTriggerState(debugSettingsState, backgroundScope)
-    val aboutTabInfo = AboutTabInfo(currentAniBuildConfig.versionName)
+    val aboutTabInfo = AboutTabInfo(currentAniBuildConfig.releaseVersion)
 
     val selfInfoFlow = SelfInfoStateProducer(koin = getKoin()).flow
 

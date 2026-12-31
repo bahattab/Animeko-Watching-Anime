@@ -70,6 +70,8 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Immutable
 data class BuildInfo(
+    val releaseVersion: String,
+    /** 上游代码的版本号, 见 [AniBuildConfig.versionName]. */
     val versionName: String,
     /** 空表示构建时无法获取. */
     val gitBranch: String,
@@ -95,6 +97,7 @@ data class BuildInfo(
             buildConfig: AniBuildConfig = currentAniBuildConfig,
             platform: Platform = currentPlatform(),
         ): BuildInfo = BuildInfo(
+            releaseVersion = buildConfig.releaseVersion,
             versionName = buildConfig.versionName,
             gitBranch = buildConfig.gitBranch,
             gitCommitSha = buildConfig.gitCommitSha,
@@ -130,7 +133,7 @@ fun BuildInfoTab(
 
     // 顺序就是复制全部时的顺序
     val rows = listOf(
-        labelVersion to info.versionName,
+        labelVersion to "${info.releaseVersion} (${info.versionName})",
         labelBranch to info.gitBranch.ifBlank { unknown },
         labelCommit to info.gitCommitSha.ifBlank { unknown },
         labelCommitTime to info.gitCommitTime.ifBlank { unknown },
@@ -191,6 +194,7 @@ fun BuildInfoTab(
 @TestOnly
 val TestBuildInfo
     get() = BuildInfo(
+        releaseVersion = "1.1",
         versionName = "4.8.0-alpha02",
         gitBranch = "main",
         gitCommitSha = "28ec14ac9f6f1b2c3d4e5f60718293a4b5c6d7e8",

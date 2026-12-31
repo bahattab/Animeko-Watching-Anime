@@ -16,9 +16,14 @@ import me.him188.ani.utils.platform.currentPlatform
 @Stable
 interface AniBuildConfig {
     /**
-     * `3.0.0-rc04`
+     * 上游代码的版本号, 如 `3.0.0-rc04`. 用于与服务器通信和 BT 握手; 展示给用户的是 [releaseVersion].
      */
     val versionName: String
+
+    /**
+     * 本发行版的版本号, 如 `1.1`, 与 release tag `en-ar-1.1` 对应. 只用于展示.
+     */
+    val releaseVersion: String
     val isDebug: Boolean
     val dandanplayAppId: String
     val dandanplayAppSecret: String
