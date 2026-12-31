@@ -372,15 +372,15 @@ tasks.register("launchAppOnSimulator", Exec::class) {
 }
 
 // ── 注入版本号到 Info.plist ──
-// 从 Gradle 属性 version.name 和 ios.version.code 读取版本信息,
+// 从 Gradle 属性 app.release.version 和 ios.version.code 读取版本信息,
 // 使用正则替换模板文件中的 CFBundleShortVersionString 和 CFBundleVersion.
 // ios.version.code 由 CI 从 release tag 计算, 见 ReleaseArtifactNames.iosBundleVersionFromTag.
 val patchInfoPlist = tasks.register("patchInfoPlist", Task::class) {
     group = "run"
     description = "Patches Info.plist"
 
-    val versionName = getProperty("version.name").substringBefore("-")
-    inputs.property("version.name", versionName)
+    val versionName = getProperty("app.release.version")
+    inputs.property("app.release.version", versionName)
     val versionCode = getProperty("ios.version.code")
     inputs.property("version.code", versionCode)
 

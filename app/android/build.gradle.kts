@@ -41,7 +41,7 @@ android {
         minSdk = getIntProperty("android.min.sdk")
         targetSdk = getIntProperty("android.compile.sdk")
         versionCode = getIntProperty("android.version.code")
-        versionName = project.version.toString()
+        versionName = getProperty("app.release.version")
         ndk {
             // Specifies the ABI configurations of your native
             // libraries Gradle should build and package with your app.

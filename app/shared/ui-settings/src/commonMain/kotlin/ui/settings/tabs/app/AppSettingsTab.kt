@@ -410,7 +410,7 @@ fun SettingsScope.AppearanceGroup(
 @Stable
 class SoftwareUpdateGroupState(
     val updateSettings: SettingsState<UpdateSettings>,
-    val currentVersion: String = currentAniBuildConfig.versionName,
+    val currentVersion: String = currentAniBuildConfig.releaseVersion,
     val releaseClass: ReleaseClass = guessReleaseClass(currentVersion),
 )
 
