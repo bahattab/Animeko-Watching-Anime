@@ -92,6 +92,7 @@ google-firebase = "22.0.1"
 posthog-android = "3.11.3"
 posthog-java = "1.2.0"
 onnxruntime = "1.22.0"
+litertlm = "0.21.0"
 openapi-generator = "7.13.0"
 mediamp = "0.7.1"
 sokkuri = "0.2.1" # 简繁转换 (OpenCC 的 KMP 移植, group: com.generalk1ng.sokkuri)
@@ -281,6 +282,8 @@ androidx-material = { module = "com.google.android.material:material", version =
 androidx-browser = { module = "androidx.browser:browser", version = "1.8.0" }
 onnxruntime-android = { module = "com.microsoft.onnxruntime:onnxruntime-android", version.ref = "onnxruntime" }
 onnxruntime = { module = "com.microsoft.onnxruntime:onnxruntime", version.ref = "onnxruntime" }
+litertlm-android = { module = "com.google.ai.edge.litertlm:litertlm-android", version.ref = "litertlm" }
+litertlm-jvm = { module = "com.google.ai.edge.litertlm:litertlm-jvm", version.ref = "litertlm" }
 androidx-media = { module = "androidx.media:media", version = "1.7.0" }
 androidx-lifecycle-runtime-ktx = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "androidx-lifecycle" }
 androidx-lifecycle-service = { module = "androidx.lifecycle:lifecycle-service", version.ref = "androidx-lifecycle" }

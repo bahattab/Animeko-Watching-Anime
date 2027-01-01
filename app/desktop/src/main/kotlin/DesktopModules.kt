@@ -9,6 +9,7 @@
 
 package me.him188.ani.app.desktop
 
+import com.sun.management.OperatingSystemMXBean
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -33,8 +34,8 @@ import me.him188.ani.app.domain.media.download.MediaDownloadManager
 import me.him188.ani.app.domain.media.fetch.MediaSourceManager
 import me.him188.ani.app.domain.media.hls.HlsPlaybackPreparer
 import me.him188.ani.app.domain.media.hls.PlatformHlsPlaybackPreparer
-import me.him188.ani.app.domain.media.resolver.DesktopWebMediaResolver
 import me.him188.ani.app.domain.media.resolver.ApiVideoMediaResolver
+import me.him188.ani.app.domain.media.resolver.DesktopWebMediaResolver
 import me.him188.ani.app.domain.media.resolver.HttpStreamingMediaResolver
 import me.him188.ani.app.domain.media.resolver.LocalFileMediaResolver
 import me.him188.ani.app.domain.media.resolver.MediaResolver
@@ -76,7 +77,13 @@ import org.openani.mediamp.MediampPlayerFactoryLoader
 import org.openani.mediamp.compose.MediampPlayerSurfaceProviderLoader
 import org.openani.mediamp.mpv.compose.MpvMediampPlayerSurfaceProvider
 import java.io.File
+import java.lang.management.ManagementFactory
 import kotlin.io.path.Path
+
+private fun isIntelMac(): Boolean {
+    val platform = currentPlatformDesktop()
+    return platform is Platform.MacOS && platform.arch != Arch.AARCH64
+}
 
 internal fun isWindowsArm64(): Boolean {
     val platform = currentPlatformDesktop()
@@ -175,6 +182,9 @@ fun getDesktopModules(getContext: () -> DesktopContext, scope: CoroutineScope) =
                 hlsPlaybackPreparer = get(),
                 meteredNetworkDetector = get(),
                 backgroundScope = scope,
+                // LiteRT-LM 没有 Intel Mac 的 native 库
+                supportsOnDeviceTranslation = !isIntelMac(),
+                totalMemoryBytes = (ManagementFactory.getOperatingSystemMXBean() as OperatingSystemMXBean).totalMemorySize,
             )
         }
     }

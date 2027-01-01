@@ -80,6 +80,7 @@ class LiveDubbingExtensionTest : AbstractPlayerExtensionTest() {
                     ): List<String> = this@LiveDubbingExtensionTest.translate(texts)
                 },
             ),
+            httpClient = HttpClient(MockEngine { respondOk() }).asScopedHttpClient(),
         )
         val state = suite.createState(
             extensions = listOf(EpisodePlayerExtensionFactory { context, _ -> LiveDubbingExtension(context, service, settings) }),

@@ -13,13 +13,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import me.him188.ani.app.data.models.preference.DubbingTranslation
 import me.him188.ani.app.data.models.preference.LiveDubbingSettings
 import me.him188.ani.app.domain.dubbing.DubbingFailure
 import me.him188.ani.app.domain.dubbing.DubbingModelState
 import me.him188.ani.app.domain.dubbing.LiveDubbingStatus
+import me.him188.ani.app.domain.dubbing.TranslationSample
 import me.him188.ani.app.ui.foundation.ProvideCompositionLocalsForPreview
 import me.him188.ani.app.ui.framework.AniComposeUiTest
 import me.him188.ani.app.ui.framework.runAniComposeUiTest
@@ -31,6 +35,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.seconds
 
 class LiveDubbingGroupTest {
     private var settings by mutableStateOf(LiveDubbingSettings.Default)
@@ -38,6 +43,8 @@ class LiveDubbingGroupTest {
     private var isWaitingForWifi by mutableStateOf(false)
     private var status by mutableStateOf<LiveDubbingStatus>(LiveDubbingStatus.Idle)
     private val actions = mutableListOf<String>()
+    private var translationModelState by mutableStateOf<DubbingModelState>(DubbingModelState.NotDownloaded)
+    private var sample: suspend () -> TranslationSample = { TranslationSample("原文", "مَرْحَبًا", 1.5.seconds) }
 
     private fun AniComposeUiTest.show() {
         setContent {
@@ -50,6 +57,12 @@ class LiveDubbingGroupTest {
                         onRetryDownload = { actions += "retry" },
                         onUseMeteredNetwork = { actions += "metered" },
                         onDeleteModels = { actions += "delete" },
+                        translation = settings.translation ?: DubbingTranslation.ONLINE,
+                        onDeviceModel = OnDeviceTranslationModelPresentation(
+                            translationModelState, isWaitingForWifi = false, totalBytes = 1_827_000_000,
+                            onRetryDownload = { actions += "retry translation" }, onUseMeteredNetwork = {},
+                        ),
+                        onTry = { sample() },
                     )
                 }
             }
@@ -122,5 +135,48 @@ class LiveDubbingGroupTest {
         waitForIdle()
         onNodeWithTag(LiveDubbingGroupTestTags.DELETE).performClick()
         assertEquals(listOf("delete"), actions)
+    }
+
+    @Test
+    fun `a method can be tried and shows its translation and time`() = runAniComposeUiTest {
+        show()
+        onNodeWithTag(LiveDubbingGroupTestTags.TRY).performClick()
+        waitForIdle()
+        onNodeWithTag(LiveDubbingGroupTestTags.TRY_RESULT, useUnmergedTree = true)
+            .assertTextEquals("原文\nمَرْحَبًا\n1.5s")
+    }
+
+    @Test
+    fun `a failed try can be repeated`() = runAniComposeUiTest {
+        sample = { error("HTTP 401") }
+        show()
+        onNodeWithTag(LiveDubbingGroupTestTags.TRY).performClick()
+        waitForIdle()
+        onNodeWithTag(LiveDubbingGroupTestTags.TRY).assertIsEnabled()
+    }
+
+    @Test
+    fun `own AI service needs a key before it can be tried`() = runAniComposeUiTest {
+        settings = settings.copy(translation = DubbingTranslation.API)
+        show()
+        onNodeWithTag(LiveDubbingGroupTestTags.API_KEY).assertExists()
+        onNodeWithTag(LiveDubbingGroupTestTags.TRY).assertDoesNotExist()
+        settings = settings.copy(api = settings.api.copy(apiKey = "key"))
+        waitForIdle()
+        onNodeWithTag(LiveDubbingGroupTestTags.TRY).assertExists()
+    }
+
+    @Test
+    fun `on-device method can be tried after its model is downloaded`() = runAniComposeUiTest {
+        settings = settings.copy(enabled = true, translation = DubbingTranslation.ON_DEVICE)
+        modelState = DubbingModelState.Ready
+        translationModelState = DubbingModelState.Failed
+        show()
+        onNodeWithTag(LiveDubbingGroupTestTags.TRY).assertDoesNotExist()
+        onNodeWithTag(LiveDubbingGroupTestTags.RETRY).performClick()
+        assertEquals(listOf("retry translation"), actions)
+        translationModelState = DubbingModelState.Ready
+        waitForIdle()
+        onNodeWithTag(LiveDubbingGroupTestTags.TRY).assertExists()
     }
 }

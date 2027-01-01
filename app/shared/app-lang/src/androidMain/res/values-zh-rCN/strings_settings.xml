@@ -90,7 +90,7 @@
     <string name="settings_app_translation_server_key_description">仅在服务器要求时填写</string>
     <string name="settings_live_dubbing">即时配音（试用）</string>
     <string name="settings_live_dubbing_enable">为日语对白配音</string>
-    <string name="settings_live_dubbing_description">观看时用 AI 生成的语音替换对白。语音的识别与合成在本机进行，识别出的文字会发送到翻译服务。会额外消耗流量和电量。</string>
+    <string name="settings_live_dubbing_description">观看时用 AI 生成的语音替换对白。语音的识别与合成在本机进行，识别出的文字按下面的翻译方式处理。会额外消耗流量和电量。</string>
     <string name="settings_live_dubbing_language">配音语言</string>
     <string name="settings_live_dubbing_language_arabic">阿拉伯语</string>
     <string name="settings_live_dubbing_language_english">英语</string>
@@ -99,7 +99,7 @@
     <string name="settings_live_dubbing_voice_male">男声</string>
     <string name="settings_live_dubbing_original_volume">配音时的原声音量</string>
     <string name="settings_live_dubbing_download">自动下载并开启（%1$s）</string>
-    <string name="settings_live_dubbing_download_description">点一下即可通过 Wi-Fi 下载语音模型，然后自动开启配音。只需下载一次。配音需要约 1 GB 可用内存。模型：Supertonic 3（OpenRAIL-M）、ReazonSpeech（Apache-2.0）、Silero VAD（MIT）。请勿用生成的语音欺骗或冒充他人。</string>
+    <string name="settings_live_dubbing_download_description">点一下即可通过 Wi-Fi 下载语音模型，然后自动开启配音。只需下载一次。配音需要约 1 GB 可用内存。模型：Supertonic 3（OpenRAIL-M）、ReazonSpeech（Apache-2.0）、Silero VAD（MIT）、CATT（Apache-2.0）。请勿用生成的语音欺骗或冒充他人。</string>
     <string name="settings_live_dubbing_download_failed">下载失败，将从中断处继续。</string>
     <string name="settings_live_dubbing_downloading">正在下载语音模型</string>
     <string name="settings_live_dubbing_cancel_download">停止下载</string>
@@ -117,4 +117,26 @@
     <string name="settings_live_dubbing_use_mobile_data">使用移动数据立即下载</string>
     <string name="settings_live_dubbing_waiting_wifi">正在等待 Wi-Fi</string>
     <string name="settings_live_dubbing_waiting_wifi_description">连接 Wi-Fi 后自动开始下载。</string>
+    <string name="settings_live_dubbing_translation">翻译方式</string>
+    <string name="settings_live_dubbing_translation_on_device">本机模型</string>
+    <string name="settings_live_dubbing_translation_api">自己的 AI 服务 (API)</string>
+    <string name="settings_live_dubbing_translation_online">免费在线翻译</string>
+    <string name="settings_live_dubbing_translation_on_device_description">能理解上下文，私密且免费。日语在本机翻译；配音为阿拉伯语时，英语译文会再发送给在线翻译服务。本机来不及翻译时也使用在线翻译。需下载一次 %1$s，并占用约两倍的存储空间。需要约 8 GB 内存。模型：Hy-MT3 (Apache-2.0)。</string>
+    <string name="settings_live_dubbing_translation_api_description">意思通常最准确，在任何设备上都很快。需要自己的密钥。对白文字会发送给所选的服务，该服务可能收费。</string>
+    <string name="settings_live_dubbing_translation_online_description">任何设备都能使用，不需要密钥，但译文常常过于直译。</string>
+    <string name="settings_live_dubbing_translation_downloading">正在下载翻译模型</string>
+    <string name="settings_live_dubbing_translation_downloading_note">下载完成前使用在线翻译。</string>
+    <string name="settings_live_dubbing_api_provider">AI 服务</string>
+    <string name="settings_live_dubbing_api_provider_custom">其他 (兼容 OpenAI)</string>
+    <string name="settings_live_dubbing_api_url">服务器地址</string>
+    <string name="settings_live_dubbing_api_url_description">例如 Ollama 的 http://192.168.1.5:11434/v1</string>
+    <string name="settings_live_dubbing_api_model">模型</string>
+    <string name="settings_live_dubbing_api_model_description">留空则使用默认模型</string>
+    <string name="settings_live_dubbing_api_key">API 密钥</string>
+    <string name="settings_live_dubbing_api_key_description">保存在应用设置中，只发送给该服务</string>
+    <string name="settings_live_dubbing_translation_try">试用此方式</string>
+    <string name="settings_live_dubbing_translation_try_description">翻译一段示例对白，方便比较各种方式</string>
+    <string name="settings_live_dubbing_translation_trying">正在翻译示例…</string>
+    <string name="settings_live_dubbing_translation_try_failed">此方式无法使用。请检查网络，使用 AI 服务时还请检查密钥和模型。</string>
+    <string name="settings_live_dubbing_status_api_failed">AI 服务没有响应。请在配音设置中检查密钥和模型。</string>
 </resources>

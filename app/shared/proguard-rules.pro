@@ -49,6 +49,9 @@
 # onnxruntime
 -keep class ai.onnxruntime.** { *; } # onnxruntime4j_jni constructs Java values through FindClass/GetMethodID
 
+# LiteRT-LM
+-keep class com.google.ai.edge.litertlm.** { *; } # liblitertlm_jni calls back into Kotlin objects by name
+
 # Android AIDL for torrent service.
 -keepnames class me.him188.ani.app.domain.torrent.I* { *; }
 -keepnames class me.him188.ani.app.domain.torrent.parcel.** { *; }

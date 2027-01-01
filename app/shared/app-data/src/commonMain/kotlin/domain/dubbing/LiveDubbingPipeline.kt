@@ -27,6 +27,9 @@ enum class DubbingFailure {
     /** 翻译服务不可用. */
     TRANSLATION,
 
+    /** 用户自己的 AI 服务不可用, 例如密钥或模型名称不对. */
+    API,
+
     /** 语音模型无法运行, 例如内存不足. */
     ENGINE,
 
@@ -61,7 +64,7 @@ class DubbedLine(
 internal class LiveDubbingPipeline(
     private val engine: DubbingEngine,
     private val source: DubbingAudioSource,
-    private val translate: suspend (List<String>) -> List<String>,
+    private val translator: DubbingTranslator,
     private val language: DubbingLanguage,
     private val voice: DubbingVoice,
 ) {
@@ -78,6 +81,7 @@ internal class LiveDubbingPipeline(
         onLine: (DubbedLine) -> Unit,
         onCovered: (Long) -> Unit,
     ) {
+        translator.startNewScene()
         val detector = engine.createSpeechDetector(startMillis)
         var readPosition = startMillis
         var windowMillis = FIRST_WINDOW_MILLIS
@@ -96,39 +100,53 @@ internal class LiveDubbingPipeline(
     }
 
     private suspend fun dub(segments: List<SpeechSegment>, position: () -> Long, onLine: (DubbedLine) -> Unit) {
-        val recognized = segments.mapNotNull { segment ->
-            if (segment.endMillis < position()) return@mapNotNull null // 已经播过去了
-            val text = runEngine { engine.recognize(segment) }
-            if (text.count { it.isLetterOrDigit() } < MIN_TEXT_LENGTH) null else segment to text
-        }
-        if (recognized.isEmpty()) return
-        val translations = translateWithRetry(recognized.map { it.second })
-        recognized.forEachIndexed { index, (segment, original) ->
-            val text = translations[index]
-            if (segment.endMillis < position() || text.none { it.isLetterOrDigit() }) return@forEachIndexed
-            val originalDuration = segment.endMillis - segment.startMillis
-            val untilNext = recognized.getOrNull(index + 1)?.first?.startMillis?.minus(segment.startMillis)
-                ?: Long.MAX_VALUE
-            val speech = runEngine {
-                engine.synthesize(
-                    text, language, voice,
-                    // 译文往往比原文长, 可以占用对白之后的安静, 但不能压到下一句
-                    maxDurationMillis = (originalDuration + MAX_OVERRUN_MILLIS).coerceAtMost(untilNext),
-                )
+        val lines = joinSentences(
+            segments.mapNotNull { segment ->
+                if (segment.endMillis < position()) return@mapNotNull null // 已经播过去了
+                val text = runEngine { engine.recognize(segment) }
+                if (text.count { it.isLetterOrDigit() } < MIN_TEXT_LENGTH) null
+                else RecognizedLine(segment.startMillis, segment.endMillis, text)
+            },
+        )
+        // 分批翻译, 前面几句不必等待后面的译文
+        for (indices in lines.indices.chunked(translator.maxLines)) {
+            val batch = lines.slice(indices)
+            val translations = translateWithRetry(batch.map { it.text }) { batch.first().startMillis - position() }
+            for ((index, text) in indices.zip(translations)) {
+                speak(lines[index], text, nextStartMillis = lines.getOrNull(index + 1)?.startMillis, position, onLine)
             }
-            logger.debug {
-                "Dubbed ${segment.startMillis}..${segment.endMillis} in ${speech.durationMillis}ms: $original -> $text"
-            }
-            onLine(DubbedLine(segment.startMillis, segment.endMillis, text, speech))
         }
+    }
+
+    private suspend fun speak(
+        line: RecognizedLine,
+        text: String,
+        nextStartMillis: Long?,
+        position: () -> Long,
+        onLine: (DubbedLine) -> Unit,
+    ) {
+        if (line.endMillis < position() || text.none { it.isLetterOrDigit() }) return
+        val originalDuration = line.endMillis - line.startMillis
+        val untilNext = nextStartMillis?.minus(line.startMillis) ?: Long.MAX_VALUE
+        val speech = runEngine {
+            engine.synthesize(
+                text, language, voice,
+                // 译文往往比原文长, 可以占用对白之后的安静, 但不能压到下一句
+                maxDurationMillis = (originalDuration + MAX_OVERRUN_MILLIS).coerceAtMost(untilNext),
+            )
+        }
+        logger.debug {
+            "Dubbed ${line.startMillis}..${line.endMillis} in ${speech.durationMillis}ms: ${line.text} -> $text"
+        }
+        onLine(DubbedLine(line.startMillis, line.endMillis, text, speech))
     }
 
     private suspend fun read(startMillis: Long, durationMillis: Long): FloatArray =
         retrying(DubbingFailure.MEDIA) { source.read(startMillis, durationMillis) }
 
-    private suspend fun translateWithRetry(texts: List<String>): List<String> =
+    private suspend fun translateWithRetry(texts: List<String>, availableMillis: () -> Long): List<String> =
         retrying(DubbingFailure.TRANSLATION) {
-            translate(texts).also { check(it.size == texts.size) { "Expected ${texts.size} translations, got ${it.size}" } }
+            translator.translate(texts, availableMillis()).also { check(it.size == texts.size) { "Expected ${texts.size} translations, got ${it.size}" } }
         }
 
     private inline fun <T> runEngine(block: () -> T): T = try {
@@ -176,3 +194,30 @@ internal class LiveDubbingPipeline(
         private val RETRY_DELAYS = listOf(2.seconds, 6.seconds)
     }
 }
+
+internal data class RecognizedLine(val startMillis: Long, val endMillis: Long, val text: String)
+
+/**
+ * 说话人在句子中间停顿时, 语音检测会把一句话切成几段, 单独翻译其中一段得不到完整的意思.
+ * 前一段以助词结尾且停顿很短时, 与后一段合为一句.
+ */
+internal fun joinSentences(lines: List<RecognizedLine>): List<RecognizedLine> {
+    val result = mutableListOf<RecognizedLine>()
+    for (line in lines) {
+        val previous = result.lastOrNull()
+        if (previous != null && previous.text.last() in UNFINISHED_ENDINGS &&
+            line.startMillis - previous.endMillis < MAX_PAUSE_MILLIS &&
+            line.endMillis - previous.startMillis < MAX_JOINED_MILLIS
+        ) {
+            result[result.lastIndex] = RecognizedLine(previous.startMillis, line.endMillis, previous.text + line.text)
+        } else {
+            result += line
+        }
+    }
+    return result
+}
+
+/** 很少用来结束句子的助词. */
+private const val UNFINISHED_ENDINGS = "はをにでがへて、"
+private const val MAX_PAUSE_MILLIS = 800L
+private const val MAX_JOINED_MILLIS = 10_000L

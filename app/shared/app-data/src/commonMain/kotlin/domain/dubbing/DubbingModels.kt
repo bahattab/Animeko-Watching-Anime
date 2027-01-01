@@ -31,9 +31,11 @@ data class DubbingModelFile(
  *   所以它也在列表里; 它限制用途, 例如必须说明语音由机器生成, 不得冒充他人.
  * - 日语识别: [ReazonSpeech k2 v2](https://huggingface.co/reazon-research/reazonspeech-k2-v2), Apache-2.0.
  * - 语音检测: [Silero VAD](https://github.com/snakers4/silero-vad), MIT.
+ * - 阿拉伯语标音: [CATT](https://github.com/abjadai/catt), Apache-2.0. 压缩包内是两个 ONNX 文件.
  */
 object DubbingModels {
     const val VAD = "silero_vad.onnx"
+    const val ARABIC_DIACRITIZER = "ar_diacritizer.zip"
     const val ASR_ENCODER = "asr_encoder.onnx"
     const val ASR_DECODER = "asr_decoder.onnx"
     const val ASR_JOINER = "asr_joiner.onnx"
@@ -59,6 +61,10 @@ object DubbingModels {
         DubbingModelFile(
             VAD, "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx", 643854,
             "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6",
+        ),
+        DubbingModelFile(
+            ARABIC_DIACRITIZER, "https://github.com/abjadai/catt/releases/download/v2/eo_model_onnx.zip", 72109998,
+            "5343bfdfda70c981b587811b79348b8dde91f65c0a551ca98f232ea5cb62ceac",
         ),
         DubbingModelFile(
             ASR_TOKENS, "$REAZON/tokens.txt", 45754,
@@ -107,4 +113,25 @@ object DubbingModels {
     )
 
     val totalSize: Long = files.sumOf { it.size }
+}
+
+/**
+ * 在本机翻译对白的模型: [Hy-MT3 1.8B](https://huggingface.co/litert-community/Hy-MT3-1.8B), Apache-2.0.
+ */
+object DubbingTranslationModel {
+    const val MODEL = "translation.litertlm"
+
+    private const val HY_MT3 =
+        "https://huggingface.co/litert-community/Hy-MT3-1.8B/resolve/8d7f0b21b453264482d1a44798fc4c44777f04d5"
+
+    val files: List<DubbingModelFile> = listOf(
+        DubbingModelFile(
+            "translation_LICENSE.txt", "$HY_MT3/LICENSE.txt", 9673,
+            "974b62424d5627567283a4808181293e3ea53894cea7e75341d8e9f5f1b874cc",
+        ),
+        DubbingModelFile(
+            MODEL, "$HY_MT3/Hy-MT3-1.8B_int8.litertlm", 1827115008,
+            "3f85ee21ad6b1b86991a5510ec4669098cea54763a9c46b6aad4d8936d265963",
+        ),
+    )
 }

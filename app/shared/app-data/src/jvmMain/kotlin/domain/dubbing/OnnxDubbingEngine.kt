@@ -35,6 +35,7 @@ class OnnxDubbingEngine private constructor(
     private class Sessions(
         val vad: OrtSession,
         val recognizer: JapaneseSpeechRecognizer,
+        val diacritizer: ArabicDiacritizer,
         val synthesizer: SupertonicSynthesizer,
     )
 
@@ -61,7 +62,11 @@ class OnnxDubbingEngine private constructor(
         }
         val (speech, elapsed) = measureTimedValue {
             sessions.synthesizer.synthesize(
-                text, language.code, style,
+                when (language) {
+                    DubbingLanguage.ARABIC -> ArabicDiacritizer.applyPauses(sessions.diacritizer.diacritize(text))
+                    DubbingLanguage.ENGLISH -> text
+                },
+                language.code, style,
                 steps = if (realTimeFactor > SLOW_REAL_TIME_FACTOR) FAST_STEPS else QUALITY_STEPS,
             ) { seconds ->
                 (seconds * 1000 / maxDurationMillis.coerceAtLeast(1)).coerceIn(NORMAL_SPEED, MAX_SPEED)
@@ -82,6 +87,7 @@ class OnnxDubbingEngine private constructor(
         dispatcher.executor.execute {
             sessions.vad.close()
             sessions.recognizer.close()
+            sessions.diacritizer.close()
             sessions.synthesizer.close()
             logger.info { "Released speech models, real time factor $realTimeFactor" }
             dispatcher.close()
@@ -105,12 +111,12 @@ class OnnxDubbingEngine private constructor(
             val dispatcher = Executors.newSingleThreadExecutor { runnable ->
                 Thread(runnable, "live-dubbing").apply { isDaemon = true }
             }.asCoroutineDispatcher()
-            val opened = mutableListOf<OrtSession>()
+            val opened = mutableListOf<AutoCloseable>()
             try {
                 return withContext(dispatcher) {
                     val (engine, elapsed) = measureTimedValue {
                         val environment = OrtEnvironment.getEnvironment()
-                        fun open(name: String, threads: Int = threadCount()) = OrtSession.SessionOptions().use {
+                        fun open(name: String, threads: Int = dubbingThreadCount()) = OrtSession.SessionOptions().use {
                             it.setIntraOpNumThreads(threads)
                             // 内存池会一直保留推理时的峰值用量, 关闭后少占约 300 MB, 速度几乎不变
                             it.setCPUArenaAllocator(false)
@@ -126,6 +132,9 @@ class OnnxDubbingEngine private constructor(
                                 joiner = open(DubbingModels.ASR_JOINER, threads = 1),
                                 tokensFile = directory.resolve(DubbingModels.ASR_TOKENS),
                             ),
+                            diacritizer = ArabicDiacritizer.load(
+                                environment, directory.resolve(DubbingModels.ARABIC_DIACRITIZER), dubbingThreadCount(),
+                            ).also(opened::add),
                             synthesizer = SupertonicSynthesizer(
                                 environment,
                                 durationPredictor = open(DubbingModels.TTS_DURATION_PREDICTOR),
@@ -146,8 +155,8 @@ class OnnxDubbingEngine private constructor(
                 throw e
             }
         }
-
-        /** 留出一半的核心给视频解码和界面. */
-        private fun threadCount(): Int = (Runtime.getRuntime().availableProcessors() / 2).coerceIn(1, 4)
     }
 }
+
+/** 留出一半的核心给视频解码和界面. */
+internal fun dubbingThreadCount(): Int = (Runtime.getRuntime().availableProcessors() / 2).coerceIn(1, 4)
