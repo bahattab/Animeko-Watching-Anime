@@ -1,6 +1,6 @@
 # Android signing / توقيع Android
 
-Android installs an update only when it has the same signer as the installed app. Build runs sign the APK with a throwaway debug key, so `publish-release.yml` signs it again with one permanent key. The key exists only in two repository secrets and in the owner's backup. Builds and pull requests never receive it.
+Android installs an update only when it has the same signer as the installed app. Build runs sign the phone and TV APKs with a throwaway debug key, so `publish-release.yml` signs them again with one permanent key. The key exists only in two repository secrets and in the owner's backup. Builds and pull requests never receive it.
 
 | Secret | Value |
 |---|---|
@@ -44,7 +44,7 @@ The publish run prints `APK signer (SHA-256)`, and the release notes repeat it. 
 
 ## بالعربية
 
-لا يثبّت Android التحديث إلا إذا كان توقيعه مطابقًا لتوقيع التطبيق المثبّت. لذلك يوقّع زر النشر ملف APK بمفتاح واحد ثابت، محفوظ في سرّين من أسرار المستودع وفي نسختك الاحتياطية فقط.
+لا يثبّت Android التحديث إلا إذا كان توقيعه مطابقًا لتوقيع التطبيق المثبّت. لذلك يوقّع زر النشر ملفي APK للهاتف والتلفاز بمفتاح واحد ثابت، محفوظ في سرّين من أسرار المستودع وفي نسختك الاحتياطية فقط.
 
 1. افتح PowerShell على جهازك، والصق الأمر أعلاه مرة واحدة.
 2. افتح مجلد `Animeko-signing` داخل المستندات.
