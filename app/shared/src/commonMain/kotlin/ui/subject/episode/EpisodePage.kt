@@ -167,6 +167,8 @@ import me.him188.ani.app.ui.mediaselect.common.MediaSelectorDialogContent
 import me.him188.ani.app.ui.mediaselect.common.MediaSelectorDialogLayout
 import me.him188.ani.app.ui.mediaselect.needsContainer
 import me.him188.ani.app.ui.richtext.RichTextDefaults
+import me.him188.ani.app.ui.settings.SettingsTab
+import me.him188.ani.app.ui.settings.tabs.app.LiveDubbingGroup
 import me.him188.ani.app.ui.subject.episode.cast.CastSheet
 import me.him188.ani.app.ui.subject.episode.cast.EpisodeCastState
 import me.him188.ani.app.ui.subject.episode.comments.EpisodeCommentColumn
@@ -1299,6 +1301,9 @@ private fun EpisodeVideo(
                             state = vm.danmakuRegexFilterState,
                             danmakuServiceIds = sourceState.sourceItems.map { it.serviceId },
                             sources = {
+                                SettingsTab {
+                                    LiveDubbingGroup(vm.videoScaffoldConfig.liveDubbing, vm::setLiveDubbing)
+                                }
                                 DanmakuSourceSettings(
                                     sourceItems = sourceState.sourceItems,
                                     isLoading = sourceState.isLoading,

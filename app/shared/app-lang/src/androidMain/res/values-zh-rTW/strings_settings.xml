@@ -88,4 +88,27 @@
     <string name="settings_app_translation_server_description">留空則使用 Google 翻譯</string>
     <string name="settings_app_translation_server_key">伺服器 API 金鑰</string>
     <string name="settings_app_translation_server_key_description">僅在伺服器要求時填寫</string>
+    <string name="settings_live_dubbing">即時配音（試用）</string>
+    <string name="settings_live_dubbing_enable">為日語對白配音</string>
+    <string name="settings_live_dubbing_description">觀看時用 AI 產生的語音取代對白。語音的辨識與合成在本機進行，辨識出的文字會傳送到翻譯服務。會額外消耗流量和電量。</string>
+    <string name="settings_live_dubbing_language">配音語言</string>
+    <string name="settings_live_dubbing_language_arabic">阿拉伯語</string>
+    <string name="settings_live_dubbing_language_english">英語</string>
+    <string name="settings_live_dubbing_voice">聲音</string>
+    <string name="settings_live_dubbing_voice_female">女聲</string>
+    <string name="settings_live_dubbing_voice_male">男聲</string>
+    <string name="settings_live_dubbing_original_volume">配音時的原聲音量</string>
+    <string name="settings_live_dubbing_download">下載語音模型（%1$s）</string>
+    <string name="settings_live_dubbing_download_description">只需下載一次。配音需要約 1 GB 可用記憶體。模型：Supertonic 3（OpenRAIL-M）、ReazonSpeech（Apache-2.0）、Silero VAD（MIT）。請勿用產生的語音欺騙或冒充他人。</string>
+    <string name="settings_live_dubbing_download_failed">下載失敗，點按從中斷處繼續。</string>
+    <string name="settings_live_dubbing_downloading">正在下載語音模型</string>
+    <string name="settings_live_dubbing_cancel_download">停止下載</string>
+    <string name="settings_live_dubbing_delete">刪除語音模型</string>
+    <string name="settings_live_dubbing_delete_description">釋放佔用的儲存空間</string>
+    <string name="settings_live_dubbing_status_preparing">正在準備配音…</string>
+    <string name="settings_live_dubbing_status_active">正在用 AI 產生的語音配音</string>
+    <string name="settings_live_dubbing_status_too_slow">本機速度不足，無法及時為每句對白配音</string>
+    <string name="settings_live_dubbing_status_media_failed">無法讀取此資料來源的聲音，請嘗試其他資料來源。</string>
+    <string name="settings_live_dubbing_status_translation_failed">翻譯服務沒有回應，稍後重試。</string>
+    <string name="settings_live_dubbing_status_engine_failed">無法執行語音模型，本機記憶體可能不足。</string>
 </resources>

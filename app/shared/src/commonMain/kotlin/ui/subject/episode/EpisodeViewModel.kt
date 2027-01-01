@@ -65,6 +65,7 @@ import me.him188.ani.app.data.models.episode.displayName
 import me.him188.ani.app.data.models.episode.nameOrNameCn
 import me.him188.ani.app.data.models.episode.renderEpisodeEp
 import me.him188.ani.app.data.models.player.playProgressByEpisodeId
+import me.him188.ani.app.data.models.preference.LiveDubbingSettings
 import me.him188.ani.app.data.models.preference.VideoScaffoldConfig
 import me.him188.ani.app.data.models.preference.parseMpvOptions
 import me.him188.ani.app.data.models.subject.SubjectInfo
@@ -128,6 +129,7 @@ import me.him188.ani.app.domain.player.extension.AnalyticsExtension
 import me.him188.ani.app.domain.player.extension.AutoSelectExtension
 import me.him188.ani.app.domain.player.extension.CacheOnBtPlayExtension
 import me.him188.ani.app.domain.player.extension.EpisodeExitAnalyticsExtension
+import me.him188.ani.app.domain.player.extension.LiveDubbingExtension
 import me.him188.ani.app.domain.player.extension.MarkAsWatchedExtension
 import me.him188.ani.app.domain.player.extension.MediaFetchAnalyticsExtension
 import me.him188.ani.app.domain.player.extension.ObserveWebMediaSourcePreferenceExtension
@@ -464,6 +466,7 @@ open class EpisodeViewModel(
             SaveMediaPreferenceExtension,
             RememberSubtitlePreferenceExtension,
             ObserveWebMediaSourcePreferenceExtension,
+            LiveDubbingExtension,
         ),
         koin,
         sharingStarted = SharingStarted.WhileSubscribed(5_000),
@@ -623,6 +626,10 @@ open class EpisodeViewModel(
 
     val videoScaffoldConfig: VideoScaffoldConfig by settingsRepository.videoScaffoldConfig
         .flow.produceState(VideoScaffoldConfig.Default)
+
+    fun setLiveDubbing(value: LiveDubbingSettings) {
+        launchInBackground { settingsRepository.videoScaffoldConfig.update { copy(liveDubbing = value) } }
+    }
 
     /** 当前生效的用户倍速范围. */
     val playbackSpeedRange: ClosedFloatingPointRange<Float>

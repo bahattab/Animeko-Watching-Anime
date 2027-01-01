@@ -88,6 +88,10 @@ kotlin {
     sourceSets.getByName("jvmTest").dependencies {
         implementation(libs.slf4j.simple)
     }
+    sourceSets.getByName("jvmMain").dependencies {
+        // Android 与桌面端的 onnxruntime 提供相同的 Java API, 运行时各自使用下面声明的构件
+        compileOnly(libs.onnxruntime)
+    }
     sourceSets.desktopMain {
         dependencies {
             implementation(libs.onnxruntime)

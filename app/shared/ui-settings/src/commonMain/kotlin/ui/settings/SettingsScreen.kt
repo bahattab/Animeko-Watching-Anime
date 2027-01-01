@@ -168,6 +168,7 @@ import me.him188.ani.app.ui.settings.tabs.about.BuildInfoTab
 import me.him188.ani.app.ui.settings.tabs.about.DevelopersTab
 import me.him188.ani.app.ui.settings.tabs.about.OpenSourceLibrariesTab
 import me.him188.ani.app.ui.settings.tabs.app.AppearanceGroup
+import me.him188.ani.app.ui.settings.tabs.app.LiveDubbingGroup
 import me.him188.ani.app.ui.settings.tabs.app.PlayerGroup
 import me.him188.ani.app.ui.settings.tabs.app.SoftwareUpdateGroup
 import me.him188.ani.app.ui.settings.tabs.app.WatchTogetherGroup
@@ -391,6 +392,11 @@ fun SettingsScreen(
                                     vm::updateDanmakuFilter,
                                     vm.danmakuRegexFilterState,
                                     vm.isInDebugMode,
+                                )
+                                val videoScaffoldConfig by vm.videoScaffoldConfig
+                                LiveDubbingGroup(
+                                    videoScaffoldConfig.liveDubbing,
+                                    onUpdate = { vm.videoScaffoldConfig.update(videoScaffoldConfig.copy(liveDubbing = it)) },
                                 )
                                 WatchTogetherGroup(vm.watchTogetherSettings)
                             }

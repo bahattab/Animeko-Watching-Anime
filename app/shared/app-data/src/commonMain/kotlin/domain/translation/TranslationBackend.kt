@@ -26,6 +26,7 @@ import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonPrimitive
+import me.him188.ani.app.data.models.preference.TranslationSettings
 import me.him188.ani.utils.ktor.ScopedHttpClient
 
 /**
@@ -38,6 +39,13 @@ interface TranslationBackend {
      */
     suspend fun translate(texts: List<String>, sourceLanguage: String?, targetLanguage: String): List<String>
 }
+
+/**
+ * 用户在 [settings] 中选择的翻译服务.
+ */
+fun createTranslationBackend(settings: TranslationSettings, client: ScopedHttpClient): TranslationBackend =
+    if (settings.serverUrl.isBlank()) GoogleTranslationBackend(client)
+    else LibreTranslateBackend(client, settings.serverUrl, settings.serverApiKey)
 
 /**
  * Google 翻译的公开网页接口, 不需要密钥. 它没有服务保证, 请求过多时会拒绝服务.
