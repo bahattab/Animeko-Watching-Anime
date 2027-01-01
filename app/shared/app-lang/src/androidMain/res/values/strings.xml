@@ -909,7 +909,7 @@
     <string name="video_player_danmaku_placeholder_10">Interesting souls are one in a million</string>
     <string name="video_player_danmaku_placeholder_11">Say something</string>
     <string name="video_player_danmaku_placeholder_12">We’re always collecting fun danmaku slogans</string>
-    <string name="video_player_danmaku_placeholder_13">Ad space for rent</string>
+    <string name="video_player_danmaku_placeholder_13">What do you think of this scene?</string>
     <string name="video_player_danmaku_placeholder_14">🤔</string>
     <string name="video_player_danmaku_placeholder_15">Where dreams begin</string>
     <string name="video_player_danmaku_placeholder_16">Thoughts take shape</string>
@@ -1176,7 +1176,7 @@
     <string name="settings_account_profile_account_deleted">Account deleted</string>
     <string name="settings_account_github_title">GitHub Account</string>
     <string name="settings_account_github_bound">Linked GitHub account</string>
-    <string name="settings_account_developer_benefit">Certified developers get perks such as no ads</string>
+    <string name="settings_account_developer_benefit">Certified developers get extra perks</string>
     <string name="settings_account_developer_badge_certified">Certified</string>
     <string name="settings_account_developer_badge_pending">Under review</string>
     <string name="settings_account_developer_group">Developer Certification</string>

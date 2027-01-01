@@ -912,7 +912,7 @@
     <string name="video_player_danmaku_placeholder_10">有趣的靈魂萬里挑一</string>
     <string name="video_player_danmaku_placeholder_11">說點什麼</string>
     <string name="video_player_danmaku_placeholder_12">長期徵集有趣的彈幕廣告詞</string>
-    <string name="video_player_danmaku_placeholder_13">廣告位招租</string>
+    <string name="video_player_danmaku_placeholder_13">這一幕你怎麼看？</string>
     <string name="video_player_danmaku_placeholder_14">🤔</string>
     <string name="video_player_danmaku_placeholder_15">夢開始的地方</string>
     <string name="video_player_danmaku_placeholder_16">心念成形</string>
@@ -1179,7 +1179,7 @@
     <string name="settings_account_profile_account_deleted">帳號已刪除</string>
     <string name="settings_account_github_title">GitHub 帳號</string>
     <string name="settings_account_github_bound">已綁定的 GitHub 帳號</string>
-    <string name="settings_account_developer_benefit">通過認證後不再顯示廣告等</string>
+    <string name="settings_account_developer_benefit">通過認證後可獲得額外權益</string>
     <string name="settings_account_developer_badge_certified">已認證</string>
     <string name="settings_account_developer_badge_pending">審核中</string>
     <string name="settings_account_developer_group">開發者認證</string>

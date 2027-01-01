@@ -95,8 +95,6 @@ import me.him188.ani.app.domain.media.selector.SelectTrigger
 import me.him188.ani.app.domain.player.VideoLoadingState
 import me.him188.ani.app.navigation.LocalNavigator
 import me.him188.ani.app.navigation.SubjectDetailPlaceholder
-import me.him188.ani.app.platform.LocalContext
-import me.him188.ani.app.platform.navigation.rememberAsyncBrowserNavigator
 import me.him188.ani.app.ui.episode.danmaku.DanmakuSourceSettingsDropdown
 import me.him188.ani.app.ui.episode.danmaku.DanmakuTimeShiftDialog
 import me.him188.ani.app.ui.episode.danmaku.renderDanmakuServiceId
@@ -282,8 +280,6 @@ fun EpisodeDetails(
         }
     }
 
-    val context = LocalContext.current
-    val browserNavigator = rememberAsyncBrowserNavigator()
 
     var expandDanmakuStatistics by rememberSaveable { mutableStateOf(false) }
     var expandEpisodeList by rememberSaveable { mutableStateOf(false) }
@@ -505,30 +501,23 @@ fun EpisodeDetails(
                 item("subject_recommendation_${recommendation.uniqueId}") {
                     SubjectRecommendationCard(
                         {
-                            val uri = recommendation.uri
-                            val targetSubjectId = recommendation.subjectId?.toInt()
+                            val targetSubjectId = recommendation.subjectId
                             Analytics.recordEvent(SubjectRecommendationClick) {
-                                targetSubjectId?.let { put("subject_id", it) }
-                                uri?.let { put("target_uri", it) }
+                                put("subject_id", targetSubjectId)
                             }
                             Analytics.recordEvent(SubjectEnter) {
                                 put("source", "episode_recommendation")
-                                targetSubjectId?.let { put("subject_id", it) }
-                                uri?.let { put("target_uri", it) }
+                                put("subject_id", targetSubjectId)
                             }
-                            if (uri != null) {
-                                browserNavigator.openBrowser(context, uri)
-                            } else if (targetSubjectId != null) {
-                                navigator.navigateSubjectDetails(
-                                    targetSubjectId,
-                                    SubjectDetailPlaceholder(
-                                        id = targetSubjectId,
-                                        name = recommendation.name,
-                                        nameCN = recommendation.nameCn ?: "",
-                                        coverUrl = recommendation.imageUrl,
-                                    ),
-                                )
-                            }
+                            navigator.navigateSubjectDetails(
+                                targetSubjectId,
+                                SubjectDetailPlaceholder(
+                                    id = targetSubjectId,
+                                    name = recommendation.name,
+                                    nameCN = recommendation.nameCn ?: "",
+                                    coverUrl = recommendation.imageUrl,
+                                ),
+                            )
                         },
                         recommendation,
                         Modifier

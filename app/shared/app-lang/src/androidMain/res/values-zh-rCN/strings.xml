@@ -949,7 +949,7 @@
     <string name="video_player_danmaku_placeholder_10">有趣的灵魂万里挑一</string>
     <string name="video_player_danmaku_placeholder_11">说点什么</string>
     <string name="video_player_danmaku_placeholder_12">长期征集有趣的弹幕广告词</string>
-    <string name="video_player_danmaku_placeholder_13">广告位招租</string>
+    <string name="video_player_danmaku_placeholder_13">这一幕你怎么看？</string>
     <string name="video_player_danmaku_placeholder_14">🤔</string>
     <string name="video_player_danmaku_placeholder_15">梦开始的地方</string>
     <string name="video_player_danmaku_placeholder_16">心念成形</string>
@@ -1216,7 +1216,7 @@
     <string name="settings_account_profile_account_deleted">账号已注销</string>
     <string name="settings_account_github_title">GitHub 账号</string>
     <string name="settings_account_github_bound">已绑定的 GitHub 账号</string>
-    <string name="settings_account_developer_benefit">通过认证后不再显示广告等</string>
+    <string name="settings_account_developer_benefit">通过认证后可获得额外权益</string>
     <string name="settings_account_developer_badge_certified">已认证</string>
     <string name="settings_account_developer_badge_pending">审核中</string>
     <string name="settings_account_developer_group">开发者认证</string>

@@ -61,10 +61,6 @@ import me.him188.ani.tv.ui.foundation.text.Text
 import me.him188.ani.tv.ui.foundation.widgets.tvOptionSurfaceColors
 import org.jetbrains.compose.resources.stringResource
 
-/** External/ad recommendations stay visible but have no navigation action on TV. */
-internal val SubjectRecommendation.tvNavigationSubjectId: Int?
-    get() = subjectId?.takeIf { uri == null && it in 1..Int.MAX_VALUE.toLong() }?.toInt()
-
 @Composable
 internal fun TvPlayerRecommendationsRow(
     recommendations: List<SubjectRecommendation>,
@@ -132,7 +128,7 @@ internal fun TvPlayerRecommendationsRow(
                 itemsIndexed(recommendations, key = { _, item -> item.uniqueId }) { index, recommendation ->
                     RecommendationStripCard(
                         recommendation,
-                        onClick = { if (recommendation.tvNavigationSubjectId != null) onClick(recommendation) },
+                        onClick = { onClick(recommendation) },
                         modifier = if (index == 0) entryModifier else Modifier,
                     )
                 }

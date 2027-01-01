@@ -38,10 +38,7 @@ import me.him188.ani.app.ui.foundation.theme.AniThemeDefaults
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.notification_settings
 import me.him188.ani.app.ui.lang.notification_settings_account_security_item
-import me.him188.ani.app.ui.lang.notification_settings_announcement_description
-import me.him188.ani.app.ui.lang.notification_settings_announcement_item
 import me.him188.ani.app.ui.lang.notification_settings_comment_reply_item
-import me.him188.ani.app.ui.lang.notification_settings_group_announcements
 import me.him188.ani.app.ui.lang.notification_settings_group_interaction
 import me.him188.ani.app.ui.lang.notification_settings_group_system
 import me.him188.ani.app.ui.lang.notification_settings_report_result_item
@@ -70,7 +67,6 @@ object NotificationSettingsTestTags {
     const val REPORT_RESULT = "notification-settings-report-result"
     const val ACCOUNT_SECURITY = "notification-settings-account-security"
     const val COMMENT_REPLY = "notification-settings-comment-reply"
-    const val ANNOUNCEMENT = "notification-settings-announcement"
     const val GROUP_DIVIDER = "notification-settings-group-divider"
 }
 
@@ -150,19 +146,6 @@ fun SettingsScope.NotificationSettingsGroups(state: SettingsState<NotificationSe
                 onCheckedChange = { state.update(settings.copy(showAccountSecurity = it)) },
                 title = { Text(stringResource(Lang.notification_settings_account_security_item)) },
                 Modifier.testTag(NotificationSettingsTestTags.ACCOUNT_SECURITY),
-            )
-        }
-        HorizontalDivider(
-            Modifier.testTag(NotificationSettingsTestTags.GROUP_DIVIDER),
-            color = MaterialTheme.colorScheme.outlineVariant,
-        )
-        Group(title = { Text(stringResource(Lang.notification_settings_group_announcements)) }, useThinHeader = true) {
-            SwitchItem(
-                checked = settings.showAnnouncementDot,
-                onCheckedChange = { state.update(settings.copy(showAnnouncementDot = it)) },
-                title = { Text(stringResource(Lang.notification_settings_announcement_item)) },
-                Modifier.testTag(NotificationSettingsTestTags.ANNOUNCEMENT),
-                description = { Text(stringResource(Lang.notification_settings_announcement_description)) },
             )
         }
     }

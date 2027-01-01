@@ -9,6 +9,7 @@
 
 package me.him188.ani.app.domain.episode
 
+import me.him188.ani.client.models.AniSubjectRecommendation
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -23,8 +24,25 @@ class SubjectRecommendationTest {
         desc1 = "",
         desc2 = "",
         imageUrl = "",
-        uri = null,
     )
+
+    private fun response(id: Long?, uri: String? = null) = AniSubjectRecommendation(
+        subjectName = "name", subjectNameCn = "", imageUrl = "", desc1 = "", desc2 = "", subjectId = id, uri = uri,
+    )
+
+    @Test
+    fun `advertisements and restricted subjects are never recommended`() {
+        val items = listOf(
+            response(-782273, uri = "https://example.invalid/ad"),
+            response(1),
+            response(2, uri = "https://example.invalid/ad"),
+            response(-390592),
+            response(null),
+            response(3),
+            response(4),
+        )
+        assertEquals(listOf(1, 4), items.toSubjectRecommendations(restricted = setOf(3)).map { it.subjectId })
+    }
 
     @Test
     fun `preferredDisplayName_with_useOriginalTitleTrue_returns_the_original_name`() {

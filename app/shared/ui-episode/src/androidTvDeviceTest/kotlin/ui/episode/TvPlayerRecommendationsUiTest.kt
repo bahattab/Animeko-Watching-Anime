@@ -183,21 +183,18 @@ class TvPlayerRecommendationsUiTest {
     }
 
     @Test
-    fun advertisingCardsAreVisibleAndClickingThemDoesNothing() = runAniComposeUiTest {
-        // A URL must win over an optional subject id, just as on the other platforms.
-        val ad = recommendation(123, uri = "https://example.invalid/ad")
-        val subject = recommendation(456)
-        val fixture = Fixture().apply { panel = TvPlayerPanelState(recommendations = listOf(ad, subject)) }
+    fun theFocusedCardIsTheOneThatOpens() = runAniComposeUiTest {
+        val first = recommendation(123)
+        val second = recommendation(456)
+        val fixture = Fixture().apply { panel = TvPlayerPanelState(recommendations = listOf(first, second)) }
         showPlayer(fixture)
         openRecommendations()
-        onNodeWithTag("tv-recommendation-${ad.uniqueId}").assertIsFocused()
-        key(Key.DirectionCenter)
-        onNodeWithText("广告").assertIsDisplayed()
-        assertTrue(fixture.openedRecommendations.isEmpty())
+        onNodeWithTag("tv-recommendation-${first.uniqueId}").assertIsFocused()
         onNodeWithTag("tv-player-controller").assertDoesNotExist()
         key(Key.DirectionRight)
+        onNodeWithTag("tv-recommendation-${second.uniqueId}").assertIsFocused()
         key(Key.DirectionCenter)
-        assertEquals(listOf(subject), fixture.openedRecommendations)
+        assertEquals(listOf(second), fixture.openedRecommendations)
     }
 
     @Test
@@ -335,13 +332,12 @@ class TvPlayerRecommendationsUiTest {
         assertEquals(expected.boundsInRoot, scrim.boundsInRoot)
     }
 
-    private fun recommendation(id: Long, uri: String? = null) = SubjectRecommendation(
+    private fun recommendation(id: Int) = SubjectRecommendation(
         subjectId = id,
         name = "推荐条目 $id",
         nameCn = null,
         desc1 = "推荐说明",
-        desc2 = if (uri != null) "广告" else "2026 年 9 月",
+        desc2 = "2026 年 9 月",
         imageUrl = "",
-        uri = uri,
     )
 }

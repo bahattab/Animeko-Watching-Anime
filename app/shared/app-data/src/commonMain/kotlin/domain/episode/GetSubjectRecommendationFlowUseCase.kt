@@ -13,17 +13,17 @@ import me.him188.ani.app.data.network.SubjectService
 import me.him188.ani.app.data.models.subject.preferredDisplayName as subjectPreferredDisplayName
 import me.him188.ani.app.data.repository.subject.RestrictedSubjectIds
 import me.him188.ani.app.domain.usecase.UseCase
+import me.him188.ani.client.models.AniSubjectRecommendation
 import me.him188.ani.utils.platform.Uuid
 
 
 class SubjectRecommendation(
-    val subjectId: Long?,
+    val subjectId: Int,
     val name: String,
     val nameCn: String?,
     val desc1: String,
     val desc2: String,
     val imageUrl: String,
-    val uri: String?,
 ) {
     val uniqueId: String = Uuid.randomString()
 }
@@ -48,17 +48,25 @@ class GetSubjectRecommendationUseCaseImpl(
     private val restrictedSubjectIds: RestrictedSubjectIds,
 ) : GetSubjectRecommendationUseCase {
     override suspend fun invoke(subjectId: Int): List<SubjectRecommendation> {
-        val restricted = restrictedSubjectIds.get()
-        return service.getSubjectRecommendations(subjectId, 15).filter { it.subjectId?.toInt() !in restricted }.map {
-            SubjectRecommendation(
-                subjectId = it.subjectId,
-                name = it.subjectName,
-                nameCn = it.subjectNameCn,
-                desc1 = it.desc1,
-                desc2 = it.desc2,
-                imageUrl = it.imageUrl,
-                uri = it.uri,
-            )
-        }
+        return service.getSubjectRecommendations(subjectId, 15).toSubjectRecommendations(restrictedSubjectIds.get())
     }
 }
+
+/**
+ * 只保留番剧条目.
+ *
+ * 服务端会在推荐中插入广告, 其中有成人内容. 广告带有外部链接, 条目 ID 为负数或缺失; App 不展示任何广告.
+ */
+internal fun List<AniSubjectRecommendation>.toSubjectRecommendations(restricted: Set<Int>): List<SubjectRecommendation> =
+    mapNotNull { item ->
+        val subjectId = item.subjectId?.takeIf { it in 1..Int.MAX_VALUE.toLong() }?.toInt()
+        if (subjectId == null || item.uri != null || subjectId in restricted) return@mapNotNull null
+        SubjectRecommendation(
+            subjectId = subjectId,
+            name = item.subjectName,
+            nameCn = item.subjectNameCn,
+            desc1 = item.desc1,
+            desc2 = item.desc2,
+            imageUrl = item.imageUrl,
+        )
+    }

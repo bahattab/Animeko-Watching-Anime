@@ -268,6 +268,8 @@ private fun AniNotificationAccountSecurity.toAccountSecurity() = AppNotification
 )
 
 /**
+ * 丢弃服务端的公告, App 不展示任何广告和推广: 公告没有其他入口, 没有 [NotificationUnreadSummary.latestAnnouncement] 时界面不显示它.
+ *
  * @param groups 请求的分组. 其他分类的计数被丢弃.
  */
 internal fun AniNotificationUnreadSummary.toNotificationUnreadSummary(
@@ -280,8 +282,8 @@ internal fun AniNotificationUnreadSummary.toNotificationUnreadSummary(
             put(group, (get(group) ?: 0) + count.count)
         }
     },
-    unreadAnnouncementCount = unreadAnnouncementCount,
-    latestAnnouncement = latestAnnouncement?.toAnnouncement(),
+    unreadAnnouncementCount = 0,
+    latestAnnouncement = null,
 )
 
 /**
