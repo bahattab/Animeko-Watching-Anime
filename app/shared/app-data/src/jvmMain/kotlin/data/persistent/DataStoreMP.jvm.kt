@@ -64,6 +64,6 @@ actual fun <T> DataStoreFactory.create(
     migrations = migrations,
     scope = scope,
     produceFile = { produceFile().toFile() },
-)
+).retryDeniedWrites()
 
 actual typealias DataStoreSerializer<T> = Serializer<T>

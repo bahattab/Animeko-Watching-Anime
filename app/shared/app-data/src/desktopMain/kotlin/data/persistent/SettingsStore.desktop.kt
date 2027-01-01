@@ -35,22 +35,22 @@ class PlatformDataStoreManagerDesktop(
     override val legacyTokenStore: DataStore<Preferences> =
         PreferenceDataStoreFactory.create(corruptionHandler = replaceFileCorruptionHandlerForPreferences) {
             context.dataStoreDir.resolve("tokens.preferences_pb")
-        }
+        }.retryDeniedWrites()
     override val preferencesStore: DataStore<Preferences> =
         PreferenceDataStoreFactory.create(corruptionHandler = replaceFileCorruptionHandlerForPreferences) {
             context.dataStoreDir.resolve("settings.preferences_pb")
-        }
+        }.retryDeniedWrites()
     override val preferredAllianceStore: DataStore<Preferences> =
         PreferenceDataStoreFactory.create(corruptionHandler = replaceFileCorruptionHandlerForPreferences) {
             context.dataStoreDir.resolve("preferredAllianceStore.preferences_pb")
-        }
+        }.retryDeniedWrites()
 
     override val mediaCacheMetadataStore: DataStore<List<MediaCacheSave>> by lazy {
         DataStoreFactory.create(
             serializer = ListSerializer(MediaCacheSave.serializer()).asDataStoreSerializer({ emptyList() }),
             produceFile = { context.dataStoreDir.resolve("mediaCacheMetadataV2") },
             corruptionHandler = ReplaceFileCorruptionHandler { emptyList() },
-        )
+        ).retryDeniedWrites()
     }
 
     /**
@@ -64,7 +64,7 @@ class PlatformDataStoreManagerDesktop(
             ).asDataStoreSerializer({ emptyMap() }),
             produceFile = { context.dataStoreDir.resolve("firebaseDataStore") },
             corruptionHandler = ReplaceFileCorruptionHandler { emptyMap() },
-        )
+        ).retryDeniedWrites()
     }
 
     override fun resolveDataStoreFile(name: String): SystemPath = context.dataStoreDir.resolve(name).toKtPath().inSystem
