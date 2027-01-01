@@ -2065,6 +2065,7 @@
     <string name="media_selector_summary_querying">正在查询数据源</string>
     <string name="media_selector_summary_select">请选择数据源</string>
     <string name="media_selector_summary_switch">切换数据源</string>
+    <string name="subject_episode_dubbing_downloading">正在下载语音模型（%1$s / %2$s），完成后自动开始配音。</string>
 </resources>
 
 <!--@formatter:on-->

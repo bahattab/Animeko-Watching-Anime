@@ -268,6 +268,7 @@ internal fun EpisodeVideoImpl(
     pictureInPictureController: PictureInPictureController = NoOpPictureInPictureController,
     isInPictureInPicture: Boolean = false,
     castState: EpisodeCastState? = null,
+    liveDubbingButton: (@Composable () -> Unit)? = null,
 ) {
     val castingDevice = castState?.device?.collectAsStateWithLifecycle()?.value
     val isCasting = castingDevice != null
@@ -328,6 +329,7 @@ internal fun EpisodeVideoImpl(
                 videoAspectRatioControllerState = videoAspectRatioControllerState.takeUnless { isCasting },
                 showCast = castState != null,
                 isCasting = isCasting,
+                liveDubbingButton = liveDubbingButton.takeUnless { isCasting },
                 sidebarVisible = sidebarVisible,
                 onToggleSidebar = onToggleSidebar,
                 playerStatsVisible = showPlayerStats,
@@ -724,6 +726,7 @@ private fun EpisodeVideoTopBarActions(
     videoAspectRatioControllerState: VideoAspectRatioControllerState?,
     showCast: Boolean,
     isCasting: Boolean,
+    liveDubbingButton: (@Composable () -> Unit)?,
     sidebarVisible: Boolean,
     onToggleSidebar: (isCollapsed: Boolean) -> Unit,
     playerStatsVisible: Boolean,
@@ -794,6 +797,8 @@ private fun EpisodeVideoTopBarActions(
             }
         }
     }
+
+    liveDubbingButton?.invoke()
 
     if (expanded) {
         if (videoEnhancement != null) {

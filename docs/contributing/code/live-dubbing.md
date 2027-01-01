@@ -1,6 +1,7 @@
 # 即时配音
 
-播放时把日语对白换成阿拉伯语或英语的合成语音。只在 Android 手机端提供设置；Koin 中没有 `LiveDubbingService` 的平台不显示，也不运行。
+播放时把日语对白换成阿拉伯语或英语的合成语音。支持 Android 手机、Windows x64、Linux 和 macOS；Koin 中没有 `LiveDubbingService` 的平台不显示，也不运行。
+Windows ARM64 没有 ONNX Runtime 的 Java 构件，不支持。Android 电视没有设置入口。
 
 ## 流程
 
@@ -17,6 +18,17 @@
 `DubbingPlayback` 每 50 毫秒按播放位置播放到时间的配音，期间压低原声。迟到超过 2.5 秒的句子跳过；连续跳过三句时，状态显示本机速度不足。
 向后跳转 30 秒以内使用已经生成的配音，跳到没有生成的位置时从那里重新开始。
 
+## 播放声音
+
+各平台提供两样东西，由 `createLiveDubbingService` 组装：
+
+| 平台 | 语音 `DubbingAudioOutput` | 压低原声 `OriginalVolumeController` |
+|------|------|------|
+| Android | `AudioTrackDubbingOutput` | ExoPlayer 的 `volume` |
+| 桌面 | `JavaSoundDubbingOutput` | mpv 的 `volume-gain` |
+
+两种压低方式都独立于用户调节的音量。Java Sound 不能变速，倍速播放时由 `stretchSpeech` 先处理语音，音高不变。
+
 ## 读取声音
 
 播放器只提前解码几百毫秒，来不及识别和合成，所以声音单独读取一遍。FFmpeg 读的是回环地址上的转发，见[投屏](cast.md)的 “媒体的发布”；
@@ -31,6 +43,9 @@
 `DubbingModels` 列出全部文件、固定版本的地址、大小和 SHA-256。用户在设置中下载，约 560 MB，不随应用安装包提供。
 `DubbingModelManager` 支持断点续传，校验通过的文件才会改为正式名字。
 
+用户只需要打开配音：设置中的 “下载并开启” 和播放器上的 `LiveDubbingButton` 都只是把 `LiveDubbingSettings.enabled` 设为 `true`。
+`DubbingModelAutoDownloader` 据此下载缺少的模型，在按流量计费的网络上等待，失败后自动重试几次；模型就绪后 `LiveDubbingExtension` 开始配音。
+
 | 用途 | 模型 | 许可证 |
 |------|------|--------|
 | 语音合成 | Supertonic 3 | OpenRAIL-M，全文随模型下载；它限制用途，并要求说明语音由机器生成 |
@@ -43,7 +58,7 @@
 
 ## 测试
 
-- `DubbingPlaybackTest`、`LiveDubbingPipelineTest`、`LiveDubbingExtensionTest`、`DubbingModelManagerTest`：使用假的模型和声音。
+- `DubbingPlaybackTest`、`LiveDubbingPipelineTest`、`LiveDubbingExtensionTest`、`DubbingModelManagerTest`、`DubbingModelAutoDownloaderTest`、`JavaSoundDubbingOutputTest`：使用假的模型、声音和播放设备。
 - `FFmpegDubbingAudioSourceTest`：用应用内置的 FFmpeg 读取生成的片段。
 - `OnnxDubbingEngineTest`：用真正的模型识别和合成。模型不在仓库里，需要用环境变量指定目录：
 

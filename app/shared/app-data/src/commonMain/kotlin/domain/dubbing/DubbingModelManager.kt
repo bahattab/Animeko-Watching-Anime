@@ -105,9 +105,16 @@ class DubbingModelManager(
         }
     }
 
-    /** 等待正在进行的下载结束, 供测试使用. */
+    /** 等待正在进行的下载结束, 不论成功与否. */
     internal suspend fun awaitDownload() {
         downloadJob?.join()
+    }
+
+    /** 已经保存到磁盘的字节数, 包括没有下载完的文件. */
+    internal suspend fun storedBytes(): Long = withContext(ioDispatcher) {
+        files.sumOf { file ->
+            listOf(file.name, file.name + ".part").map(directory::resolve).filter { it.exists() }.sumOf { it.length() }
+        }
     }
 
     fun cancelDownload() {

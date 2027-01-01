@@ -98,9 +98,9 @@
     <string name="settings_live_dubbing_voice_female">Female</string>
     <string name="settings_live_dubbing_voice_male">Male</string>
     <string name="settings_live_dubbing_original_volume">Original volume while dubbing</string>
-    <string name="settings_live_dubbing_download">Download voice models (%1$s)</string>
-    <string name="settings_live_dubbing_download_description">Needed once. Dubbing then needs about 1 GB of free memory. Models: Supertonic 3 (OpenRAIL-M), ReazonSpeech (Apache-2.0), Silero VAD (MIT). Do not use the generated voice to deceive or impersonate others.</string>
-    <string name="settings_live_dubbing_download_failed">Download failed. Tap to continue where it stopped.</string>
+    <string name="settings_live_dubbing_download">Download and turn on automatically (%1$s)</string>
+    <string name="settings_live_dubbing_download_description">One tap downloads the voice models over Wi-Fi, then turns dubbing on. Needed once. Dubbing then needs about 1 GB of free memory. Models: Supertonic 3 (OpenRAIL-M), ReazonSpeech (Apache-2.0), Silero VAD (MIT). Do not use the generated voice to deceive or impersonate others.</string>
+    <string name="settings_live_dubbing_download_failed">The download failed. It continues where it stopped.</string>
     <string name="settings_live_dubbing_downloading">Downloading voice models</string>
     <string name="settings_live_dubbing_cancel_download">Stop download</string>
     <string name="settings_live_dubbing_delete">Delete voice models</string>
@@ -111,4 +111,10 @@
     <string name="settings_live_dubbing_status_media_failed">Dubbing cannot read the audio of this source. Try another source.</string>
     <string name="settings_live_dubbing_status_translation_failed">The translation service is not responding. Trying again soon.</string>
     <string name="settings_live_dubbing_status_engine_failed">The voice models could not run. This device may not have enough memory.</string>
+    <string name="settings_live_dubbing_status_output_failed">The dubbed voice cannot be played. Check the audio output device.</string>
+    <string name="settings_live_dubbing_auto_enable">Dubbing turns on by itself when the download finishes.</string>
+    <string name="settings_live_dubbing_retry">Try again</string>
+    <string name="settings_live_dubbing_use_mobile_data">Download now with mobile data</string>
+    <string name="settings_live_dubbing_waiting_wifi">Waiting for Wi-Fi</string>
+    <string name="settings_live_dubbing_waiting_wifi_description">The download starts by itself when you are on Wi-Fi.</string>
 </resources>

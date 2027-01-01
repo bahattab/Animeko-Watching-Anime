@@ -29,6 +29,9 @@ enum class DubbingFailure {
 
     /** 语音模型无法运行, 例如内存不足. */
     ENGINE,
+
+    /** 系统没有可用的播放设备. */
+    OUTPUT,
 }
 
 internal class DubbingException(

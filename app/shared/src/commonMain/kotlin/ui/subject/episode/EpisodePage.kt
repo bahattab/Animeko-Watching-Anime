@@ -175,6 +175,7 @@ import me.him188.ani.app.ui.subject.episode.comments.EpisodeCommentColumn
 import me.him188.ani.app.ui.subject.episode.comments.EpisodeEditCommentSheet
 import me.him188.ani.app.ui.subject.episode.details.EpisodeDetails
 import me.him188.ani.app.ui.subject.episode.notif.VideoNotifEffect
+import me.him188.ani.app.ui.subject.episode.video.LiveDubbingButton
 import me.him188.ani.app.ui.subject.episode.video.components.EpisodeVideoSideSheetPage
 import me.him188.ani.app.ui.subject.episode.video.components.EpisodeVideoSideSheets
 import me.him188.ani.app.ui.subject.episode.video.components.FloatingFullscreenSwitchButton
@@ -1170,6 +1171,9 @@ private fun EpisodeVideo(
     EpisodeVideoImpl(
         vm.player,
         castState = vm.castState,
+        liveDubbingButton = vm.liveDubbingService?.let { service ->
+            { LiveDubbingButton(service, vm.videoScaffoldConfig.liveDubbing, vm::setLiveDubbing) }
+        },
         expanded = expanded,
         hasNextEpisode = vm.episodeSelectorState.hasNextEpisode,
         onClickNextEpisode = { vm.episodeSelectorState.selectNext() },

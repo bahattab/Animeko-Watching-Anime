@@ -95,6 +95,7 @@ import me.him188.ani.app.domain.comment.UploadCommentImageUseCase
 import me.him188.ani.app.domain.danmaku.DanmakuRepository
 import me.him188.ani.app.domain.danmaku.DanmakuTextConversionSettings
 import me.him188.ani.app.domain.danmaku.SetDanmakuEnabledUseCase
+import me.him188.ani.app.domain.dubbing.LiveDubbingService
 import me.him188.ani.app.domain.episode.EpisodeCompletionContext.isKnownCompleted
 import me.him188.ani.app.domain.episode.EpisodeDanmakuLoader
 import me.him188.ani.app.domain.episode.EpisodeFetchSelectPlayState
@@ -626,6 +627,9 @@ open class EpisodeViewModel(
 
     val videoScaffoldConfig: VideoScaffoldConfig by settingsRepository.videoScaffoldConfig
         .flow.produceState(VideoScaffoldConfig.Default)
+
+    /** 当前平台不支持即时配音时为 `null`. */
+    val liveDubbingService: LiveDubbingService? = getKoin().getOrNull()
 
     fun setLiveDubbing(value: LiveDubbingSettings) {
         launchInBackground { settingsRepository.videoScaffoldConfig.update { copy(liveDubbing = value) } }

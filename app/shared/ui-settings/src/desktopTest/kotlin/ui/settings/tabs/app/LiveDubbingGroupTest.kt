@@ -29,11 +29,13 @@ import me.him188.ani.app.ui.settings.SettingsTab
 import org.jetbrains.compose.resources.stringResource
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class LiveDubbingGroupTest {
     private var settings by mutableStateOf(LiveDubbingSettings.Default)
     private var modelState by mutableStateOf<DubbingModelState>(DubbingModelState.NotDownloaded)
+    private var isWaitingForWifi by mutableStateOf(false)
     private var status by mutableStateOf<LiveDubbingStatus>(LiveDubbingStatus.Idle)
     private val actions = mutableListOf<String>()
 
@@ -43,10 +45,10 @@ class LiveDubbingGroupTest {
             ProvideCompositionLocalsForPreview {
                 SettingsTab {
                     LiveDubbingGroup(
-                        settings, { settings = it }, modelState, status,
+                        settings, { settings = it }, modelState, isWaitingForWifi, status,
                         modelBytes = 559_000_000,
-                        onDownload = { actions += "download" },
-                        onCancelDownload = { actions += "cancel" },
+                        onRetryDownload = { actions += "retry" },
+                        onUseMeteredNetwork = { actions += "metered" },
                         onDeleteModels = { actions += "delete" },
                     )
                 }
@@ -57,21 +59,46 @@ class LiveDubbingGroupTest {
     private var translationFailed = ""
 
     @Test
-    fun `models must be downloaded before dubbing can be turned on`() = runAniComposeUiTest {
+    fun `one tap requests dubbing and the switch appears when the models are ready`() = runAniComposeUiTest {
         show()
         onNodeWithTag(LiveDubbingGroupTestTags.SWITCH).assertDoesNotExist()
-        onNodeWithTag(LiveDubbingGroupTestTags.DOWNLOAD).performClick()
+        onNodeWithTag(LiveDubbingGroupTestTags.SETUP).performClick()
+        waitForIdle()
+        assertTrue(settings.enabled)
+        onNodeWithTag(LiveDubbingGroupTestTags.SETUP).assertDoesNotExist()
 
         modelState = DubbingModelState.Downloading(100_000_000, 559_000_000)
         waitForIdle()
-        onNodeWithTag(LiveDubbingGroupTestTags.CANCEL).performClick()
-        assertEquals(listOf("download", "cancel"), actions)
+        onNodeWithTag(LiveDubbingGroupTestTags.CANCEL).assertIsDisplayed()
 
         modelState = DubbingModelState.Ready
         waitForIdle()
-        onNodeWithTag(LiveDubbingGroupTestTags.SWITCH).performClick()
+        onNodeWithTag(LiveDubbingGroupTestTags.SWITCH).assertIsDisplayed()
+        onNodeWithTag(LiveDubbingGroupTestTags.CANCEL).assertDoesNotExist()
+    }
+
+    @Test
+    fun `cancelling the download turns dubbing off`() = runAniComposeUiTest {
+        settings = settings.copy(enabled = true)
+        modelState = DubbingModelState.Downloading(100_000_000, 559_000_000)
+        show()
+        onNodeWithTag(LiveDubbingGroupTestTags.CANCEL).performClick()
         waitForIdle()
-        assertTrue(settings.enabled)
+        assertFalse(settings.enabled)
+        onNodeWithTag(LiveDubbingGroupTestTags.SETUP).assertIsDisplayed()
+    }
+
+    @Test
+    fun `offers mobile data while waiting and a retry after failing`() = runAniComposeUiTest {
+        settings = settings.copy(enabled = true)
+        isWaitingForWifi = true
+        show()
+        onNodeWithTag(LiveDubbingGroupTestTags.USE_METERED).performClick()
+        isWaitingForWifi = false
+        modelState = DubbingModelState.Failed
+        waitForIdle()
+        onNodeWithTag(LiveDubbingGroupTestTags.RETRY).performClick()
+        assertEquals(listOf("metered", "retry"), actions)
     }
 
     @Test
