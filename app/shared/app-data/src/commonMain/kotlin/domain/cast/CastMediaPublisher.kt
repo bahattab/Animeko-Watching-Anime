@@ -152,6 +152,21 @@ internal class CastMediaPublisher(
     }
 
     /**
+     * 在回环地址上转发 [data], 供应用内置的 FFmpeg 读取.
+     *
+     * @throws UnsupportedCastMediaException [data] 无法转发
+     */
+    suspend fun publishToFFmpeg(data: MediaData): FFmpegMedia {
+        val media = publishSource(data, HlsProxyEndpoint.Loopback, CastMediaOptions(alwaysRelay = true), 0L)
+        return FFmpegMedia(TranscodeInput(media.uri, isHls = media.mimeType == HLS_MIME_TYPE), media)
+    }
+
+    /**
+     * @param resource 转发服务, 用完后关闭.
+     */
+    class FFmpegMedia(val input: TranscodeInput, val resource: AutoCloseable)
+
+    /**
      * 不转码地提供 [data]: 直连或转发.
      *
      * @param endpoint 转发服务监听的地址与写进媒体地址的主机名.

@@ -88,4 +88,27 @@
     <string name="settings_app_translation_server_description">Leave empty to use Google Translate</string>
     <string name="settings_app_translation_server_key">Server API key</string>
     <string name="settings_app_translation_server_key_description">Only needed if your server requires one</string>
+    <string name="settings_live_dubbing">Live dubbing (trial)</string>
+    <string name="settings_live_dubbing_enable">Dub Japanese speech</string>
+    <string name="settings_live_dubbing_description">Replaces the dialogue with an AI-generated voice while you watch. Speech is recognized and spoken on this device. The recognized text is sent to the translation service. Uses extra data and battery.</string>
+    <string name="settings_live_dubbing_language">Dubbing language</string>
+    <string name="settings_live_dubbing_language_arabic">Arabic</string>
+    <string name="settings_live_dubbing_language_english">English</string>
+    <string name="settings_live_dubbing_voice">Voice</string>
+    <string name="settings_live_dubbing_voice_female">Female</string>
+    <string name="settings_live_dubbing_voice_male">Male</string>
+    <string name="settings_live_dubbing_original_volume">Original volume while dubbing</string>
+    <string name="settings_live_dubbing_download">Download voice models (%1$s)</string>
+    <string name="settings_live_dubbing_download_description">Needed once. Dubbing then needs about 1 GB of free memory. Models: Supertonic 3 (OpenRAIL-M), ReazonSpeech (Apache-2.0), Silero VAD (MIT). Do not use the generated voice to deceive or impersonate others.</string>
+    <string name="settings_live_dubbing_download_failed">Download failed. Tap to continue where it stopped.</string>
+    <string name="settings_live_dubbing_downloading">Downloading voice models</string>
+    <string name="settings_live_dubbing_cancel_download">Stop download</string>
+    <string name="settings_live_dubbing_delete">Delete voice models</string>
+    <string name="settings_live_dubbing_delete_description">Frees the storage they use</string>
+    <string name="settings_live_dubbing_status_preparing">Preparing the dubbing…</string>
+    <string name="settings_live_dubbing_status_active">Dubbing now with an AI-generated voice</string>
+    <string name="settings_live_dubbing_status_too_slow">This device is too slow to dub every sentence in time</string>
+    <string name="settings_live_dubbing_status_media_failed">Dubbing cannot read the audio of this source. Try another source.</string>
+    <string name="settings_live_dubbing_status_translation_failed">The translation service is not responding. Trying again soon.</string>
+    <string name="settings_live_dubbing_status_engine_failed">The voice models could not run. This device may not have enough memory.</string>
 </resources>

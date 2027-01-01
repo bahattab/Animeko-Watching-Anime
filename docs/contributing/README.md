@@ -38,6 +38,7 @@
 - [播放器键盘与焦点](code/player-keyboard.md)
 - [播放器截图](code/player-screenshot.md)
 - [投屏](code/cast.md)
+- [即时配音](code/live-dubbing.md)
     - [互通测试](code/cast-interop-testing.md)
 - [Media Framework](code/media-framework.md)
     - [MediaSource](code/media/media-source.md)

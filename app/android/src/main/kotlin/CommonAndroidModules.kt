@@ -11,13 +11,26 @@ package me.him188.ani.android
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.runBlocking
 import me.him188.ani.app.data.repository.user.SettingsRepository
+import me.him188.ani.app.domain.dubbing.AudioTrackDubbingOutput
+import me.him188.ani.app.domain.dubbing.DubbingModelManager
+import me.him188.ani.app.domain.dubbing.LiveDubbingService
+import me.him188.ani.app.domain.dubbing.OnnxDubbingEngine
+import me.him188.ani.app.domain.foundation.HttpClientProvider
+import me.him188.ani.app.domain.foundation.ScopedHttpClientUserAgent
+import me.him188.ani.app.domain.foundation.get
 import me.him188.ani.app.domain.media.hls.HlsPlaybackPreparer
 import me.him188.ani.app.domain.media.hls.PlatformHlsPlaybackPreparer
+import me.him188.ani.app.domain.translation.createTranslationBackend
 import me.him188.ani.app.platform.AndroidPermissionManager
 import me.him188.ani.app.platform.PermissionManager
 import me.him188.ani.app.videoplayer.media.LibassExoPlayerMediampPlayerFactory
+import me.him188.ani.app.videoplayer.media.setExoPlayerVolume
+import me.him188.ani.utils.io.inSystem
+import me.him188.ani.utils.io.toKtPath
+import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 import org.openani.mediamp.MediampPlayerFactory
 import org.openani.mediamp.MediampPlayerFactoryLoader
@@ -51,5 +64,21 @@ fun getCommonAndroidModules(coroutineScope: CoroutineScope) = module {
         )
         MediampPlayerSurfaceProviderLoader.register(ExoPlayerMediampPlayerSurfaceProvider())
         MediampPlayerFactoryLoader.first()
+    }
+    single<LiveDubbingService> {
+        val httpClientProvider = get<HttpClientProvider>()
+        val client = httpClientProvider.get(ScopedHttpClientUserAgent.ANI)
+        val modelDirectory = androidContext().filesDir.resolve("dubbing-models")
+        LiveDubbingService(
+            models = DubbingModelManager(modelDirectory.toKtPath().inSystem, client, coroutineScope),
+            createEngine = { OnnxDubbingEngine.load(modelDirectory) },
+            createOutput = { AudioTrackDubbingOutput() },
+            volumeController = { player, volume -> player.setExoPlayerVolume(volume) },
+            translationBackend = get<SettingsRepository>().uiSettings.flow.map {
+                createTranslationBackend(it.translation, client)
+            },
+            httpClientProvider = httpClientProvider,
+            hlsPlaybackPreparer = get(),
+        )
     }
 }

@@ -88,4 +88,27 @@
     <string name="settings_app_translation_server_description">اتركه فارغًا لاستخدام ترجمة Google</string>
     <string name="settings_app_translation_server_key">مفتاح API للخادم</string>
     <string name="settings_app_translation_server_key_description">مطلوب فقط إذا كان خادمك يشترطه</string>
+    <string name="settings_live_dubbing">الدبلجة الفورية (نسخة تجريبية)</string>
+    <string name="settings_live_dubbing_enable">دبلجة الكلام الياباني</string>
+    <string name="settings_live_dubbing_description">تستبدل الحوار أثناء المشاهدة بصوت مولَّد بالذكاء الاصطناعي. التعرف على الكلام ونطقه يتمان على هذا الجهاز، ويُرسَل النص المتعرَّف عليه إلى خدمة الترجمة. تستهلك بيانات وبطارية إضافية.</string>
+    <string name="settings_live_dubbing_language">لغة الدبلجة</string>
+    <string name="settings_live_dubbing_language_arabic">العربية</string>
+    <string name="settings_live_dubbing_language_english">الإنجليزية</string>
+    <string name="settings_live_dubbing_voice">الصوت</string>
+    <string name="settings_live_dubbing_voice_female">أنثوي</string>
+    <string name="settings_live_dubbing_voice_male">ذكوري</string>
+    <string name="settings_live_dubbing_original_volume">مستوى الصوت الأصلي أثناء الدبلجة</string>
+    <string name="settings_live_dubbing_download">تنزيل نماذج الصوت (%1$s)</string>
+    <string name="settings_live_dubbing_download_description">مرة واحدة فقط. تحتاج الدبلجة بعدها إلى نحو 1 غ.ب من الذاكرة الحرة. النماذج: Supertonic 3 ‏(OpenRAIL-M) وReazonSpeech ‏(Apache-2.0) وSilero VAD ‏(MIT). لا تستخدم الصوت المولَّد لخداع الآخرين أو انتحال شخصياتهم.</string>
+    <string name="settings_live_dubbing_download_failed">فشل التنزيل. اضغط للمتابعة من حيث توقف.</string>
+    <string name="settings_live_dubbing_downloading">جارٍ تنزيل نماذج الصوت</string>
+    <string name="settings_live_dubbing_cancel_download">إيقاف التنزيل</string>
+    <string name="settings_live_dubbing_delete">حذف نماذج الصوت</string>
+    <string name="settings_live_dubbing_delete_description">يحرّر المساحة التي تشغلها</string>
+    <string name="settings_live_dubbing_status_preparing">جارٍ تجهيز الدبلجة…</string>
+    <string name="settings_live_dubbing_status_active">الدبلجة تعمل الآن بصوت مولَّد بالذكاء الاصطناعي</string>
+    <string name="settings_live_dubbing_status_too_slow">هذا الجهاز أبطأ من أن يدبلج كل الجمل في وقتها</string>
+    <string name="settings_live_dubbing_status_media_failed">تعذّرت قراءة صوت هذا المصدر. جرّب مصدرًا آخر.</string>
+    <string name="settings_live_dubbing_status_translation_failed">خدمة الترجمة لا تستجيب. ستُعاد المحاولة قريبًا.</string>
+    <string name="settings_live_dubbing_status_engine_failed">تعذّر تشغيل نماذج الصوت. قد لا تكفي ذاكرة هذا الجهاز.</string>
 </resources>

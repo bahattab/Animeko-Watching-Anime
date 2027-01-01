@@ -269,6 +269,10 @@ data class VideoScaffoldConfig @SerializationOnly constructor(
      * @since 6.6
      */
     val videoEnhancementDefaultTierName: String? = null,
+    /**
+     * 即时配音.
+     */
+    val liveDubbing: LiveDubbingSettings = LiveDubbingSettings.Default,
     // WARNING: if you add new property here, review Companion properties.
     @Suppress("PropertyName") @Transient val _placeholder: Int = 0,
 ) {
