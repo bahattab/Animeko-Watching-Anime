@@ -21,8 +21,6 @@ import kotlinx.serialization.json.long
 import me.him188.ani.app.data.models.comment.CommentReportReason
 import me.him188.ani.app.data.models.comment.CommentReportTargetType
 import me.him188.ani.app.data.models.notification.AccountSecurityEvent
-import me.him188.ani.app.data.models.notification.Announcement
-import me.him188.ani.app.data.models.notification.AnnouncementTag
 import me.him188.ani.app.data.models.notification.AppNotification
 import me.him188.ani.app.data.models.notification.AppNotificationContent
 import me.him188.ani.app.data.models.notification.CommentReplier
@@ -372,7 +370,7 @@ class AniNotificationServiceTest {
     }
 
     @Test
-    fun `unread summary maps counts per category and the latest announcement`() = runTest {
+    fun `unread summary maps counts per category and drops announcements`() = runTest {
         val server = NotificationTestServer {
             respondJson(
                 """
@@ -387,20 +385,8 @@ class AniNotificationServiceTest {
         val summary = server.notificationService.getUnreadSummary(NotificationGroup.TABS, noExclusions)
 
         assertEquals(mapOf(NotificationGroup.INTERACTION to 2, NotificationGroup.NOTICE to 3), summary.unreadCounts)
-        assertEquals(1, summary.unreadAnnouncementCount)
-        assertEquals(
-            Announcement(
-                id = "a1",
-                tag = AnnouncementTag.UNKNOWN,
-                rawTag = "festival",
-                title = "标题",
-                body = "正文",
-                pinned = true,
-                publishedAtMillis = 5,
-                read = false,
-            ),
-            summary.latestAnnouncement,
-        )
+        assertEquals(0, summary.unreadAnnouncementCount)
+        assertNull(summary.latestAnnouncement)
         val request = server.requests.single()
         assertEquals("/v2/notifications/unread-summary", request.url.encodedPath)
         assertEquals(listOf("interaction,notice"), request.url.parameters.getAll("categories"))
@@ -438,7 +424,7 @@ class AniNotificationServiceTest {
         val summary = server.notificationService.getUnreadSummary(emptyList(), noExclusions)
 
         assertEquals(emptyMap(), summary.unreadCounts)
-        assertEquals(2, summary.unreadAnnouncementCount)
+        assertEquals(0, summary.unreadAnnouncementCount)
         assertFalse("categories" in server.requests.single().url.parameters)
     }
 

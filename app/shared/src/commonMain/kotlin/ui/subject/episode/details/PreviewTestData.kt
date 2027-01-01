@@ -67,11 +67,10 @@ internal val PreviewSubjectRecommendations = buildList {
     repeat(10) {
         add(
             SubjectRecommendation(
-                subjectId = it.toLong(),
+                subjectId = it,
                 name = "Subject Recommendation $it",
                 nameCn = "推荐条目中文名称 $it",
                 imageUrl = "",
-                uri = null,
                 desc1 = "2021 年 10 月",
                 desc2 = "2 万收藏 · 8.0 分",
             ),

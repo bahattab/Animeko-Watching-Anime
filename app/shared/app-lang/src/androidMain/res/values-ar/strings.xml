@@ -909,7 +909,7 @@
     <string name="video_player_danmaku_placeholder_10">الأرواح المثيرة للاهتمام واحدة في المليون</string>
     <string name="video_player_danmaku_placeholder_11">قل شيئًا</string>
     <string name="video_player_danmaku_placeholder_12">نجمع دائمًا عبارات طريفة للتعليقات المتحركة</string>
-    <string name="video_player_danmaku_placeholder_13">مساحة إعلانية للإيجار</string>
+    <string name="video_player_danmaku_placeholder_13">ما رأيك في هذا المشهد؟</string>
     <string name="video_player_danmaku_placeholder_14">🤔</string>
     <string name="video_player_danmaku_placeholder_15">حيث تبدأ الأحلام</string>
     <string name="video_player_danmaku_placeholder_16">الأفكار تتشكل</string>
@@ -1176,7 +1176,7 @@
     <string name="settings_account_profile_account_deleted">تم حذف الحساب</string>
     <string name="settings_account_github_title">حساب GitHub</string>
     <string name="settings_account_github_bound">حساب GitHub المرتبط</string>
-    <string name="settings_account_developer_benefit">يحصل المطورون المعتمدون على مزايا مثل إزالة الإعلانات</string>
+    <string name="settings_account_developer_benefit">يحصل المطورون المعتمدون على مزايا إضافية</string>
     <string name="settings_account_developer_badge_certified">معتمد</string>
     <string name="settings_account_developer_badge_pending">قيد المراجعة</string>
     <string name="settings_account_developer_group">اعتماد المطورين</string>

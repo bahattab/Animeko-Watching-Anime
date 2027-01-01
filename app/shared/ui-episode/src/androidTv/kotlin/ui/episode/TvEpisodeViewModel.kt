@@ -81,7 +81,6 @@ import me.him188.ani.tv.ui.episode.danmaku.TvDanmakuProperty
 import me.him188.ani.tv.ui.episode.danmaku.adjustForTv
 import me.him188.ani.tv.ui.episode.playback.TvPlaybackInteractionState
 import me.him188.ani.tv.ui.episode.playback.TvSkipPrompt
-import me.him188.ani.tv.ui.episode.recommendation.tvNavigationSubjectId
 import me.him188.ani.tv.ui.episode.source.TvSourceSelectionState
 import me.him188.ani.tv.ui.episode.source.tvSourceGroups
 import me.him188.ani.tv.ui.foundation.TvNavigationEvent
@@ -548,27 +547,25 @@ class TvEpisodeViewModel(
             is TvEpisodeIntent.RetryPlayback -> retryPlayback(intent.requestId)
             is TvEpisodeIntent.OpenRecommendation -> {
                 val recommendation = intent.recommendation
-                val targetSubjectId = recommendation.tvNavigationSubjectId
-                if (targetSubjectId != null) {
-                    Analytics.recordEvent(SubjectRecommendationClick) {
-                        put("subject_id", targetSubjectId)
-                    }
-                    Analytics.recordEvent(SubjectEnter) {
-                        put("source", "episode_recommendation")
-                        put("subject_id", targetSubjectId)
-                    }
-                    navigation.emit(
-                        TvNavigationEvent.Subject(
-                            targetSubjectId,
-                            SubjectDetailPlaceholder(
-                                id = targetSubjectId,
-                                name = recommendation.name,
-                                nameCN = recommendation.nameCn.orEmpty(),
-                                coverUrl = recommendation.imageUrl,
-                            ),
-                        ),
-                    )
+                val targetSubjectId = recommendation.subjectId
+                Analytics.recordEvent(SubjectRecommendationClick) {
+                    put("subject_id", targetSubjectId)
                 }
+                Analytics.recordEvent(SubjectEnter) {
+                    put("source", "episode_recommendation")
+                    put("subject_id", targetSubjectId)
+                }
+                navigation.emit(
+                    TvNavigationEvent.Subject(
+                        targetSubjectId,
+                        SubjectDetailPlaceholder(
+                            id = targetSubjectId,
+                            name = recommendation.name,
+                            nameCN = recommendation.nameCn.orEmpty(),
+                            coverUrl = recommendation.imageUrl,
+                        ),
+                    ),
+                )
             }
         }
         return true

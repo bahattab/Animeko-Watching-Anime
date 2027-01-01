@@ -51,9 +51,10 @@ with [Bangumi][Bangumi], combines many video sources, and supports downloads and
 > By default, this text is sent to Google Translate's public web endpoint, which has no availability guarantee.
 > In settings you can use your own LibreTranslate server instead, or turn translation off.
 
-### No adult content
+### No adult content, no advertisements
 
 - Adult titles are hidden on every platform, including Android TV. They cannot be opened or played, and there is no setting to turn them on.
+- The advertisements and announcements that the upstream server sends are never shown.
 
 ### Browse titles and community ratings from [Bangumi][Bangumi]
 

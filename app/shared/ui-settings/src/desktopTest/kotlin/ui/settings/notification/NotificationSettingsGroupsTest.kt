@@ -98,20 +98,17 @@ class NotificationSettingsGroupsTest {
     }
 
     @Test
-    fun `dividers separate the interaction system and announcement groups`() = runAniComposeUiTest {
+    fun `a divider separates the interaction and system groups`() = runAniComposeUiTest {
         showGroups(NotificationSettings.Default)
         val commentReply = onNodeWithTag(NotificationSettingsTestTags.COMMENT_REPLY).fetchSemanticsNode().boundsInRoot
         val reportResult = onNodeWithTag(NotificationSettingsTestTags.REPORT_RESULT).fetchSemanticsNode().boundsInRoot
         val accountSecurity = onNodeWithTag(NotificationSettingsTestTags.ACCOUNT_SECURITY).fetchSemanticsNode().boundsInRoot
-        val announcement = onNodeWithTag(NotificationSettingsTestTags.ANNOUNCEMENT).fetchSemanticsNode().boundsInRoot
         val dividers = onAllNodesWithTag(NotificationSettingsTestTags.GROUP_DIVIDER).fetchSemanticsNodes()
             .map { it.boundsInRoot }
             .sortedBy { it.top }
-        assertEquals(2, dividers.size)
-        assertTrue(dividers[0].top >= commentReply.bottom, "first divider should be below the interaction group")
-        assertTrue(dividers[0].bottom <= reportResult.top, "first divider should be above the system group")
-        assertTrue(dividers[1].top >= accountSecurity.bottom, "second divider should be below the system group")
-        assertTrue(dividers[1].bottom <= announcement.top, "second divider should be above the announcement group")
+        assertEquals(1, dividers.size)
+        assertTrue(dividers[0].top >= commentReply.bottom, "divider should be below the interaction group")
+        assertTrue(dividers[0].bottom <= reportResult.top, "divider should be above the system group")
         // 通栏
         for (divider in dividers) {
             assertEquals(accountSecurity.left, divider.left, 1f)

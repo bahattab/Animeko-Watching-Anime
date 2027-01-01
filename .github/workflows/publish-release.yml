@@ -137,6 +137,7 @@ jobs:
           - English is the default language.
           - Online content is translated automatically into the interface language.
           - Adult content is always hidden.
+          - No advertisements: the ad cards among the related shows and the announcements of the upstream server are never shown.
           - "Auto download" on a show's page subscribes to it on your own Auto-Bangumi 4 server.
           - Android phones, Windows x64 and Linux: live dubbing into Arabic or English with an AI-generated voice (trial). One tap on the dubbing button in the player, or in Settings → Player, downloads the voice models over Wi-Fi (about 560 MB) and turns it on.
           - The app does not update itself. New versions are published on the releases page.
@@ -158,6 +159,7 @@ jobs:
           - الإنجليزية هي اللغة الافتراضية.
           - يُترجم محتوى الإنترنت آليًا إلى لغة الواجهة.
           - محتوى البالغين مخفي دائمًا.
+          - لا إعلانات: لا تظهر البطاقات الإعلانية بين الأعمال المقترحة ولا إعلانات خادم المشروع الأصلي.
           - زر «تنزيل تلقائي» في صفحة العمل يضيفه إلى خادم Auto-Bangumi 4 الخاص بك.
           - هواتف Android وWindows x64 وLinux: دبلجة فورية إلى العربية أو الإنجليزية بصوت مولَّد بالذكاء الاصطناعي (نسخة تجريبية). ضغطة واحدة على زر الدبلجة في المشغّل، أو في الإعدادات ← المشغّل، تنزّل نماذج الصوت عبر Wi-Fi (نحو 560 م.ب) ثم تفعّلها.
           - لا يحدّث البرنامج نفسه. تُنشر الإصدارات الجديدة في صفحة الإصدارات.
