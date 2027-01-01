@@ -1686,6 +1686,45 @@ jobs:
         archive: 'false'
       if: '${{ steps.step-41.outcome == ''failure'' }}'
     - id: 'step-43'
+      name: 'Prepare ani-android-tv-universal-debug.apk'
+      shell: 'bash'
+      run: |-
+        mkdir -p file-artifacts
+        rm -f "file-artifacts/ani-android-tv-universal-debug.apk"
+        if ls app/android/build/outputs/apk/tv/debug/android-tv-universal-debug.apk > /dev/null 2>&1; then cp app/android/build/outputs/apk/tv/debug/android-tv-universal-debug.apk "file-artifacts/ani-android-tv-universal-debug.apk"; fi
+    - id: 'step-44'
+      name: 'Upload ani-android-tv-universal-debug.apk (Attempt #1)'
+      continue-on-error: true
+      uses: 'actions/upload-artifact@v7'
+      with:
+        name: 'ani-android-tv-universal-debug.apk'
+        path: 'file-artifacts/ani-android-tv-universal-debug.apk'
+        if-no-files-found: 'warn'
+        overwrite: 'true'
+        archive: 'false'
+    - id: 'step-45'
+      name: 'Upload ani-android-tv-universal-debug.apk (Attempt #2)'
+      continue-on-error: true
+      uses: 'actions/upload-artifact@v7'
+      with:
+        name: 'ani-android-tv-universal-debug.apk'
+        path: 'file-artifacts/ani-android-tv-universal-debug.apk'
+        if-no-files-found: 'warn'
+        overwrite: 'true'
+        archive: 'false'
+      if: '${{ steps.step-44.outcome == ''failure'' }}'
+    - id: 'step-46'
+      name: 'Upload ani-android-tv-universal-debug.apk (Attempt #3)'
+      continue-on-error: false
+      uses: 'actions/upload-artifact@v7'
+      with:
+        name: 'ani-android-tv-universal-debug.apk'
+        path: 'file-artifacts/ani-android-tv-universal-debug.apk'
+        if-no-files-found: 'warn'
+        overwrite: 'true'
+        archive: 'false'
+      if: '${{ steps.step-45.outcome == ''failure'' }}'
+    - id: 'step-47'
       name: 'Build Android Release APKs (Attempt #1)'
       env:
         signing_release_storeFileFromRoot: '${{ steps.step-17.outputs.filePath }}'
@@ -1696,7 +1735,7 @@ jobs:
       timeout-minutes: 180
       run: './gradlew assembleDefaultRelease assembleTvRelease "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
       if: '${{ (github.repository == ''open-ani/animeko'') && ((!(github.event_name == ''pull_request'')) || (github.event.pull_request.head.repo.full_name == github.repository)) }}'
-    - id: 'step-44'
+    - id: 'step-48'
       name: 'Build Android Release APKs (Attempt #2)'
       env:
         signing_release_storeFileFromRoot: '${{ steps.step-17.outputs.filePath }}'
@@ -1706,15 +1745,15 @@ jobs:
       continue-on-error: false
       timeout-minutes: 180
       run: './gradlew assembleDefaultRelease assembleTvRelease "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-      if: '${{ steps.step-43.outcome == ''failure'' }}'
-    - id: 'step-45'
+      if: '${{ steps.step-47.outcome == ''failure'' }}'
+    - id: 'step-49'
       name: 'Prepare ani-android-arm64-v8a-release.apk'
       shell: 'bash'
       run: |-
         mkdir -p file-artifacts
         rm -f "file-artifacts/ani-android-arm64-v8a-release.apk"
         if ls app/android/build/outputs/apk/default/release/android-default-arm64-v8a-release.apk > /dev/null 2>&1; then cp app/android/build/outputs/apk/default/release/android-default-arm64-v8a-release.apk "file-artifacts/ani-android-arm64-v8a-release.apk"; fi
-    - id: 'step-46'
+    - id: 'step-50'
       name: 'Upload ani-android-arm64-v8a-release.apk (Attempt #1)'
       continue-on-error: true
       uses: 'actions/upload-artifact@v7'
@@ -1724,7 +1763,7 @@ jobs:
         if-no-files-found: 'warn'
         overwrite: 'true'
         archive: 'false'
-    - id: 'step-47'
+    - id: 'step-51'
       name: 'Upload ani-android-arm64-v8a-release.apk (Attempt #2)'
       continue-on-error: true
       uses: 'actions/upload-artifact@v7'
@@ -1734,8 +1773,8 @@ jobs:
         if-no-files-found: 'warn'
         overwrite: 'true'
         archive: 'false'
-      if: '${{ steps.step-46.outcome == ''failure'' }}'
-    - id: 'step-48'
+      if: '${{ steps.step-50.outcome == ''failure'' }}'
+    - id: 'step-52'
       name: 'Upload ani-android-arm64-v8a-release.apk (Attempt #3)'
       continue-on-error: false
       uses: 'actions/upload-artifact@v7'
@@ -1745,15 +1784,15 @@ jobs:
         if-no-files-found: 'warn'
         overwrite: 'true'
         archive: 'false'
-      if: '${{ steps.step-47.outcome == ''failure'' }}'
-    - id: 'step-49'
+      if: '${{ steps.step-51.outcome == ''failure'' }}'
+    - id: 'step-53'
       name: 'Prepare ani-android-tv-arm64-v8a-release.apk'
       shell: 'bash'
       run: |-
         mkdir -p file-artifacts
         rm -f "file-artifacts/ani-android-tv-arm64-v8a-release.apk"
         if ls app/android/build/outputs/apk/tv/release/android-tv-arm64-v8a-release.apk > /dev/null 2>&1; then cp app/android/build/outputs/apk/tv/release/android-tv-arm64-v8a-release.apk "file-artifacts/ani-android-tv-arm64-v8a-release.apk"; fi
-    - id: 'step-50'
+    - id: 'step-54'
       name: 'Upload ani-android-tv-arm64-v8a-release.apk (Attempt #1)'
       continue-on-error: true
       uses: 'actions/upload-artifact@v7'
@@ -1763,7 +1802,7 @@ jobs:
         if-no-files-found: 'warn'
         overwrite: 'true'
         archive: 'false'
-    - id: 'step-51'
+    - id: 'step-55'
       name: 'Upload ani-android-tv-arm64-v8a-release.apk (Attempt #2)'
       continue-on-error: true
       uses: 'actions/upload-artifact@v7'
@@ -1773,8 +1812,8 @@ jobs:
         if-no-files-found: 'warn'
         overwrite: 'true'
         archive: 'false'
-      if: '${{ steps.step-50.outcome == ''failure'' }}'
-    - id: 'step-52'
+      if: '${{ steps.step-54.outcome == ''failure'' }}'
+    - id: 'step-56'
       name: 'Upload ani-android-tv-arm64-v8a-release.apk (Attempt #3)'
       continue-on-error: false
       uses: 'actions/upload-artifact@v7'
@@ -1784,15 +1823,15 @@ jobs:
         if-no-files-found: 'warn'
         overwrite: 'true'
         archive: 'false'
-      if: '${{ steps.step-51.outcome == ''failure'' }}'
-    - id: 'step-53'
+      if: '${{ steps.step-55.outcome == ''failure'' }}'
+    - id: 'step-57'
       name: 'Prepare ani-android-x86_64-release.apk'
       shell: 'bash'
       run: |-
         mkdir -p file-artifacts
         rm -f "file-artifacts/ani-android-x86_64-release.apk"
         if ls app/android/build/outputs/apk/default/release/android-default-x86_64-release.apk > /dev/null 2>&1; then cp app/android/build/outputs/apk/default/release/android-default-x86_64-release.apk "file-artifacts/ani-android-x86_64-release.apk"; fi
-    - id: 'step-54'
+    - id: 'step-58'
       name: 'Upload ani-android-x86_64-release.apk (Attempt #1)'
       continue-on-error: true
       uses: 'actions/upload-artifact@v7'
@@ -1802,7 +1841,7 @@ jobs:
         if-no-files-found: 'warn'
         overwrite: 'true'
         archive: 'false'
-    - id: 'step-55'
+    - id: 'step-59'
       name: 'Upload ani-android-x86_64-release.apk (Attempt #2)'
       continue-on-error: true
       uses: 'actions/upload-artifact@v7'
@@ -1812,8 +1851,8 @@ jobs:
         if-no-files-found: 'warn'
         overwrite: 'true'
         archive: 'false'
-      if: '${{ steps.step-54.outcome == ''failure'' }}'
-    - id: 'step-56'
+      if: '${{ steps.step-58.outcome == ''failure'' }}'
+    - id: 'step-60'
       name: 'Upload ani-android-x86_64-release.apk (Attempt #3)'
       continue-on-error: false
       uses: 'actions/upload-artifact@v7'
@@ -1823,15 +1862,15 @@ jobs:
         if-no-files-found: 'warn'
         overwrite: 'true'
         archive: 'false'
-      if: '${{ steps.step-55.outcome == ''failure'' }}'
-    - id: 'step-57'
+      if: '${{ steps.step-59.outcome == ''failure'' }}'
+    - id: 'step-61'
       name: 'Prepare ani-android-tv-x86_64-release.apk'
       shell: 'bash'
       run: |-
         mkdir -p file-artifacts
         rm -f "file-artifacts/ani-android-tv-x86_64-release.apk"
         if ls app/android/build/outputs/apk/tv/release/android-tv-x86_64-release.apk > /dev/null 2>&1; then cp app/android/build/outputs/apk/tv/release/android-tv-x86_64-release.apk "file-artifacts/ani-android-tv-x86_64-release.apk"; fi
-    - id: 'step-58'
+    - id: 'step-62'
       name: 'Upload ani-android-tv-x86_64-release.apk (Attempt #1)'
       continue-on-error: true
       uses: 'actions/upload-artifact@v7'
@@ -1841,7 +1880,7 @@ jobs:
         if-no-files-found: 'warn'
         overwrite: 'true'
         archive: 'false'
-    - id: 'step-59'
+    - id: 'step-63'
       name: 'Upload ani-android-tv-x86_64-release.apk (Attempt #2)'
       continue-on-error: true
       uses: 'actions/upload-artifact@v7'
@@ -1851,8 +1890,8 @@ jobs:
         if-no-files-found: 'warn'
         overwrite: 'true'
         archive: 'false'
-      if: '${{ steps.step-58.outcome == ''failure'' }}'
-    - id: 'step-60'
+      if: '${{ steps.step-62.outcome == ''failure'' }}'
+    - id: 'step-64'
       name: 'Upload ani-android-tv-x86_64-release.apk (Attempt #3)'
       continue-on-error: false
       uses: 'actions/upload-artifact@v7'
@@ -1862,15 +1901,15 @@ jobs:
         if-no-files-found: 'warn'
         overwrite: 'true'
         archive: 'false'
-      if: '${{ steps.step-59.outcome == ''failure'' }}'
-    - id: 'step-61'
+      if: '${{ steps.step-63.outcome == ''failure'' }}'
+    - id: 'step-65'
       name: 'Prepare ani-android-armeabi-v7a-release.apk'
       shell: 'bash'
       run: |-
         mkdir -p file-artifacts
         rm -f "file-artifacts/ani-android-armeabi-v7a-release.apk"
         if ls app/android/build/outputs/apk/default/release/android-default-armeabi-v7a-release.apk > /dev/null 2>&1; then cp app/android/build/outputs/apk/default/release/android-default-armeabi-v7a-release.apk "file-artifacts/ani-android-armeabi-v7a-release.apk"; fi
-    - id: 'step-62'
+    - id: 'step-66'
       name: 'Upload ani-android-armeabi-v7a-release.apk (Attempt #1)'
       continue-on-error: true
       uses: 'actions/upload-artifact@v7'
@@ -1880,7 +1919,7 @@ jobs:
         if-no-files-found: 'warn'
         overwrite: 'true'
         archive: 'false'
-    - id: 'step-63'
+    - id: 'step-67'
       name: 'Upload ani-android-armeabi-v7a-release.apk (Attempt #2)'
       continue-on-error: true
       uses: 'actions/upload-artifact@v7'
@@ -1890,8 +1929,8 @@ jobs:
         if-no-files-found: 'warn'
         overwrite: 'true'
         archive: 'false'
-      if: '${{ steps.step-62.outcome == ''failure'' }}'
-    - id: 'step-64'
+      if: '${{ steps.step-66.outcome == ''failure'' }}'
+    - id: 'step-68'
       name: 'Upload ani-android-armeabi-v7a-release.apk (Attempt #3)'
       continue-on-error: false
       uses: 'actions/upload-artifact@v7'
@@ -1901,15 +1940,15 @@ jobs:
         if-no-files-found: 'warn'
         overwrite: 'true'
         archive: 'false'
-      if: '${{ steps.step-63.outcome == ''failure'' }}'
-    - id: 'step-65'
+      if: '${{ steps.step-67.outcome == ''failure'' }}'
+    - id: 'step-69'
       name: 'Prepare ani-android-tv-armeabi-v7a-release.apk'
       shell: 'bash'
       run: |-
         mkdir -p file-artifacts
         rm -f "file-artifacts/ani-android-tv-armeabi-v7a-release.apk"
         if ls app/android/build/outputs/apk/tv/release/android-tv-armeabi-v7a-release.apk > /dev/null 2>&1; then cp app/android/build/outputs/apk/tv/release/android-tv-armeabi-v7a-release.apk "file-artifacts/ani-android-tv-armeabi-v7a-release.apk"; fi
-    - id: 'step-66'
+    - id: 'step-70'
       name: 'Upload ani-android-tv-armeabi-v7a-release.apk (Attempt #1)'
       continue-on-error: true
       uses: 'actions/upload-artifact@v7'
@@ -1919,7 +1958,7 @@ jobs:
         if-no-files-found: 'warn'
         overwrite: 'true'
         archive: 'false'
-    - id: 'step-67'
+    - id: 'step-71'
       name: 'Upload ani-android-tv-armeabi-v7a-release.apk (Attempt #2)'
       continue-on-error: true
       uses: 'actions/upload-artifact@v7'
@@ -1929,8 +1968,8 @@ jobs:
         if-no-files-found: 'warn'
         overwrite: 'true'
         archive: 'false'
-      if: '${{ steps.step-66.outcome == ''failure'' }}'
-    - id: 'step-68'
+      if: '${{ steps.step-70.outcome == ''failure'' }}'
+    - id: 'step-72'
       name: 'Upload ani-android-tv-armeabi-v7a-release.apk (Attempt #3)'
       continue-on-error: false
       uses: 'actions/upload-artifact@v7'
@@ -1940,15 +1979,15 @@ jobs:
         if-no-files-found: 'warn'
         overwrite: 'true'
         archive: 'false'
-      if: '${{ steps.step-67.outcome == ''failure'' }}'
-    - id: 'step-69'
+      if: '${{ steps.step-71.outcome == ''failure'' }}'
+    - id: 'step-73'
       name: 'Prepare ani-android-universal-release.apk'
       shell: 'bash'
       run: |-
         mkdir -p file-artifacts
         rm -f "file-artifacts/ani-android-universal-release.apk"
         if ls app/android/build/outputs/apk/default/release/android-default-universal-release.apk > /dev/null 2>&1; then cp app/android/build/outputs/apk/default/release/android-default-universal-release.apk "file-artifacts/ani-android-universal-release.apk"; fi
-    - id: 'step-70'
+    - id: 'step-74'
       name: 'Upload ani-android-universal-release.apk (Attempt #1)'
       continue-on-error: true
       uses: 'actions/upload-artifact@v7'
@@ -1958,7 +1997,7 @@ jobs:
         if-no-files-found: 'warn'
         overwrite: 'true'
         archive: 'false'
-    - id: 'step-71'
+    - id: 'step-75'
       name: 'Upload ani-android-universal-release.apk (Attempt #2)'
       continue-on-error: true
       uses: 'actions/upload-artifact@v7'
@@ -1968,8 +2007,8 @@ jobs:
         if-no-files-found: 'warn'
         overwrite: 'true'
         archive: 'false'
-      if: '${{ steps.step-70.outcome == ''failure'' }}'
-    - id: 'step-72'
+      if: '${{ steps.step-74.outcome == ''failure'' }}'
+    - id: 'step-76'
       name: 'Upload ani-android-universal-release.apk (Attempt #3)'
       continue-on-error: false
       uses: 'actions/upload-artifact@v7'
@@ -1979,15 +2018,15 @@ jobs:
         if-no-files-found: 'warn'
         overwrite: 'true'
         archive: 'false'
-      if: '${{ steps.step-71.outcome == ''failure'' }}'
-    - id: 'step-73'
+      if: '${{ steps.step-75.outcome == ''failure'' }}'
+    - id: 'step-77'
       name: 'Prepare ani-android-tv-universal-release.apk'
       shell: 'bash'
       run: |-
         mkdir -p file-artifacts
         rm -f "file-artifacts/ani-android-tv-universal-release.apk"
         if ls app/android/build/outputs/apk/tv/release/android-tv-universal-release.apk > /dev/null 2>&1; then cp app/android/build/outputs/apk/tv/release/android-tv-universal-release.apk "file-artifacts/ani-android-tv-universal-release.apk"; fi
-    - id: 'step-74'
+    - id: 'step-78'
       name: 'Upload ani-android-tv-universal-release.apk (Attempt #1)'
       continue-on-error: true
       uses: 'actions/upload-artifact@v7'
@@ -1997,7 +2036,7 @@ jobs:
         if-no-files-found: 'warn'
         overwrite: 'true'
         archive: 'false'
-    - id: 'step-75'
+    - id: 'step-79'
       name: 'Upload ani-android-tv-universal-release.apk (Attempt #2)'
       continue-on-error: true
       uses: 'actions/upload-artifact@v7'
@@ -2007,8 +2046,8 @@ jobs:
         if-no-files-found: 'warn'
         overwrite: 'true'
         archive: 'false'
-      if: '${{ steps.step-74.outcome == ''failure'' }}'
-    - id: 'step-76'
+      if: '${{ steps.step-78.outcome == ''failure'' }}'
+    - id: 'step-80'
       name: 'Upload ani-android-tv-universal-release.apk (Attempt #3)'
       continue-on-error: false
       uses: 'actions/upload-artifact@v7'
@@ -2018,8 +2057,8 @@ jobs:
         if-no-files-found: 'warn'
         overwrite: 'true'
         archive: 'false'
-      if: '${{ steps.step-75.outcome == ''failure'' }}'
-    - id: 'step-77'
+      if: '${{ steps.step-79.outcome == ''failure'' }}'
+    - id: 'step-81'
       name: 'Upload Android APK for Release (Attempt #1)'
       env:
         GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
@@ -2042,7 +2081,7 @@ jobs:
       continue-on-error: true
       timeout-minutes: 180
       run: './gradlew :ci-helper:uploadAndroidApk "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-    - id: 'step-78'
+    - id: 'step-82'
       name: 'Upload Android APK for Release (Attempt #2)'
       env:
         GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
@@ -2065,8 +2104,8 @@ jobs:
       continue-on-error: false
       timeout-minutes: 180
       run: './gradlew :ci-helper:uploadAndroidApk "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-      if: '${{ steps.step-77.outcome == ''failure'' }}'
-    - id: 'step-79'
+      if: '${{ steps.step-81.outcome == ''failure'' }}'
+    - id: 'step-83'
       name: 'Upload Android TV APK for Release (Attempt #1)'
       env:
         GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
@@ -2089,7 +2128,7 @@ jobs:
       continue-on-error: true
       timeout-minutes: 180
       run: './gradlew :ci-helper:uploadAndroidTvApk "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-    - id: 'step-80'
+    - id: 'step-84'
       name: 'Upload Android TV APK for Release (Attempt #2)'
       env:
         GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
@@ -2112,78 +2151,19 @@ jobs:
       continue-on-error: false
       timeout-minutes: 180
       run: './gradlew :ci-helper:uploadAndroidTvApk "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-      if: '${{ steps.step-79.outcome == ''failure'' }}'
-    - id: 'step-81'
+      if: '${{ steps.step-83.outcome == ''failure'' }}'
+    - id: 'step-85'
       name: 'Generate QR code for APK (GitHub)'
       uses: 'snow-actions/qrcode@v1.0.0'
       with:
         text: 'https://github.com/open-ani/animeko/releases/download/${{ steps.step-1.outputs.tag }}/ani-${{ steps.step-2.outputs.substring }}-universal.apk'
         path: 'apk-qrcode-github.png'
-    - id: 'step-82'
+    - id: 'step-86'
       name: 'Generate QR code for APK (Cloudflare)'
       uses: 'snow-actions/qrcode@v1.0.0'
       with:
         text: 'https://d.myani.org/${{ steps.step-1.outputs.tag }}/ani-${{ steps.step-2.outputs.substring }}-universal.apk'
         path: 'apk-qrcode-cloudflare.png'
-    - id: 'step-83'
-      name: 'Upload QR code (Attempt #1)'
-      env:
-        GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
-        GITHUB_REPOSITORY: '${{ secrets.GITHUB_REPOSITORY }}'
-        CI_RELEASE_ID: '${{ needs.create-release.outputs.id }}'
-        CI_TAG: '${{ steps.step-1.outputs.tag }}'
-        UPLOAD_TO_S3: 'true'
-        AWS_ACCESS_KEY_ID: '${{ secrets.AWS_ACCESS_KEY_ID }}'
-        AWS_SECRET_ACCESS_KEY: '${{ secrets.AWS_SECRET_ACCESS_KEY }}'
-        AWS_BASEURL: '${{ secrets.AWS_BASEURL }}'
-        AWS_REGION: '${{ secrets.AWS_REGION }}'
-        AWS_BUCKET: '${{ secrets.AWS_BUCKET }}'
-        APPSTORE_API_KEY_ID: '${{ secrets.APPSTORE_API_KEY_ID }}'
-        APPSTORE_API_PRIVATE_KEY: '${{ secrets.APPSTORE_API_PRIVATE_KEY }}'
-        APPSTORE_ISSUER_ID: '${{ secrets.APPSTORE_ISSUER_ID }}'
-        APPLE_DEVELOPER_TEAM_ID: '${{ secrets.APPLE_DEVELOPER_TEAM_ID }}'
-        APPSTORE_PROVISIONING_PROFILE: '${{ secrets.APPSTORE_PROVISIONING_PROFILE }}'
-        APPLE_DISTRIBUTION_PRIVATE_KEY_PFX: '${{ secrets.APPLE_DISTRIBUTION_PRIVATE_KEY_PFX }}'
-        APPLE_DISTRIBUTION_PRIVATE_KEY_PFX_IMPORT_PWD: '${{ secrets.APPLE_DISTRIBUTION_PRIVATE_KEY_PFX_IMPORT_PWD }}'
-      continue-on-error: true
-      timeout-minutes: 180
-      run: './gradlew :ci-helper:uploadAndroidApkQR "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-    - id: 'step-84'
-      name: 'Upload QR code (Attempt #2)'
-      env:
-        GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
-        GITHUB_REPOSITORY: '${{ secrets.GITHUB_REPOSITORY }}'
-        CI_RELEASE_ID: '${{ needs.create-release.outputs.id }}'
-        CI_TAG: '${{ steps.step-1.outputs.tag }}'
-        UPLOAD_TO_S3: 'true'
-        AWS_ACCESS_KEY_ID: '${{ secrets.AWS_ACCESS_KEY_ID }}'
-        AWS_SECRET_ACCESS_KEY: '${{ secrets.AWS_SECRET_ACCESS_KEY }}'
-        AWS_BASEURL: '${{ secrets.AWS_BASEURL }}'
-        AWS_REGION: '${{ secrets.AWS_REGION }}'
-        AWS_BUCKET: '${{ secrets.AWS_BUCKET }}'
-        APPSTORE_API_KEY_ID: '${{ secrets.APPSTORE_API_KEY_ID }}'
-        APPSTORE_API_PRIVATE_KEY: '${{ secrets.APPSTORE_API_PRIVATE_KEY }}'
-        APPSTORE_ISSUER_ID: '${{ secrets.APPSTORE_ISSUER_ID }}'
-        APPLE_DEVELOPER_TEAM_ID: '${{ secrets.APPLE_DEVELOPER_TEAM_ID }}'
-        APPSTORE_PROVISIONING_PROFILE: '${{ secrets.APPSTORE_PROVISIONING_PROFILE }}'
-        APPLE_DISTRIBUTION_PRIVATE_KEY_PFX: '${{ secrets.APPLE_DISTRIBUTION_PRIVATE_KEY_PFX }}'
-        APPLE_DISTRIBUTION_PRIVATE_KEY_PFX_IMPORT_PWD: '${{ secrets.APPLE_DISTRIBUTION_PRIVATE_KEY_PFX_IMPORT_PWD }}'
-      continue-on-error: false
-      timeout-minutes: 180
-      run: './gradlew :ci-helper:uploadAndroidApkQR "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-      if: '${{ steps.step-83.outcome == ''failure'' }}'
-    - id: 'step-85'
-      name: 'Generate QR code for iOS (GitHub)'
-      uses: 'snow-actions/qrcode@v1.0.0'
-      with:
-        text: 'https://github.com/open-ani/animeko/releases/download/${{ steps.step-1.outputs.tag }}/ani-${{ steps.step-2.outputs.substring }}.ipa'
-        path: 'ipa-qrcode-github.png'
-    - id: 'step-86'
-      name: 'Generate QR code for iOS (Cloudflare)'
-      uses: 'snow-actions/qrcode@v1.0.0'
-      with:
-        text: 'https://d.myani.org/${{ steps.step-1.outputs.tag }}/ani-${{ steps.step-2.outputs.substring }}.ipa'
-        path: 'ipa-qrcode-cloudflare.png'
     - id: 'step-87'
       name: 'Upload QR code (Attempt #1)'
       env:
@@ -2206,7 +2186,7 @@ jobs:
         APPLE_DISTRIBUTION_PRIVATE_KEY_PFX_IMPORT_PWD: '${{ secrets.APPLE_DISTRIBUTION_PRIVATE_KEY_PFX_IMPORT_PWD }}'
       continue-on-error: true
       timeout-minutes: 180
-      run: './gradlew :ci-helper:uploadIosIpaQR "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
+      run: './gradlew :ci-helper:uploadAndroidApkQR "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
     - id: 'step-88'
       name: 'Upload QR code (Attempt #2)'
       env:
@@ -2229,35 +2209,94 @@ jobs:
         APPLE_DISTRIBUTION_PRIVATE_KEY_PFX_IMPORT_PWD: '${{ secrets.APPLE_DISTRIBUTION_PRIVATE_KEY_PFX_IMPORT_PWD }}'
       continue-on-error: false
       timeout-minutes: 180
-      run: './gradlew :ci-helper:uploadIosIpaQR "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
+      run: './gradlew :ci-helper:uploadAndroidApkQR "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
       if: '${{ steps.step-87.outcome == ''failure'' }}'
     - id: 'step-89'
+      name: 'Generate QR code for iOS (GitHub)'
+      uses: 'snow-actions/qrcode@v1.0.0'
+      with:
+        text: 'https://github.com/open-ani/animeko/releases/download/${{ steps.step-1.outputs.tag }}/ani-${{ steps.step-2.outputs.substring }}.ipa'
+        path: 'ipa-qrcode-github.png'
+    - id: 'step-90'
+      name: 'Generate QR code for iOS (Cloudflare)'
+      uses: 'snow-actions/qrcode@v1.0.0'
+      with:
+        text: 'https://d.myani.org/${{ steps.step-1.outputs.tag }}/ani-${{ steps.step-2.outputs.substring }}.ipa'
+        path: 'ipa-qrcode-cloudflare.png'
+    - id: 'step-91'
+      name: 'Upload QR code (Attempt #1)'
+      env:
+        GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
+        GITHUB_REPOSITORY: '${{ secrets.GITHUB_REPOSITORY }}'
+        CI_RELEASE_ID: '${{ needs.create-release.outputs.id }}'
+        CI_TAG: '${{ steps.step-1.outputs.tag }}'
+        UPLOAD_TO_S3: 'true'
+        AWS_ACCESS_KEY_ID: '${{ secrets.AWS_ACCESS_KEY_ID }}'
+        AWS_SECRET_ACCESS_KEY: '${{ secrets.AWS_SECRET_ACCESS_KEY }}'
+        AWS_BASEURL: '${{ secrets.AWS_BASEURL }}'
+        AWS_REGION: '${{ secrets.AWS_REGION }}'
+        AWS_BUCKET: '${{ secrets.AWS_BUCKET }}'
+        APPSTORE_API_KEY_ID: '${{ secrets.APPSTORE_API_KEY_ID }}'
+        APPSTORE_API_PRIVATE_KEY: '${{ secrets.APPSTORE_API_PRIVATE_KEY }}'
+        APPSTORE_ISSUER_ID: '${{ secrets.APPSTORE_ISSUER_ID }}'
+        APPLE_DEVELOPER_TEAM_ID: '${{ secrets.APPLE_DEVELOPER_TEAM_ID }}'
+        APPSTORE_PROVISIONING_PROFILE: '${{ secrets.APPSTORE_PROVISIONING_PROFILE }}'
+        APPLE_DISTRIBUTION_PRIVATE_KEY_PFX: '${{ secrets.APPLE_DISTRIBUTION_PRIVATE_KEY_PFX }}'
+        APPLE_DISTRIBUTION_PRIVATE_KEY_PFX_IMPORT_PWD: '${{ secrets.APPLE_DISTRIBUTION_PRIVATE_KEY_PFX_IMPORT_PWD }}'
+      continue-on-error: true
+      timeout-minutes: 180
+      run: './gradlew :ci-helper:uploadIosIpaQR "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
+    - id: 'step-92'
+      name: 'Upload QR code (Attempt #2)'
+      env:
+        GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
+        GITHUB_REPOSITORY: '${{ secrets.GITHUB_REPOSITORY }}'
+        CI_RELEASE_ID: '${{ needs.create-release.outputs.id }}'
+        CI_TAG: '${{ steps.step-1.outputs.tag }}'
+        UPLOAD_TO_S3: 'true'
+        AWS_ACCESS_KEY_ID: '${{ secrets.AWS_ACCESS_KEY_ID }}'
+        AWS_SECRET_ACCESS_KEY: '${{ secrets.AWS_SECRET_ACCESS_KEY }}'
+        AWS_BASEURL: '${{ secrets.AWS_BASEURL }}'
+        AWS_REGION: '${{ secrets.AWS_REGION }}'
+        AWS_BUCKET: '${{ secrets.AWS_BUCKET }}'
+        APPSTORE_API_KEY_ID: '${{ secrets.APPSTORE_API_KEY_ID }}'
+        APPSTORE_API_PRIVATE_KEY: '${{ secrets.APPSTORE_API_PRIVATE_KEY }}'
+        APPSTORE_ISSUER_ID: '${{ secrets.APPSTORE_ISSUER_ID }}'
+        APPLE_DEVELOPER_TEAM_ID: '${{ secrets.APPLE_DEVELOPER_TEAM_ID }}'
+        APPSTORE_PROVISIONING_PROFILE: '${{ secrets.APPSTORE_PROVISIONING_PROFILE }}'
+        APPLE_DISTRIBUTION_PRIVATE_KEY_PFX: '${{ secrets.APPLE_DISTRIBUTION_PRIVATE_KEY_PFX }}'
+        APPLE_DISTRIBUTION_PRIVATE_KEY_PFX_IMPORT_PWD: '${{ secrets.APPLE_DISTRIBUTION_PRIVATE_KEY_PFX_IMPORT_PWD }}'
+      continue-on-error: false
+      timeout-minutes: 180
+      run: './gradlew :ci-helper:uploadIosIpaQR "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
+      if: '${{ steps.step-91.outcome == ''failure'' }}'
+    - id: 'step-93'
       name: 'Install patchelf'
       run: 'sudo apt-get install -y patchelf'
-    - id: 'step-90'
+    - id: 'step-94'
       name: 'Stop Gradle daemons before desktop packaging'
       run: |-
         ./gradlew --stop
         free -h
-    - id: 'step-91'
+    - id: 'step-95'
       name: 'Package Desktop (Attempt #1)'
       continue-on-error: true
       timeout-minutes: 180
       run: './gradlew createReleaseDistributable "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-    - id: 'step-92'
+    - id: 'step-96'
       name: 'Package Desktop (Attempt #2)'
       continue-on-error: false
       timeout-minutes: 180
       run: './gradlew createReleaseDistributable "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-      if: '${{ steps.step-91.outcome == ''failure'' }}'
-    - id: 'step-93'
+      if: '${{ steps.step-95.outcome == ''failure'' }}'
+    - id: 'step-97'
       name: 'Upload compose logs'
       uses: 'actions/upload-artifact@v4'
       with:
         name: 'compose-logs-github-ubuntu-2404'
         path: 'app/desktop/build/compose/logs'
       if: '${{ always() }}'
-    - id: 'step-94'
+    - id: 'step-98'
       name: 'Build AppImage'
       run: |-
         # Download appimagetool
@@ -2308,14 +2347,14 @@ jobs:
         sed -i "s|^URL:.*|URL: $releaseAsset|" "$releaseAsset.zsync"
         mv "$releaseAsset" Animeko-x86_64.AppImage
         mv "$releaseAsset.zsync" Animeko-x86_64.AppImage.zsync
-    - id: 'step-95'
+    - id: 'step-99'
       name: 'Prepare ani-linux-x64.AppImage'
       shell: 'bash'
       run: |-
         mkdir -p file-artifacts
         rm -f "file-artifacts/ani-linux-x64.AppImage"
         if ls Animeko-x86_64.AppImage > /dev/null 2>&1; then cp Animeko-x86_64.AppImage "file-artifacts/ani-linux-x64.AppImage"; fi
-    - id: 'step-96'
+    - id: 'step-100'
       name: 'Upload ani-linux-x64.AppImage (Attempt #1)'
       continue-on-error: true
       uses: 'actions/upload-artifact@v7'
@@ -2325,7 +2364,7 @@ jobs:
         if-no-files-found: 'error'
         overwrite: 'true'
         archive: 'false'
-    - id: 'step-97'
+    - id: 'step-101'
       name: 'Upload ani-linux-x64.AppImage (Attempt #2)'
       continue-on-error: true
       uses: 'actions/upload-artifact@v7'
@@ -2335,8 +2374,8 @@ jobs:
         if-no-files-found: 'error'
         overwrite: 'true'
         archive: 'false'
-      if: '${{ steps.step-96.outcome == ''failure'' }}'
-    - id: 'step-98'
+      if: '${{ steps.step-100.outcome == ''failure'' }}'
+    - id: 'step-102'
       name: 'Upload ani-linux-x64.AppImage (Attempt #3)'
       continue-on-error: false
       uses: 'actions/upload-artifact@v7'
@@ -2346,8 +2385,8 @@ jobs:
         if-no-files-found: 'error'
         overwrite: 'true'
         archive: 'false'
-      if: '${{ steps.step-97.outcome == ''failure'' }}'
-    - id: 'step-99'
+      if: '${{ steps.step-101.outcome == ''failure'' }}'
+    - id: 'step-103'
       name: 'Upload Desktop Installers (Attempt #1)'
       env:
         GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
@@ -2370,7 +2409,7 @@ jobs:
       continue-on-error: true
       timeout-minutes: 180
       run: './gradlew :ci-helper:uploadDesktopInstallers "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-    - id: 'step-100'
+    - id: 'step-104'
       name: 'Upload Desktop Installers (Attempt #2)'
       env:
         GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
@@ -2393,8 +2432,8 @@ jobs:
       continue-on-error: false
       timeout-minutes: 180
       run: './gradlew :ci-helper:uploadDesktopInstallers "--no-configuration-cache" "--scan" "-Porg.gradle.daemon.idletimeout=60000" "-Dfile.encoding=UTF-8" "-Dorg.gradle.jvmargs=-Xmx8g" "-Pkotlin.compiler.execution.strategy=in-process"'
-      if: '${{ steps.step-99.outcome == ''failure'' }}'
-    - id: 'step-101'
+      if: '${{ steps.step-103.outcome == ''failure'' }}'
+    - id: 'step-105'
       name: 'Upload compose logs'
       uses: 'actions/upload-artifact@v4'
       with:

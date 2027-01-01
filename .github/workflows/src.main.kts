@@ -1915,6 +1915,12 @@ class WithMatrix(
                 )
             }
         }
+        if (matrix.uploadApk and matrix.buildAllAndroidAbis) {
+            uploadFileArtifact(
+                path = "app/android/build/outputs/apk/tv/debug/android-tv-${AndroidArch.UNIVERSAL}-debug.apk",
+                artifactName = ArtifactNames.androidTvApk(AndroidArch.UNIVERSAL, "debug"),
+            )
+        }
 
         if (matrix.uploadApk) {
             runGradle(

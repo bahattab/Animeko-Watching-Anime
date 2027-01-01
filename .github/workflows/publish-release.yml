@@ -6,8 +6,8 @@
 #  https://github.com/open-ani/ani/blob/main/LICENSE
 
 # Publishes a GitHub release from the packages of a successful Build run on main. Nothing is built here.
-# Every downloaded package must match the digest of its build artifact. The APK is then signed with the permanent key
-# from the repository secrets, because each Build run signs it with a throwaway debug key and Android only installs an
+# Every downloaded package must match the digest of its build artifact. The APKs are then signed with the permanent key
+# from the repository secrets, because each Build run signs them with a throwaway debug key and Android only installs an
 # update that has the same signer. See docs/contributing/android-signing.md.
 # The release stays a draft until the digest of every attached file matches the checked local file.
 name: Publish release
@@ -18,11 +18,11 @@ on:
       tag:
         description: 'Release tag. It must not start with "v": those tags start release.yml'
         required: true
-        default: 'en-ar-1.2'
+        default: 'en-ar-1.3'
       title:
         description: 'Release title'
         required: true
-        default: 'Animeko English + Arabic 1.2'
+        default: 'Animeko English + Arabic 1.3'
       run_id:
         description: 'Build run ID. Empty: the latest successful Build on main'
         required: false
@@ -89,11 +89,12 @@ jobs:
           ani-windows-x64.zip Animeko-windows-x64.zip
           ani-windows-aarch64.zip Animeko-windows-arm64.zip
           ani-android-universal-debug.apk Animeko-android.apk
+          ani-android-tv-universal-debug.apk Animeko-android-tv.apk
           ani-linux-x64.AppImage Animeko-linux-x64.AppImage
           FILES
           (cd files && sha256sum --check --strict ../files.sha256)
 
-      - name: Sign the APK
+      - name: Sign the APKs
         id: sign
         shell: bash
         env:
@@ -109,11 +110,13 @@ jobs:
           printf '%s' "$SIGNING_KEY" | tr -d '[:space:]' | base64 --decode > "$keystore" \
             || fail "ANDROID_SIGNING_KEY is not valid Base64"
           # The key store holds a single key, so apksigner needs no alias.
-          "$tools/apksigner" sign --ks "$keystore" --ks-type PKCS12 --ks-pass env:SIGNING_PASSWORD \
-            --v4-signing-enabled false files/Animeko-android.apk \
-            || fail "Signing failed. Check ANDROID_SIGNING_KEY and ANDROID_SIGNING_PASSWORD"
-          "$tools/zipalign" -c -P 16 4 files/Animeko-android.apk || fail "The signed APK is not aligned"
-          "$tools/apksigner" verify --print-certs files/Animeko-android.apk > certs.txt
+          for apk in files/*.apk; do
+            "$tools/apksigner" sign --ks "$keystore" --ks-type PKCS12 --ks-pass env:SIGNING_PASSWORD \
+              --v4-signing-enabled false "$apk" \
+              || fail "Signing failed. Check ANDROID_SIGNING_KEY and ANDROID_SIGNING_PASSWORD"
+            "$tools/zipalign" -c -P 16 4 "$apk" || fail "$apk is not aligned after signing"
+            "$tools/apksigner" verify --print-certs "$apk" >> certs.txt
+          done
           signer=$(sed -n 's/.*certificate SHA-256 digest: //p' certs.txt | sort -u)
           [[ "$signer" =~ ^[0-9a-f]{64}$ ]] || fail "Expected exactly one signer"
           echo "APK signer (SHA-256): $signer" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -141,7 +144,8 @@ jobs:
           |---|---|---|
           | Windows (x64) | `Animeko-windows-x64.zip` | Extract everything, then run `Animeko\Animeko.exe` |
           | Windows (ARM64) | `Animeko-windows-arm64.zip` | Extract everything, then run `Animeko\Animeko.exe` |
-          | Android phone | `Animeko-android.apk` | Install the APK (debug build) |
+          | Android phone and tablet | `Animeko-android.apk` | Install the APK (debug build) |
+          | Android TV | `Animeko-android-tv.apk` | Install the APK on the TV (debug build) |
           | Linux (x64) | `Animeko-linux-x64.AppImage` | Make it executable, then run it |
 
           **Android:** a new APK installs over an earlier one with the same signer (below). Uninstall an app with another signer first; this deletes its data.
@@ -157,6 +161,8 @@ jobs:
           - لا يحدّث البرنامج نفسه. تُنشر الإصدارات الجديدة في صفحة الإصدارات.
 
           **Windows:** فك ضغط الملف كاملًا، ثم شغّل `Animeko.exe` من داخل مجلد `Animeko`.
+
+          **Android TV:** ثبّت `Animeko-android-tv.apk` على التلفاز. أما الهاتف والجهاز اللوحي فلهما `Animeko-android.apk`.
 
           **Android:** يُثبَّت الملف الجديد فوق نسخة سابقة لها التوقيع نفسه (أدناه). إن اختلف التوقيع فاحذف التطبيق القديم أولًا، وسيمحو ذلك بياناته.
 
