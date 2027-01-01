@@ -73,6 +73,7 @@ fun interface OriginalVolumeController {
  */
 class LiveDubbingService internal constructor(
     val models: DubbingModelManager,
+    val autoDownloader: DubbingModelAutoDownloader,
     private val createEngine: suspend () -> DubbingEngine,
     private val openSource: suspend (MediaData) -> DubbingAudioSource,
     private val createOutput: () -> DubbingAudioOutput,
@@ -81,6 +82,7 @@ class LiveDubbingService internal constructor(
 ) {
     constructor(
         models: DubbingModelManager,
+        autoDownloader: DubbingModelAutoDownloader,
         createEngine: suspend () -> DubbingEngine,
         createOutput: () -> DubbingAudioOutput,
         volumeController: OriginalVolumeController,
@@ -88,7 +90,7 @@ class LiveDubbingService internal constructor(
         httpClientProvider: HttpClientProvider,
         hlsPlaybackPreparer: HlsPlaybackPreparer,
     ) : this(
-        models, createEngine,
+        models, autoDownloader, createEngine,
         FFmpegDubbingAudioSource.Factory(
             FFmpegKitCastFFmpeg(),
             CastMediaPublisher(httpClientProvider, hlsPlaybackPreparer),

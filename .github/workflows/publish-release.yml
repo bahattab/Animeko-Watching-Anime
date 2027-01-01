@@ -18,11 +18,11 @@ on:
       tag:
         description: 'Release tag. It must not start with "v": those tags start release.yml'
         required: true
-        default: 'en-ar-1.4'
+        default: 'EnAr-v1.5'
       title:
         description: 'Release title'
         required: true
-        default: 'Animeko English + Arabic 1.4'
+        default: 'Animeko English + Arabic v1.5'
       run_id:
         description: 'Build run ID. Empty: the latest successful Build on main'
         required: false
@@ -138,7 +138,7 @@ jobs:
           - Online content is translated automatically into the interface language.
           - Adult content is always hidden.
           - "Auto download" on a show's page subscribes to it on your own Auto-Bangumi 4 server.
-          - Android phones: live dubbing into Arabic or English with an AI-generated voice (trial). Download the voice models (about 560 MB) in Settings → Player first.
+          - Android phones, Windows x64 and Linux: live dubbing into Arabic or English with an AI-generated voice (trial). One tap on the dubbing button in the player, or in Settings → Player, downloads the voice models over Wi-Fi (about 560 MB) and turns it on.
           - The app does not update itself. New versions are published on the releases page.
 
           | System | File | How to run |
@@ -159,7 +159,7 @@ jobs:
           - يُترجم محتوى الإنترنت آليًا إلى لغة الواجهة.
           - محتوى البالغين مخفي دائمًا.
           - زر «تنزيل تلقائي» في صفحة العمل يضيفه إلى خادم Auto-Bangumi 4 الخاص بك.
-          - هواتف Android: دبلجة فورية إلى العربية أو الإنجليزية بصوت مولَّد بالذكاء الاصطناعي (نسخة تجريبية). نزّل نماذج الصوت أولًا (نحو 560 م.ب) من الإعدادات ← المشغّل.
+          - هواتف Android وWindows x64 وLinux: دبلجة فورية إلى العربية أو الإنجليزية بصوت مولَّد بالذكاء الاصطناعي (نسخة تجريبية). ضغطة واحدة على زر الدبلجة في المشغّل، أو في الإعدادات ← المشغّل، تنزّل نماذج الصوت عبر Wi-Fi (نحو 560 م.ب) ثم تفعّلها.
           - لا يحدّث البرنامج نفسه. تُنشر الإصدارات الجديدة في صفحة الإصدارات.
 
           **Windows:** فك ضغط الملف كاملًا، ثم شغّل `Animeko.exe` من داخل مجلد `Animeko`.

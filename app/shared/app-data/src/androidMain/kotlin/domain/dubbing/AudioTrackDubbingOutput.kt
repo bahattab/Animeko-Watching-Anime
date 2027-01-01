@@ -23,7 +23,20 @@ class AudioTrackDubbingOutput : DubbingAudioOutput {
     override fun play(speech: SynthesizedSpeech, speed: Float) {
         stop()
         if (speech.samples.isEmpty()) return
-        val track = AudioTrack.Builder()
+        val track = try {
+            createTrack(speech)
+        } catch (e: UnsupportedOperationException) {
+            throw DubbingException(DubbingFailure.OUTPUT, "Failed to create AudioTrack", e)
+        }
+        track.write(speech.samples, 0, speech.samples.size)
+        if (speed != 1f) track.playbackParams = track.playbackParams.setSpeed(speed)
+        track.play()
+        this.track = track
+        frameCount = speech.samples.size
+    }
+
+    private fun createTrack(speech: SynthesizedSpeech): AudioTrack =
+        AudioTrack.Builder()
             .setAudioAttributes(
                 AudioAttributes.Builder()
                     .setUsage(AudioAttributes.USAGE_MEDIA)
@@ -40,12 +53,6 @@ class AudioTrackDubbingOutput : DubbingAudioOutput {
             .setTransferMode(AudioTrack.MODE_STATIC)
             .setBufferSizeInBytes(speech.samples.size * Short.SIZE_BYTES)
             .build()
-        track.write(speech.samples, 0, speech.samples.size)
-        if (speed != 1f) track.playbackParams = track.playbackParams.setSpeed(speed)
-        track.play()
-        this.track = track
-        frameCount = speech.samples.size
-    }
 
     override fun pause() {
         track?.pause()

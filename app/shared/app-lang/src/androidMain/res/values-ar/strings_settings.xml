@@ -98,9 +98,9 @@
     <string name="settings_live_dubbing_voice_female">أنثوي</string>
     <string name="settings_live_dubbing_voice_male">ذكوري</string>
     <string name="settings_live_dubbing_original_volume">مستوى الصوت الأصلي أثناء الدبلجة</string>
-    <string name="settings_live_dubbing_download">تنزيل نماذج الصوت (%1$s)</string>
-    <string name="settings_live_dubbing_download_description">مرة واحدة فقط. تحتاج الدبلجة بعدها إلى نحو 1 غ.ب من الذاكرة الحرة. النماذج: Supertonic 3 ‏(OpenRAIL-M) وReazonSpeech ‏(Apache-2.0) وSilero VAD ‏(MIT). لا تستخدم الصوت المولَّد لخداع الآخرين أو انتحال شخصياتهم.</string>
-    <string name="settings_live_dubbing_download_failed">فشل التنزيل. اضغط للمتابعة من حيث توقف.</string>
+    <string name="settings_live_dubbing_download">تنزيل وتفعيل تلقائي (%1$s)</string>
+    <string name="settings_live_dubbing_download_description">ضغطة واحدة تنزّل نماذج الصوت عبر Wi-Fi ثم تفعّل الدبلجة. مرة واحدة فقط. تحتاج الدبلجة بعدها إلى نحو 1 غ.ب من الذاكرة الحرة. النماذج: Supertonic 3 ‏(OpenRAIL-M) وReazonSpeech ‏(Apache-2.0) وSilero VAD ‏(MIT). لا تستخدم الصوت المولَّد لخداع الآخرين أو انتحال شخصياتهم.</string>
+    <string name="settings_live_dubbing_download_failed">فشل التنزيل. سيتابع من حيث توقف.</string>
     <string name="settings_live_dubbing_downloading">جارٍ تنزيل نماذج الصوت</string>
     <string name="settings_live_dubbing_cancel_download">إيقاف التنزيل</string>
     <string name="settings_live_dubbing_delete">حذف نماذج الصوت</string>
@@ -111,4 +111,10 @@
     <string name="settings_live_dubbing_status_media_failed">تعذّرت قراءة صوت هذا المصدر. جرّب مصدرًا آخر.</string>
     <string name="settings_live_dubbing_status_translation_failed">خدمة الترجمة لا تستجيب. ستُعاد المحاولة قريبًا.</string>
     <string name="settings_live_dubbing_status_engine_failed">تعذّر تشغيل نماذج الصوت. قد لا تكفي ذاكرة هذا الجهاز.</string>
+    <string name="settings_live_dubbing_status_output_failed">تعذّر تشغيل صوت الدبلجة. تحقق من جهاز إخراج الصوت.</string>
+    <string name="settings_live_dubbing_auto_enable">تُفعَّل الدبلجة تلقائيًا عند اكتمال التنزيل.</string>
+    <string name="settings_live_dubbing_retry">إعادة المحاولة</string>
+    <string name="settings_live_dubbing_use_mobile_data">التنزيل الآن ببيانات الهاتف</string>
+    <string name="settings_live_dubbing_waiting_wifi">في انتظار Wi-Fi</string>
+    <string name="settings_live_dubbing_waiting_wifi_description">يبدأ التنزيل تلقائيًا عند الاتصال بشبكة Wi-Fi.</string>
 </resources>

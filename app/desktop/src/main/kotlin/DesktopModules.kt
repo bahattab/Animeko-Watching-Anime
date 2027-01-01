@@ -11,7 +11,6 @@ package me.him188.ani.app.desktop
 
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.runBlocking
 import me.him188.ani.app.data.models.preference.MediaCacheSettings
 import me.him188.ani.app.data.persistent.dataStores
@@ -20,6 +19,9 @@ import me.him188.ani.app.data.repository.WindowStateRepository
 import me.him188.ani.app.data.repository.WindowStateRepositoryImpl
 import me.him188.ani.app.data.repository.user.Settings
 import me.him188.ani.app.data.repository.user.SettingsRepository
+import me.him188.ani.app.domain.dubbing.JavaSoundDubbingOutput
+import me.him188.ani.app.domain.dubbing.LiveDubbingService
+import me.him188.ani.app.domain.dubbing.createLiveDubbingService
 import me.him188.ani.app.domain.foundation.HttpClientProvider
 import me.him188.ani.app.domain.foundation.ScopedHttpClientUserAgent
 import me.him188.ani.app.domain.foundation.get
@@ -57,9 +59,11 @@ import me.him188.ani.app.platform.torrentMediaResolvers
 import me.him188.ani.app.tools.update.DesktopUpdateInstaller
 import me.him188.ani.app.tools.update.UpdateInstaller
 import me.him188.ani.app.videoplayer.player.AniMpvMediampPlayerFactory
+import me.him188.ani.app.videoplayer.player.setMpvVolumeGain
 import me.him188.ani.utils.httpdownloader.HttpDownloader
 import me.him188.ani.utils.io.absolutePath
 import me.him188.ani.utils.io.inSystem
+import me.him188.ani.utils.io.resolve
 import me.him188.ani.utils.io.toKtPath
 import me.him188.ani.utils.logging.info
 import me.him188.ani.utils.logging.logger
@@ -159,6 +163,21 @@ fun getDesktopModules(getContext: () -> DesktopContext, scope: CoroutineScope) =
     single<PermissionManager> { GrantedPermissionManager }
     single<WindowStateRepository> { WindowStateRepositoryImpl(getContext().dataStores.savedWindowStateStore) }
     single<AppTerminator> { DefaultAppTerminator }
+    // ONNX Runtime 的 Java 构件没有 Windows ARM64 的 native 库
+    if (!isWindowsArm64()) {
+        single<LiveDubbingService> {
+            createLiveDubbingService(
+                modelDirectory = getContext().files.dataDir.resolve("dubbing-models"),
+                createOutput = { JavaSoundDubbingOutput() },
+                volumeController = { player, volume -> player.setMpvVolumeGain(volume) },
+                settingsRepository = get(),
+                httpClientProvider = get(),
+                hlsPlaybackPreparer = get(),
+                meteredNetworkDetector = get(),
+                backgroundScope = scope,
+            )
+        }
+    }
 }
 
 /**

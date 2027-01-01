@@ -98,9 +98,9 @@
     <string name="settings_live_dubbing_voice_female">女聲</string>
     <string name="settings_live_dubbing_voice_male">男聲</string>
     <string name="settings_live_dubbing_original_volume">配音時的原聲音量</string>
-    <string name="settings_live_dubbing_download">下載語音模型（%1$s）</string>
-    <string name="settings_live_dubbing_download_description">只需下載一次。配音需要約 1 GB 可用記憶體。模型：Supertonic 3（OpenRAIL-M）、ReazonSpeech（Apache-2.0）、Silero VAD（MIT）。請勿用產生的語音欺騙或冒充他人。</string>
-    <string name="settings_live_dubbing_download_failed">下載失敗，點按從中斷處繼續。</string>
+    <string name="settings_live_dubbing_download">自動下載並開啟（%1$s）</string>
+    <string name="settings_live_dubbing_download_description">點一下即可透過 Wi-Fi 下載語音模型，然後自動開啟配音。只需下載一次。配音需要約 1 GB 可用記憶體。模型：Supertonic 3（OpenRAIL-M）、ReazonSpeech（Apache-2.0）、Silero VAD（MIT）。請勿用產生的語音欺騙或冒充他人。</string>
+    <string name="settings_live_dubbing_download_failed">下載失敗，將從中斷處繼續。</string>
     <string name="settings_live_dubbing_downloading">正在下載語音模型</string>
     <string name="settings_live_dubbing_cancel_download">停止下載</string>
     <string name="settings_live_dubbing_delete">刪除語音模型</string>
@@ -111,4 +111,10 @@
     <string name="settings_live_dubbing_status_media_failed">無法讀取此資料來源的聲音，請嘗試其他資料來源。</string>
     <string name="settings_live_dubbing_status_translation_failed">翻譯服務沒有回應，稍後重試。</string>
     <string name="settings_live_dubbing_status_engine_failed">無法執行語音模型，本機記憶體可能不足。</string>
+    <string name="settings_live_dubbing_status_output_failed">無法播放配音，請檢查聲音輸出裝置。</string>
+    <string name="settings_live_dubbing_auto_enable">下載完成後自動開啟配音。</string>
+    <string name="settings_live_dubbing_retry">重試</string>
+    <string name="settings_live_dubbing_use_mobile_data">使用行動數據立即下載</string>
+    <string name="settings_live_dubbing_waiting_wifi">正在等待 Wi-Fi</string>
+    <string name="settings_live_dubbing_waiting_wifi_description">連接 Wi-Fi 後自動開始下載。</string>
 </resources>

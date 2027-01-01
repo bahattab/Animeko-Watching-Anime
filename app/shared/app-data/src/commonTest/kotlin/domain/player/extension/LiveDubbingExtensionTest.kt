@@ -12,11 +12,17 @@ package me.him188.ani.app.domain.player.extension
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respondOk
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -25,6 +31,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import me.him188.ani.app.data.models.preference.LiveDubbingSettings
 import me.him188.ani.app.domain.dubbing.DubbingFailure
+import me.him188.ani.app.domain.dubbing.DubbingModelAutoDownloader
 import me.him188.ani.app.domain.dubbing.DubbingModelManager
 import me.him188.ani.app.domain.dubbing.FakeDubbingAudioOutput
 import me.him188.ani.app.domain.dubbing.FakeDubbingAudioSource
@@ -38,11 +45,6 @@ import me.him188.ani.utils.io.SystemPaths
 import me.him188.ani.utils.io.createTempDirectory
 import me.him188.ani.utils.ktor.asScopedHttpClient
 import org.openani.mediamp.test.TestMediampPlayer
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertTrue
-import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.Duration.Companion.seconds
 
 class LiveDubbingExtensionTest : AbstractPlayerExtensionTest() {
     private val settings = MutableStateFlow(LiveDubbingSettings(enabled = true, originalVolume = 0.2f))
@@ -57,12 +59,14 @@ class LiveDubbingExtensionTest : AbstractPlayerExtensionTest() {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler))
         val testScope = this.childScope()
         val suite = EpisodePlayerTestSuite(this, testScope)
+        val models = DubbingModelManager(
+            SystemPaths.createTempDirectory("dubbing-extension-test"),
+            HttpClient(MockEngine { respondOk() }).asScopedHttpClient(),
+            testScope, files = emptyList(), ioDispatcher = UnconfinedTestDispatcher(testScheduler),
+        )
         val service = LiveDubbingService(
-            DubbingModelManager(
-                SystemPaths.createTempDirectory("dubbing-extension-test"),
-                HttpClient(MockEngine { respondOk() }).asScopedHttpClient(),
-                testScope, files = emptyList(), ioDispatcher = UnconfinedTestDispatcher(testScheduler),
-            ),
+            models,
+            DubbingModelAutoDownloader(models, settings.map { it.enabled }, flowOf(false), testScope),
             createEngine = { FakeDubbingEngine().also(engines::add) },
             openSource = { FakeDubbingAudioSource(durationMillis = DURATION) },
             createOutput = { output },
