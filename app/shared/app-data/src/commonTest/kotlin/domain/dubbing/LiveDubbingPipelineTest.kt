@@ -27,7 +27,7 @@ class LiveDubbingPipelineTest {
     private var position = 0L
 
     private fun pipeline(translate: suspend (List<String>) -> List<String> = { texts -> texts.map { "ar:$it" } }) =
-        LiveDubbingPipeline(engine, source, translate, DubbingLanguage.ARABIC, DubbingVoice.MALE)
+        LiveDubbingPipeline(engine, source, FakeDubbingTranslator(translate), DubbingLanguage.ARABIC, DubbingVoice.MALE)
 
     private suspend fun LiveDubbingPipeline.runFrom(startMillis: Long) =
         run(startMillis, source.durationMillis, { position }, { lines += it }, { covered = it })
@@ -61,6 +61,17 @@ class LiveDubbingPipelineTest {
     }
 
     @Test
+    fun `joins the parts of a sentence that was cut by a short pause`() {
+        fun line(start: Long, text: String) = RecognizedLine(start, start + 1000, text)
+        assertEquals(
+            listOf(RecognizedLine(0, 2500, "村のほうから煙が上がってる"), line(2600, "どうした"), line(3700, "俺は"), line(6000, "行く")),
+            joinSentences(
+                listOf(line(0, "村のほうから煙が"), line(1500, "上がってる"), line(2600, "どうした"), line(3700, "俺は"), line(6000, "行く")),
+            ),
+        )
+    }
+
+    @Test
     fun `retries when translation fails for a moment`() = runTest {
         var failures = 2
         position = 290_000
@@ -87,6 +98,11 @@ class LiveDubbingPipelineTest {
         val exception = assertFailsWith<DubbingException> { pipeline().runFrom(0) }
         assertEquals(DubbingFailure.ENGINE, exception.failure)
     }
+}
+
+internal class FakeDubbingTranslator(private val translate: suspend (List<String>) -> List<String>) : DubbingTranslator {
+    override val maxLines: Int get() = 20
+    override suspend fun translate(lines: List<String>, availableMillis: Long): List<String> = translate(lines)
 }
 
 /** 声音是全零的, 只有长度有意义. */

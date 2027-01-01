@@ -46,7 +46,7 @@ with [Bangumi][Bangumi], combines many video sources, and supports downloads and
 
 - The whole interface is available in English and Arabic (right-to-left), plus Simplified and Traditional Chinese. English is the default; you can change it in settings.
 - Titles, summaries, comments, tags and danmaku are translated into the interface language as they appear. Chinese interfaces show the original text.
-- Android phones, Windows x64 and Linux: live dubbing of Japanese speech into Arabic or English with an AI-generated voice that runs on the device (trial). One tap on the dubbing button in the player downloads the voice models over Wi-Fi (about 560 MB) and turns it on.
+- Android phones, Windows x64 and Linux: live dubbing of Japanese speech into Arabic or English with an AI-generated voice that runs on the device (trial). One tap on the dubbing button in the player downloads the voice models over Wi-Fi (about 630 MB) and turns it on. Choose how the dialogue is translated: a model on the device (1.8 GB more), your own AI service through an API key, or free online translation, and try each one in the settings. Arabic is spoken in fully vocalised Modern Standard Arabic.
 
 > By default, this text is sent to Google Translate's public web endpoint, which has no availability guarantee.
 > In settings you can use your own LibreTranslate server instead, or turn translation off.

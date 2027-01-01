@@ -131,6 +131,7 @@ compose.desktop {
             modules(
                 "jdk.unsupported", // sun.misc.Unsafe used by androidx datastore
                 "java.management", // javax.management.MBeanRegistrationException
+                "jdk.management", // com.sun.management.OperatingSystemMXBean
                 "java.net.http",
                 "jcef",
                 "gluegen.rt",

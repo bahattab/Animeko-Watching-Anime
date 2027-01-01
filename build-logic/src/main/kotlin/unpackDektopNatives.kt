@@ -91,6 +91,10 @@ fun AbstractJPackageTask.unpackComposeDesktopNativeLibraries() {
     }
     // endregion
 
+    // region: unpack LiteRT-LM, re-pack the original jar without native libraries inside
+    unpackLiteRtLm(destinationDirFile, triple)
+    // endregion
+
     // region: unpack onnxruntime, re-pack the original onnx jar without runtime native libraries inside
     val onnxruntimeJar = destinationDirFile.walk()
         .find {
@@ -265,6 +269,7 @@ private val ALLOWED_ON_LIBRARY_PATH = setOf(
     "libanitorrent.so",
     "libffmpegkitjni.so",
     "libonnxruntime4j_jni.so",
+    "liblitertlm_jni.so",
     // See KEPT_NON_JNI_LIBRARIES for why these two cannot be isolated.
     "libonnxruntime.so",
     "libonnxruntime.so.1",
@@ -507,6 +512,45 @@ private fun unpackJar(jar: File, dest: File, filter: (ZipEntry) -> Boolean = { t
 }
 
 private const val ONNXRUNTIME_NATIVE_ROOT = "ai/onnxruntime/native/"
+
+private const val LITERTLM_NATIVE_ROOT = "com/google/ai/edge/litertlm/jni/"
+
+/**
+ * The jar bundles the native library of every platform, 350 MB in total. Its loader first calls
+ * `System.loadLibrary("litertlm_jni")`, which finds the extracted library through `java.library.path`.
+ */
+@OptIn(ExperimentalPathApi::class)
+private fun AbstractJPackageTask.unpackLiteRtLm(destinationDirFile: File, triple: String) {
+    val jar = destinationDirFile.walk()
+        .find { it.isFile && it.extension == "jar" && it.name.startsWith("litertlm-jvm-") }
+        ?: throw FileNotFoundException(
+            "LiteRT-LM library jar doesn't exist at app runtime directory after compose jpackage task.",
+        )
+    val entriesToExtract = when (triple) {
+        "windows-x64" -> mapOf("windows-x86_64/litertlm_jni.dll" to "litertlm_jni.dll")
+        // The jar stores the macOS library with the extension of Linux
+        "macos-arm64" -> mapOf("darwin-aarch64/liblitertlm_jni.so" to "liblitertlm_jni.dylib")
+        "linux-x64" -> mapOf("linux-x86_64/liblitertlm_jni.so" to "liblitertlm_jni.so")
+        else -> emptyMap()
+    }.mapKeys { LITERTLM_NATIVE_ROOT + it.key }
+
+    val tempWorkDir = Files.createTempDirectory("ani-build-litertlm")
+    try {
+        val repackedJar = tempWorkDir.resolve(jar.name)
+        extractEntriesAndRepackJar(jar, repackedJar, tempWorkDir, entriesToExtract, LITERTLM_NATIVE_ROOT)
+        entriesToExtract.values.forEach { libraryName ->
+            Files.move(
+                tempWorkDir.resolve(libraryName),
+                jar.parentFile.toPath().resolve(libraryName),
+                StandardCopyOption.REPLACE_EXISTING,
+            )
+        }
+        Files.move(repackedJar, jar.toPath(), StandardCopyOption.REPLACE_EXISTING)
+        logger.lifecycle("Extracted ${entriesToExtract.values} and stripped native libraries from ${jar.name}.")
+    } finally {
+        tempWorkDir.deleteRecursively()
+    }
+}
 
 /** JNI library of `:utils:macos-share`, stored at the root of its jar. */
 private const val MACOS_SHARE_LIBRARY = "libanimeko_macos_share.dylib"

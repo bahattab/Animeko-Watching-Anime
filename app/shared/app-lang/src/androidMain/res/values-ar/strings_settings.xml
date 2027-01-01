@@ -90,7 +90,7 @@
     <string name="settings_app_translation_server_key_description">مطلوب فقط إذا كان خادمك يشترطه</string>
     <string name="settings_live_dubbing">الدبلجة الفورية (نسخة تجريبية)</string>
     <string name="settings_live_dubbing_enable">دبلجة الكلام الياباني</string>
-    <string name="settings_live_dubbing_description">تستبدل الحوار أثناء المشاهدة بصوت مولَّد بالذكاء الاصطناعي. التعرف على الكلام ونطقه يتمان على هذا الجهاز، ويُرسَل النص المتعرَّف عليه إلى خدمة الترجمة. تستهلك بيانات وبطارية إضافية.</string>
+    <string name="settings_live_dubbing_description">تستبدل الحوار أثناء المشاهدة بصوت مولَّد بالذكاء الاصطناعي. التعرف على الكلام ونطقه يتمان على هذا الجهاز، وتحدد طريقة الترجمة أدناه أين يُرسَل النص. تستهلك بيانات وبطارية إضافية.</string>
     <string name="settings_live_dubbing_language">لغة الدبلجة</string>
     <string name="settings_live_dubbing_language_arabic">العربية</string>
     <string name="settings_live_dubbing_language_english">الإنجليزية</string>
@@ -99,7 +99,7 @@
     <string name="settings_live_dubbing_voice_male">ذكوري</string>
     <string name="settings_live_dubbing_original_volume">مستوى الصوت الأصلي أثناء الدبلجة</string>
     <string name="settings_live_dubbing_download">تنزيل وتفعيل تلقائي (%1$s)</string>
-    <string name="settings_live_dubbing_download_description">ضغطة واحدة تنزّل نماذج الصوت عبر Wi-Fi ثم تفعّل الدبلجة. مرة واحدة فقط. تحتاج الدبلجة بعدها إلى نحو 1 غ.ب من الذاكرة الحرة. النماذج: Supertonic 3 ‏(OpenRAIL-M) وReazonSpeech ‏(Apache-2.0) وSilero VAD ‏(MIT). لا تستخدم الصوت المولَّد لخداع الآخرين أو انتحال شخصياتهم.</string>
+    <string name="settings_live_dubbing_download_description">ضغطة واحدة تنزّل نماذج الصوت عبر Wi-Fi ثم تفعّل الدبلجة. مرة واحدة فقط. تحتاج الدبلجة بعدها إلى نحو 1 غ.ب من الذاكرة الحرة. النماذج: Supertonic 3 ‏(OpenRAIL-M) وReazonSpeech ‏(Apache-2.0) وSilero VAD ‏(MIT) وCATT ‏(Apache-2.0). لا تستخدم الصوت المولَّد لخداع الآخرين أو انتحال شخصياتهم.</string>
     <string name="settings_live_dubbing_download_failed">فشل التنزيل. سيتابع من حيث توقف.</string>
     <string name="settings_live_dubbing_downloading">جارٍ تنزيل نماذج الصوت</string>
     <string name="settings_live_dubbing_cancel_download">إيقاف التنزيل</string>
@@ -117,4 +117,26 @@
     <string name="settings_live_dubbing_use_mobile_data">التنزيل الآن ببيانات الهاتف</string>
     <string name="settings_live_dubbing_waiting_wifi">في انتظار Wi-Fi</string>
     <string name="settings_live_dubbing_waiting_wifi_description">يبدأ التنزيل تلقائيًا عند الاتصال بشبكة Wi-Fi.</string>
+    <string name="settings_live_dubbing_translation">طريقة الترجمة</string>
+    <string name="settings_live_dubbing_translation_on_device">نموذج داخل الجهاز</string>
+    <string name="settings_live_dubbing_translation_api">خدمة ذكاء اصطناعي خاصة بك (API)</string>
+    <string name="settings_live_dubbing_translation_online">ترجمة مجانية عبر الإنترنت</string>
+    <string name="settings_live_dubbing_translation_on_device_description">تفهم السياق، وخاصة ومجانية. تُترجَم اليابانية على هذا الجهاز، وعند الدبلجة بالعربية يُرسَل النص الإنجليزي بعدها إلى خدمة الترجمة عبر الإنترنت. وتحلّ هذه الخدمة محل النموذج حين يكون الجهاز أبطأ من اللازم. تنزّل %1$s مرة واحدة وتشغل ضعف ذلك من التخزين. تحتاج إلى نحو 8 غ.ب من الذاكرة. النموذج: Hy-MT3 ‏(Apache-2.0).</string>
+    <string name="settings_live_dubbing_translation_api_description">الأفضل في المعنى غالبًا، وسريعة على أي جهاز. تحتاج إلى مفتاح خاص بك. يُرسَل نص الحوار إلى الخدمة التي تختارها، وقد تفرض عليك رسومًا.</string>
+    <string name="settings_live_dubbing_translation_online_description">تعمل على أي جهاز بلا مفتاح، لكنها حرفية في كثير من الأحيان.</string>
+    <string name="settings_live_dubbing_translation_downloading">جارٍ تنزيل نموذج الترجمة</string>
+    <string name="settings_live_dubbing_translation_downloading_note">تُستخدَم الترجمة عبر الإنترنت حتى يكتمل التنزيل.</string>
+    <string name="settings_live_dubbing_api_provider">خدمة الذكاء الاصطناعي</string>
+    <string name="settings_live_dubbing_api_provider_custom">خدمة أخرى (متوافقة مع OpenAI)</string>
+    <string name="settings_live_dubbing_api_url">عنوان الخادم</string>
+    <string name="settings_live_dubbing_api_url_description">مثال: http://192.168.1.5:11434/v1 لخادم Ollama</string>
+    <string name="settings_live_dubbing_api_model">النموذج</string>
+    <string name="settings_live_dubbing_api_model_description">اتركه فارغًا لاستخدام النموذج الافتراضي</string>
+    <string name="settings_live_dubbing_api_key">مفتاح API</string>
+    <string name="settings_live_dubbing_api_key_description">يُحفَظ في إعدادات التطبيق ولا يُرسَل إلا إلى هذه الخدمة</string>
+    <string name="settings_live_dubbing_translation_try">جرّب هذه الطريقة</string>
+    <string name="settings_live_dubbing_translation_try_description">تترجم جملة نموذجية لتقارن بين الطرق</string>
+    <string name="settings_live_dubbing_translation_trying">جارٍ ترجمة الجملة النموذجية…</string>
+    <string name="settings_live_dubbing_translation_try_failed">لم تنجح هذه الطريقة. تحقق من الاتصال، ومن المفتاح والنموذج إن كنت تستخدم خدمة ذكاء اصطناعي.</string>
+    <string name="settings_live_dubbing_status_api_failed">خدمة الذكاء الاصطناعي لا تستجيب. تحقق من مفتاحها ونموذجها في إعدادات الدبلجة.</string>
 </resources>

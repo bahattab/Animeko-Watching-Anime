@@ -89,12 +89,14 @@ kotlin {
         implementation(libs.slf4j.simple)
     }
     sourceSets.getByName("jvmMain").dependencies {
-        // Android 与桌面端的 onnxruntime 提供相同的 Java API, 运行时各自使用下面声明的构件
+        // Android 与桌面端的 onnxruntime 和 litertlm 提供相同的 API, 运行时各自使用下面声明的构件
         compileOnly(libs.onnxruntime)
+        compileOnly(libs.litertlm.jvm)
     }
     sourceSets.desktopMain {
         dependencies {
             implementation(libs.onnxruntime)
+            implementation(libs.litertlm.jvm)
             // 判断的是构建主机, 所以 Windows ARM64 包必须在 ARM64 机器上原生构建, 无法从 x64 交叉打包.
             if (getOs() == Os.Windows && getArch() == Arch.AARCH64) {
                 // AndroidX sqlite-bundled-jvm 没有 Windows ARM64 native 库, 这里补上本机编译的 sqliteJni.dll.
@@ -118,6 +120,7 @@ kotlin {
     sourceSets.androidMain.dependencies {
         implementation(libs.androidx.browser)
         implementation(libs.onnxruntime.android)
+        implementation(libs.litertlm.android)
         api(libs.datastore) // PlatformDataStoreManagerAndroid (data/persistent, 自 :app:shared 搬迁)
         api(libs.datastore.preferences)
         api(libs.androidx.lifecycle.runtime.ktx)

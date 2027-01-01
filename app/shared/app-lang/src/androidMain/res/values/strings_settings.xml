@@ -90,7 +90,7 @@
     <string name="settings_app_translation_server_key_description">Only needed if your server requires one</string>
     <string name="settings_live_dubbing">Live dubbing (trial)</string>
     <string name="settings_live_dubbing_enable">Dub Japanese speech</string>
-    <string name="settings_live_dubbing_description">Replaces the dialogue with an AI-generated voice while you watch. Speech is recognized and spoken on this device. The recognized text is sent to the translation service. Uses extra data and battery.</string>
+    <string name="settings_live_dubbing_description">Replaces the dialogue with an AI-generated voice while you watch. Speech is recognized and spoken on this device. The translation method below decides where the text goes. Uses extra data and battery.</string>
     <string name="settings_live_dubbing_language">Dubbing language</string>
     <string name="settings_live_dubbing_language_arabic">Arabic</string>
     <string name="settings_live_dubbing_language_english">English</string>
@@ -99,7 +99,7 @@
     <string name="settings_live_dubbing_voice_male">Male</string>
     <string name="settings_live_dubbing_original_volume">Original volume while dubbing</string>
     <string name="settings_live_dubbing_download">Download and turn on automatically (%1$s)</string>
-    <string name="settings_live_dubbing_download_description">One tap downloads the voice models over Wi-Fi, then turns dubbing on. Needed once. Dubbing then needs about 1 GB of free memory. Models: Supertonic 3 (OpenRAIL-M), ReazonSpeech (Apache-2.0), Silero VAD (MIT). Do not use the generated voice to deceive or impersonate others.</string>
+    <string name="settings_live_dubbing_download_description">One tap downloads the voice models over Wi-Fi, then turns dubbing on. Needed once. Dubbing then needs about 1 GB of free memory. Models: Supertonic 3 (OpenRAIL-M), ReazonSpeech (Apache-2.0), Silero VAD (MIT), CATT (Apache-2.0). Do not use the generated voice to deceive or impersonate others.</string>
     <string name="settings_live_dubbing_download_failed">The download failed. It continues where it stopped.</string>
     <string name="settings_live_dubbing_downloading">Downloading voice models</string>
     <string name="settings_live_dubbing_cancel_download">Stop download</string>
@@ -117,4 +117,26 @@
     <string name="settings_live_dubbing_use_mobile_data">Download now with mobile data</string>
     <string name="settings_live_dubbing_waiting_wifi">Waiting for Wi-Fi</string>
     <string name="settings_live_dubbing_waiting_wifi_description">The download starts by itself when you are on Wi-Fi.</string>
+    <string name="settings_live_dubbing_translation">Translation method</string>
+    <string name="settings_live_dubbing_translation_on_device">Model on this device</string>
+    <string name="settings_live_dubbing_translation_api">Your AI service (API)</string>
+    <string name="settings_live_dubbing_translation_online">Free online translation</string>
+    <string name="settings_live_dubbing_translation_on_device_description">Understands context, private and free. Japanese is translated on this device; for Arabic, the English text then goes to the online translation service. The online service also fills in when this device is too slow. Downloads %1$s once and uses twice that much storage. Needs about 8 GB of memory. Model: Hy-MT3 (Apache-2.0).</string>
+    <string name="settings_live_dubbing_translation_api_description">Usually the best meaning, and fast on any device. Needs your own key. The dialogue text is sent to the service you choose, which may charge you.</string>
+    <string name="settings_live_dubbing_translation_online_description">Works on any device without a key, but is often too literal.</string>
+    <string name="settings_live_dubbing_translation_downloading">Downloading the translation model</string>
+    <string name="settings_live_dubbing_translation_downloading_note">The online translation is used until the download finishes.</string>
+    <string name="settings_live_dubbing_api_provider">AI service</string>
+    <string name="settings_live_dubbing_api_provider_custom">Other (OpenAI-compatible)</string>
+    <string name="settings_live_dubbing_api_url">Server address</string>
+    <string name="settings_live_dubbing_api_url_description">For example http://192.168.1.5:11434/v1 for Ollama</string>
+    <string name="settings_live_dubbing_api_model">Model</string>
+    <string name="settings_live_dubbing_api_model_description">Leave empty to use the default model</string>
+    <string name="settings_live_dubbing_api_key">API key</string>
+    <string name="settings_live_dubbing_api_key_description">Saved in the app settings and sent only to this service</string>
+    <string name="settings_live_dubbing_translation_try">Try this method</string>
+    <string name="settings_live_dubbing_translation_try_description">Translates a sample line so you can compare the methods</string>
+    <string name="settings_live_dubbing_translation_trying">Translating the sample…</string>
+    <string name="settings_live_dubbing_translation_try_failed">This method did not work. Check the connection, and the key and model if you use an AI service.</string>
+    <string name="settings_live_dubbing_status_api_failed">Your AI service is not responding. Check its key and model in the dubbing settings.</string>
 </resources>

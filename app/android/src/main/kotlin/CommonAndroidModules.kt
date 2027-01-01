@@ -9,6 +9,9 @@
 
 package me.him188.ani.android
 
+import android.app.ActivityManager
+import android.os.Process
+import androidx.core.content.getSystemService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -69,6 +72,9 @@ fun getCommonAndroidModules(coroutineScope: CoroutineScope) = module {
             hlsPlaybackPreparer = get(),
             meteredNetworkDetector = get(),
             backgroundScope = coroutineScope,
+            supportsOnDeviceTranslation = Process.is64Bit(),
+            totalMemoryBytes = ActivityManager.MemoryInfo()
+                .also(androidContext().getSystemService<ActivityManager>()!!::getMemoryInfo).totalMem,
         )
     }
 }

@@ -22,6 +22,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import me.him188.ani.app.data.models.preference.DubbingLanguage
+import me.him188.ani.app.data.models.preference.DubbingTranslation
 import me.him188.ani.app.data.models.preference.LiveDubbingSettings
 import me.him188.ani.app.domain.cast.CastMediaPublisher
 import me.him188.ani.app.domain.cast.transcode.FFmpegKitCastFFmpeg
@@ -30,14 +32,17 @@ import me.him188.ani.app.domain.media.hls.HlsPlaybackPreparer
 import me.him188.ani.app.domain.translation.TranslationBackend
 import me.him188.ani.utils.io.SystemPaths
 import me.him188.ani.utils.io.createTempDirectory
+import me.him188.ani.utils.ktor.ScopedHttpClient
 import me.him188.ani.utils.logging.info
 import me.him188.ani.utils.logging.logger
 import me.him188.ani.utils.logging.warn
 import org.openani.mediamp.MediampPlayer
 import org.openani.mediamp.features.PlaybackSpeed
 import org.openani.mediamp.source.MediaData
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
+import kotlin.time.measureTimedValue
 
 sealed interface LiveDubbingStatus {
     /** 没有在配音. */
@@ -64,12 +69,15 @@ fun interface OriginalVolumeController {
 /**
  * 即时配音: 在播放时把日语对白换成阿拉伯语或英语的合成语音.
  *
- * 对白的识别和语音合成在本机进行, 识别出的文字由用户设置的翻译服务翻译.
+ * 对白的识别和语音合成在本机进行, 识别出的文字按 [DubbingTranslation] 翻译.
  * 只在支持的平台上注册到 Koin, 其他平台取不到这个服务.
  *
  * @param createEngine 从模型目录加载模型. 耗时数秒.
  * @param createOutput 创建语音的播放设备.
- * @param translationBackend 当前设置对应的翻译服务.
+ * @param translationBackend 翻译设置中选择的网络翻译服务.
+ * @param httpClient 用于访问用户自己的 AI 服务.
+ * @param onDeviceTranslation 本机翻译模型, 当前设备无法运行时为 `null`.
+ * @param addDiacritics 为阿拉伯语加上标音, 供试译时显示. 配音时由 [DubbingEngine.synthesize] 处理.
  */
 class LiveDubbingService internal constructor(
     val models: DubbingModelManager,
@@ -79,6 +87,9 @@ class LiveDubbingService internal constructor(
     private val createOutput: () -> DubbingAudioOutput,
     private val volumeController: OriginalVolumeController,
     private val translationBackend: Flow<TranslationBackend>,
+    private val httpClient: ScopedHttpClient,
+    val onDeviceTranslation: OnDeviceTranslation? = null,
+    private val addDiacritics: suspend (String) -> String = { it },
 ) {
     constructor(
         models: DubbingModelManager,
@@ -87,6 +98,9 @@ class LiveDubbingService internal constructor(
         createOutput: () -> DubbingAudioOutput,
         volumeController: OriginalVolumeController,
         translationBackend: Flow<TranslationBackend>,
+        httpClient: ScopedHttpClient,
+        onDeviceTranslation: OnDeviceTranslation?,
+        addDiacritics: suspend (String) -> String,
         httpClientProvider: HttpClientProvider,
         hlsPlaybackPreparer: HlsPlaybackPreparer,
     ) : this(
@@ -96,7 +110,7 @@ class LiveDubbingService internal constructor(
             CastMediaPublisher(httpClientProvider, hlsPlaybackPreparer),
             createDirectory = { SystemPaths.createTempDirectory("ani-dubbing") },
         )::open,
-        createOutput, volumeController, translationBackend,
+        createOutput, volumeController, translationBackend, httpClient, onDeviceTranslation, addDiacritics,
     )
 
     private val _status = MutableStateFlow<LiveDubbingStatus>(LiveDubbingStatus.Idle)
@@ -131,6 +145,59 @@ class LiveDubbingService internal constructor(
         }
     }
 
+    /**
+     * 实际使用的翻译方式. 用户没有选择时, 性能足够的设备使用本机模型.
+     */
+    fun translationOf(settings: LiveDubbingSettings): DubbingTranslation = when (settings.translation) {
+        DubbingTranslation.API -> DubbingTranslation.API
+        DubbingTranslation.ONLINE -> DubbingTranslation.ONLINE
+        DubbingTranslation.ON_DEVICE ->
+            if (onDeviceTranslation != null) DubbingTranslation.ON_DEVICE else DubbingTranslation.ONLINE
+
+        null ->
+            if (onDeviceTranslation?.isRecommended == true) DubbingTranslation.ON_DEVICE else DubbingTranslation.ONLINE
+    }
+
+    /**
+     * 用当前的翻译方式翻译一段固定的对白, 让用户比较各种方式的效果和速度.
+     * 失败时抛出异常, 包括只能用网络翻译服务代替时.
+     */
+    suspend fun translateSample(settings: LiveDubbingSettings): TranslationSample {
+        val (translation, elapsed) = measureTimedValue {
+            createTranslator(settings).use { translator ->
+                translator.translate(SAMPLE_LINES, availableMillis = Long.MAX_VALUE)
+                    .also { check(!translator.usedFallback) { "The selected translation method did not answer" } }
+            }
+        }
+        val text = translation.joinToString(" ")
+        return TranslationSample(
+            SAMPLE_LINES.joinToString("。", postfix = "。"),
+            if (settings.language == DubbingLanguage.ARABIC) addDiacritics(text) else text,
+            elapsed,
+        )
+    }
+
+    /** 删除全部模型. */
+    suspend fun deleteModels() {
+        onDeviceTranslation?.models?.delete()
+        models.delete()
+    }
+
+    private suspend fun createTranslator(settings: LiveDubbingSettings): DubbingTranslator {
+        val online = translationBackend.first()
+        return when (translationOf(settings)) {
+            DubbingTranslation.ONLINE -> OnlineDubbingTranslator(online, settings.language)
+            DubbingTranslation.API -> ApiDubbingTranslator(httpClient, settings.api, online, settings.language)
+            DubbingTranslation.ON_DEVICE -> {
+                val onDevice = checkNotNull(onDeviceTranslation)
+                OnDeviceDubbingTranslator(
+                    isReady = { onDevice.models.state.value == DubbingModelState.Ready },
+                    onDevice.loadGenerator, online, settings.language,
+                )
+            }
+        }
+    }
+
     private suspend fun dubOnce(player: MediampPlayer, data: MediaData, settings: LiveDubbingSettings): Nothing {
         val engine = try {
             createEngine()
@@ -141,13 +208,10 @@ class LiveDubbingService internal constructor(
         }
         try {
             openSource(data).use { source ->
-                val backend = translationBackend.first()
-                val pipeline = LiveDubbingPipeline(
-                    engine, source,
-                    translate = { backend.translate(it, SOURCE_LANGUAGE, settings.language.code) },
-                    settings.language, settings.voice,
-                )
-                createOutput().use { output -> play(player, pipeline, output, settings.originalVolume) }
+                createTranslator(settings).use { translator ->
+                    val pipeline = LiveDubbingPipeline(engine, source, translator, settings.language, settings.voice)
+                    createOutput().use { output -> play(player, pipeline, output, settings.originalVolume) }
+                }
             }
         } finally {
             withContext(NonCancellable) { engine.close() }
@@ -225,7 +289,7 @@ class LiveDubbingService internal constructor(
 
     private companion object {
         private val logger = logger<LiveDubbingService>()
-        const val SOURCE_LANGUAGE = "ja"
+        val SAMPLE_LINES = listOf("俺だって悔しかったんだよ", "だから次は絶対に一人で行くな")
         val TICK = 50.milliseconds
         val FAILURE_RETRY_DELAY = 30.seconds
         const val BACKWARD_JUMP_MILLIS = 500L
@@ -233,3 +297,17 @@ class LiveDubbingService internal constructor(
         const val TOO_SLOW_LINES = 3
     }
 }
+
+/**
+ * 本机的翻译模型.
+ *
+ * @property isRecommended 设备的性能足以默认使用它.
+ */
+class OnDeviceTranslation internal constructor(
+    val models: DubbingModelManager,
+    val autoDownloader: DubbingModelAutoDownloader,
+    val isRecommended: Boolean,
+    internal val loadGenerator: suspend () -> TextGenerator,
+)
+
+class TranslationSample(val original: String, val translation: String, val elapsed: Duration)
