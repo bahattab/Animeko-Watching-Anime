@@ -70,6 +70,7 @@ import me.him188.ani.app.ui.lang.tv_player_scroll_reveal_hint
 import me.him188.ani.tv.ui.episode.presentation.TvPlaybackCommand
 import me.him188.ani.tv.ui.episode.presentation.TvPlaybackSnapshot
 import me.him188.ani.tv.ui.episode.presentation.TvPlayerPresentationState
+import me.him188.ani.tv.ui.episode.presentation.TvPlayerPanel
 import me.him188.ani.tv.ui.foundation.theme.AniTvTheme
 import me.him188.ani.tv.ui.watchtogether.TvTogetherState
 import org.openani.mediamp.MediaStatus
@@ -105,8 +106,7 @@ class TvPlayerCommentsUiTest {
         }
         val fixture = Fixture(emptyList(), pager.flow)
         showPlayer(fixture)
-        key(Key.DirectionUp)
-        key(Key.DirectionRight)
+        focusCommentsChip()
         key(Key.DirectionCenter)
         onNodeWithTag("tv-comments-loading").assertIsDisplayed()
         onNodeWithTag("tv-comment-placeholder-0", useUnmergedTree = true).assertIsDisplayed().assertHasNoClickAction()
@@ -150,8 +150,7 @@ class TvPlayerCommentsUiTest {
         }
         val fixture = Fixture(emptyList(), pager.flow)
         showPlayer(fixture)
-        key(Key.DirectionUp)
-        key(Key.DirectionRight)
+        focusCommentsChip()
         key(Key.DirectionCenter)
         waitUntil(timeoutMillis = 5_000) { onAllNodes(hasTestTag("tv-comments-retry")).fetchSemanticsNodes().isNotEmpty() }
         onNodeWithText(playerTestString(Lang.comment_empty_title)).assertDoesNotExist()
@@ -188,8 +187,7 @@ class TvPlayerCommentsUiTest {
         }
         val fixture = Fixture(emptyList(), pager.flow)
         showPlayer(fixture)
-        key(Key.DirectionUp)
-        key(Key.DirectionRight)
+        focusCommentsChip()
         key(Key.DirectionCenter)
         waitForText("已经加载的评论")
         onNodeWithTag("tv-comment-first").assertIsFocused()
@@ -333,10 +331,14 @@ class TvPlayerCommentsUiTest {
         }
     }
 
+    private fun AniComposeUiTest.focusCommentsChip() {
+        key(Key.DirectionUp)
+        repeat(TvPlayerPanel.entries.indexOf(TvPlayerPanel.Comments)) { key(Key.DirectionRight) }
+    }
+
     private fun AniComposeUiTest.openComments() {
         onNodeWithTag("tv-player-seekbar").assertIsFocused()
-        key(Key.DirectionUp)
-        key(Key.DirectionRight)
+        focusCommentsChip()
         key(Key.DirectionCenter)
         waitUntil(timeoutMillis = 5_000) { onAllNodesWithComment().fetchSemanticsNodes().isNotEmpty() }
     }
