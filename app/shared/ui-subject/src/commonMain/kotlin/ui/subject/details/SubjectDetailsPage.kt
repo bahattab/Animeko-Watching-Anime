@@ -153,6 +153,7 @@ import me.him188.ani.app.ui.subject.AiringLabelState
 import me.him188.ani.app.ui.subject.SubjectProgressState
 import me.him188.ani.app.ui.subject.collection.components.EditableSubjectCollectionTypeButton
 import me.him188.ani.app.ui.subject.details.autodownload.AutoDownloadSheet
+import me.him188.ani.app.ui.subject.details.autodownload.rememberIsAutoDownloadOn
 import me.him188.ani.app.ui.subject.details.components.CollectionData
 import me.him188.ani.app.ui.subject.details.components.SeasonTag
 import me.him188.ani.app.ui.subject.details.components.SelectEpisodeButtons
@@ -324,6 +325,7 @@ private fun SubjectDetailsPage(
     ImageViewerBackHandler(imageViewer)
 
     val uiState by state.uiState.collectAsStateWithLifecycle()
+    val isAutoDownloadOn = rememberIsAutoDownloadOn(uiState.subjectId)
     val onEpisodeLongClick: (EpisodeListItem) -> Unit = {
         onEpisodeCollectionUpdate(
             SetEpisodeCollectionTypeRequest(
@@ -417,6 +419,7 @@ private fun SubjectDetailsPage(
                     onShowComments = { showComments = true },
                     onClickCache = { navigator.navigateSubjectCaches(uiState.subjectId) },
                     onClickAutoDownload = { showAutoDownload = true },
+                    isAutoDownloadOn = isAutoDownloadOn,
                     modifier = modifier,
                     showTopBar = showTopBar,
                     windowInsets = windowInsets,
@@ -513,6 +516,7 @@ private fun SubjectDetailsPage(
                         onShowEpisodeList = { showSelectEpisode = true },
                         onClickCache = { navigator.navigateSubjectCaches(uiState.subjectId) },
                         onClickAutoDownload = { showAutoDownload = true },
+                        isAutoDownloadOn = isAutoDownloadOn,
                         modifier = Modifier
                             .nestedScrollWorkaround(state.detailsTabLazyListState),
                         listState = state.detailsTabLazyListState,

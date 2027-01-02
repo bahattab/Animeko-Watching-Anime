@@ -12,16 +12,21 @@ package me.him188.ani.android
 import android.content.Intent
 import android.os.Environment
 import android.widget.Toast
+import androidx.lifecycle.ProcessLifecycleOwner
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.runBlocking
 import kotlinx.io.files.Path
 import me.him188.ani.R
+import me.him188.ani.android.episode.AndroidEpisodeNotificationPresenter
+import me.him188.ani.android.episode.EpisodeCheckJobScheduler
 import me.him188.ani.android.navigation.AndroidBrowserNavigator
 import me.him188.ani.android.provider.ExternalContentProviderFactoryImpl
 import me.him188.ani.app.data.persistent.database.AniDatabase
 import me.him188.ani.app.data.repository.user.SettingsRepository
+import me.him188.ani.app.domain.autodownload.EpisodeAutomation
+import me.him188.ani.app.domain.autodownload.event.EpisodeNotificationPresenter
 import me.him188.ani.app.domain.foundation.HttpClientProvider
 import me.him188.ani.app.domain.foundation.ScopedHttpClientUserAgent
 import me.him188.ani.app.domain.foundation.get
@@ -73,6 +78,7 @@ import me.him188.ani.utils.logging.info
 import me.him188.ani.utils.logging.logger
 import me.him188.ani.utils.logging.warn
 import org.koin.android.ext.koin.androidContext
+import org.koin.dsl.bind
 import org.koin.dsl.module
 import java.io.File
 import kotlin.concurrent.thread
@@ -196,4 +202,9 @@ fun getAndroidModules(
     single<ExternalContentProviderFactory> {
         ExternalContentProviderFactoryImpl(get())
     }
+
+    single<EpisodeNotificationPresenter> { AndroidEpisodeNotificationPresenter(androidContext()) }
+    single {
+        EpisodeCheckJobScheduler(androidContext(), get(), ProcessLifecycleOwner.get().lifecycle)
+    } bind EpisodeAutomation::class
 }

@@ -85,7 +85,10 @@ with [Bangumi][Bangumi], combines many video sources, and supports downloads and
 ### Offline viewing
 
 - Episodes from every source can be downloaded.
-- "Auto download" on a show's page subscribes to it on your own [Auto-Bangumi](https://github.com/EstrellaXD/Auto_Bangumi) 4 server, which downloads the released episodes and then each new one. The first time, enter the server address and an API token created in Auto-Bangumi.
+- "Auto download" on a show's page downloads its new episodes by itself, with the release group, quality and subtitle language you choose. It can fill in earlier episodes and replace a release with its corrected version (v2). No server is needed. Manage the shows in Settings → Auto download. Phones and computers only.
+- Notifications when a new episode of a show you are watching is out and when a download finishes, on the device and, if you like, through Telegram, Discord, ntfy, Gotify, Pushover, Bark or your own webhook.
+- On a computer, finished episodes can be organised into a folder that Jellyfin, Emby, Plex and Kodi recognise, without using extra space when it is on the same disk.
+- If you already run an [Auto-Bangumi](https://github.com/EstrellaXD/Auto_Bangumi) 4 server, the same button can subscribe there instead.
 
 | <img src=".readme/images/en/cache-list.png" alt="" width="200"/> |
 |:---:|

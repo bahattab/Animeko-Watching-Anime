@@ -20,6 +20,7 @@ import me.him188.ani.app.data.repository.WindowStateRepository
 import me.him188.ani.app.data.repository.WindowStateRepositoryImpl
 import me.him188.ani.app.data.repository.user.Settings
 import me.him188.ani.app.data.repository.user.SettingsRepository
+import me.him188.ani.app.domain.autodownload.event.EpisodeNotificationPresenter
 import me.him188.ani.app.domain.dubbing.JavaSoundDubbingOutput
 import me.him188.ani.app.domain.dubbing.LiveDubbingService
 import me.him188.ani.app.domain.dubbing.createLiveDubbingService
@@ -71,6 +72,7 @@ import me.him188.ani.utils.logging.logger
 import me.him188.ani.utils.platform.Arch
 import me.him188.ani.utils.platform.Platform
 import me.him188.ani.utils.platform.currentPlatformDesktop
+import org.koin.dsl.bind
 import org.koin.dsl.module
 import org.openani.mediamp.MediampPlayerFactory
 import org.openani.mediamp.MediampPlayerFactoryLoader
@@ -168,6 +170,7 @@ fun getDesktopModules(getContext: () -> DesktopContext, scope: CoroutineScope) =
     }
     single<UpdateInstaller> { DesktopUpdateInstaller.currentOS() }
     single<PermissionManager> { GrantedPermissionManager }
+    single { DesktopEpisodeNotificationPresenter(scope) } bind EpisodeNotificationPresenter::class
     single<WindowStateRepository> { WindowStateRepositoryImpl(getContext().dataStores.savedWindowStateStore) }
     single<AppTerminator> { DefaultAppTerminator }
     // ONNX Runtime 的 Java 构件没有 Windows ARM64 的 native 库

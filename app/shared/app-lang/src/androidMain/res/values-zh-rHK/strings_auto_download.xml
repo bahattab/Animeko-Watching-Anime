@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_tab_auto_download">自動下載</string>
+    <string name="auto_download_enable">自動下載新劇集</string>
+    <string name="auto_download_enable_description">應用程式會自行尋找並下載每一集新劇集，不需要伺服器。</string>
+    <string name="auto_download_is_on">已開啟自動下載</string>
+    <string name="auto_download_group">字幕組（可選）</string>
+    <string name="auto_download_group_hint">留空則接受任何字幕組</string>
+    <string name="auto_download_resolution">解像度</string>
+    <string name="auto_download_subtitle_language">字幕語言</string>
+    <string name="auto_download_any">不限</string>
+    <string name="auto_download_aired">同時下載之前播出且未看過的劇集</string>
+    <string name="auto_download_check_now">立即檢查</string>
+    <string name="auto_download_last_checked">上次檢查：%1$s</string>
+    <string name="auto_download_use_server">使用我的 Auto-Bangumi 伺服器</string>
+    <string name="auto_download_back">返回</string>
+    <string name="auto_download_status_paused">已暫停</string>
+    <string name="auto_download_status_up_to_date">已是最新</string>
+    <string name="auto_download_status_checking">正在尋找新劇集…</string>
+    <string name="auto_download_status_added">已加入 %1$d 集到下載</string>
+    <string name="auto_download_status_waiting_release">%1$d 集暫無符合要求的資源，稍後會再次尋找。</string>
+    <string name="auto_download_status_waiting_wifi">正在等待 Wi-Fi</string>
+    <string name="auto_download_status_failed">檢查失敗，稍後會重試。</string>
+    <string name="auto_download_status_failed_reason">檢查失敗：%1$s</string>
+    <string name="settings_auto_download_shows">自動下載的條目</string>
+    <string name="settings_auto_download_empty">還沒有條目。開啟一部番劇，點擊「自動下載」即可加入。</string>
+    <string name="settings_auto_download_check_all">立即檢查全部</string>
+    <string name="settings_auto_download_switch">自動下載 %1$s</string>
+    <string name="settings_auto_download_remove">移除 %1$s</string>
+    <string name="settings_auto_download_remove_title">停止自動下載該條目？</string>
+    <string name="settings_auto_download_remove_description">將不再下載 %1$s 的新劇集，已下載的劇集會保留。</string>
+    <string name="settings_auto_download_remove_confirm">移除</string>
+    <string name="settings_auto_download_options">自動下載選項</string>
+    <string name="settings_auto_download_interval">檢查間隔（小時）</string>
+    <string name="settings_auto_download_metered">允許使用流動數據</string>
+    <string name="settings_auto_download_metered_description">關閉時，新劇集會等到連接 Wi-Fi 後再下載。</string>
+    <string name="settings_auto_download_revision">替換為修正版</string>
+    <string name="settings_auto_download_revision_description">字幕組發佈修正版（v2）時，下載修正版並刪除舊版。</string>
+    <string name="settings_auto_download_excluded">排除關鍵字</string>
+    <string name="settings_auto_download_excluded_description">標題包含其中任何一個詞的資源不會被自動下載。</string>
+    <string name="settings_auto_download_excluded_add">加入關鍵字</string>
+</resources>

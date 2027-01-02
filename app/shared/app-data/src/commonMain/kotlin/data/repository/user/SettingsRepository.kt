@@ -26,6 +26,9 @@ import me.him188.ani.app.data.models.danmaku.DanmakuTextConversionOverrides
 import me.him188.ani.app.data.models.preference.AnalyticsSettings
 import me.him188.ani.app.data.models.preference.AnitorrentConfig
 import me.him188.ani.app.data.models.preference.AutoBangumiConfig
+import me.him188.ani.app.data.models.preference.AutoDownloadSettings
+import me.him188.ani.app.data.models.preference.EpisodeNotificationSettings
+import me.him188.ani.app.data.models.preference.MediaLibrarySettings
 import me.him188.ani.app.data.models.preference.DanmakuSettings
 import me.him188.ani.app.data.models.preference.DebugSettings
 import me.him188.ani.app.data.models.preference.MediaCacheSettings
@@ -106,6 +109,9 @@ interface SettingsRepository {
     val watchTogetherSettings: Settings<WatchTogetherSettings>
     val notificationSettings: Settings<NotificationSettings>
     val autoBangumiConfig: Settings<AutoBangumiConfig>
+    val autoDownloadSettings: Settings<AutoDownloadSettings>
+    val episodeNotificationSettings: Settings<EpisodeNotificationSettings>
+    val mediaLibrarySettings: Settings<MediaLibrarySettings>
 }
 
 @Stable
@@ -306,6 +312,24 @@ class PreferencesRepositoryImpl(
         "autoBangumiConfig",
         AutoBangumiConfig.serializer(),
         default = { AutoBangumiConfig.Default },
+    )
+
+    override val autoDownloadSettings: Settings<AutoDownloadSettings> = SerializablePreference(
+        "autoDownloadSettings",
+        AutoDownloadSettings.serializer(),
+        default = { AutoDownloadSettings.Default },
+    )
+
+    override val episodeNotificationSettings: Settings<EpisodeNotificationSettings> = SerializablePreference(
+        "episodeNotificationSettings",
+        EpisodeNotificationSettings.serializer(),
+        default = { EpisodeNotificationSettings.Default },
+    )
+
+    override val mediaLibrarySettings: Settings<MediaLibrarySettings> = SerializablePreference(
+        "mediaLibrarySettings",
+        MediaLibrarySettings.serializer(),
+        default = { MediaLibrarySettings.Default },
     )
 
     private companion object {

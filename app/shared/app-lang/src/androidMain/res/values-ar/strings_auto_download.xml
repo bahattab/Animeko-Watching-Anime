@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_tab_auto_download">التنزيل التلقائي</string>
+    <string name="auto_download_enable">تنزيل الحلقات الجديدة تلقائيًا</string>
+    <string name="auto_download_enable_description">يبحث التطبيق عن كل حلقة جديدة وينزّلها بنفسه، دون الحاجة إلى خادم.</string>
+    <string name="auto_download_is_on">التنزيل التلقائي مفعّل</string>
+    <string name="auto_download_group">فريق الترجمة (اختياري)</string>
+    <string name="auto_download_group_hint">اتركه فارغًا لقبول أي فريق</string>
+    <string name="auto_download_resolution">الدقة</string>
+    <string name="auto_download_subtitle_language">لغة الترجمة</string>
+    <string name="auto_download_any">بلا تفضيل</string>
+    <string name="auto_download_aired">تنزيل الحلقات السابقة التي لم أشاهدها أيضًا</string>
+    <string name="auto_download_check_now">التحقق الآن</string>
+    <string name="auto_download_last_checked">آخر تحقق: %1$s</string>
+    <string name="auto_download_use_server">استخدام خادم Auto-Bangumi</string>
+    <string name="auto_download_back">رجوع</string>
+    <string name="auto_download_status_paused">متوقف مؤقتًا</string>
+    <string name="auto_download_status_up_to_date">لا توجد حلقات جديدة</string>
+    <string name="auto_download_status_checking">جارٍ البحث عن حلقات جديدة…</string>
+    <string name="auto_download_status_added">الحلقات المضافة إلى التنزيلات: %1$d</string>
+    <string name="auto_download_status_waiting_release">الحلقات التي تنتظر صدور ملف مطابق: %1$d</string>
+    <string name="auto_download_status_waiting_wifi">في انتظار Wi-Fi</string>
+    <string name="auto_download_status_failed">تعذّر التحقق. سيحاول التطبيق مجددًا لاحقًا.</string>
+    <string name="auto_download_status_failed_reason">تعذّر التحقق: %1$s</string>
+    <string name="settings_auto_download_shows">الأعمال التي تُنزَّل تلقائيًا</string>
+    <string name="settings_auto_download_empty">لا توجد أعمال بعد. افتح صفحة أي عمل واضغط «تنزيل تلقائي» لإضافته.</string>
+    <string name="settings_auto_download_check_all">التحقق من الكل الآن</string>
+    <string name="settings_auto_download_switch">التنزيل التلقائي: %1$s</string>
+    <string name="settings_auto_download_remove">إزالة %1$s</string>
+    <string name="settings_auto_download_remove_title">إيقاف التنزيل التلقائي لهذا العمل؟</string>
+    <string name="settings_auto_download_remove_description">لن تُنزَّل الحلقات الجديدة من %1$s بعد الآن. تبقى الحلقات المنزّلة لديك.</string>
+    <string name="settings_auto_download_remove_confirm">إزالة</string>
+    <string name="settings_auto_download_options">خيارات التنزيل التلقائي</string>
+    <string name="settings_auto_download_interval">عدد الساعات بين كل تحقق وآخر</string>
+    <string name="settings_auto_download_metered">السماح ببيانات الهاتف</string>
+    <string name="settings_auto_download_metered_description">عند الإيقاف، تنتظر الحلقات الجديدة الاتصال بشبكة Wi-Fi.</string>
+    <string name="settings_auto_download_revision">الاستبدال بالنسخ المصحّحة</string>
+    <string name="settings_auto_download_revision_description">عندما يُصدر الفريق نسخة مصحّحة من الحلقة (v2)، ينزّلها التطبيق ويحذف القديمة.</string>
+    <string name="settings_auto_download_excluded">الكلمات المستبعدة</string>
+    <string name="settings_auto_download_excluded_description">لا يُنزَّل تلقائيًا أي إصدار يحتوي عنوانه على إحدى هذه الكلمات.</string>
+    <string name="settings_auto_download_excluded_add">إضافة كلمة</string>
+</resources>

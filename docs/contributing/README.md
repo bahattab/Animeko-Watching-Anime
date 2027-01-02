@@ -40,6 +40,7 @@
 - [投屏](code/cast.md)
 - [即时配音](code/live-dubbing.md)
     - [互通测试](code/cast-interop-testing.md)
+- [自动下载与剧集通知](code/auto-download.md)
 - [Media Framework](code/media-framework.md)
     - [MediaSource](code/media/media-source.md)
     - [MediaSelector](code/media/media-selector.md)

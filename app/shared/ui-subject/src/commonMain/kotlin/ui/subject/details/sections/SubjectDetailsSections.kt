@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.AccountTree
+import androidx.compose.material.icons.rounded.CloudDone
 import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material3.Icon
@@ -45,6 +46,7 @@ import me.him188.ani.app.data.models.subject.Tag
 import me.him188.ani.app.ui.foundation.OutlinedTag
 import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
+import me.him188.ani.app.ui.lang.auto_download_is_on
 import me.him188.ani.app.ui.lang.subject_auto_download
 import me.him188.ani.app.ui.lang.subject_details_air_date
 import me.him188.ani.app.ui.lang.subject_details_air_date_format
@@ -163,23 +165,34 @@ fun SectionHeaderCacheButton(
     }
 }
 
-/** 选集区块标题行的 "自动下载" 入口, [showLabel] 同 [SectionHeaderCacheButton]. */
+/**
+ * 选集区块标题行的 "自动下载" 入口, [showLabel] 同 [SectionHeaderCacheButton].
+ *
+ * @param isOn 条目是否正在自动下载新剧集
+ */
 @Composable
 fun SectionHeaderAutoDownloadButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     showLabel: Boolean = true,
+    isOn: Boolean = false,
 ) {
     if (showLabel) {
         TextButton(onClick, modifier) {
-            Icon(Icons.Rounded.CloudDownload, contentDescription = null, Modifier.size(18.dp))
+            Icon(
+                if (isOn) Icons.Rounded.CloudDone else Icons.Rounded.CloudDownload,
+                contentDescription = if (isOn) stringResource(Lang.auto_download_is_on) else null,
+                Modifier.size(18.dp),
+            )
             Text(stringResource(Lang.subject_auto_download), Modifier.padding(start = 4.dp))
         }
     } else {
         IconButton(onClick, modifier) {
             Icon(
-                Icons.Rounded.CloudDownload,
-                contentDescription = stringResource(Lang.subject_auto_download),
+                if (isOn) Icons.Rounded.CloudDone else Icons.Rounded.CloudDownload,
+                contentDescription = stringResource(
+                    if (isOn) Lang.auto_download_is_on else Lang.subject_auto_download,
+                ),
                 tint = MaterialTheme.colorScheme.primary,
             )
         }

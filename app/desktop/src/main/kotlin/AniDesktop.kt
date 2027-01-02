@@ -564,6 +564,23 @@ object AniDesktop {
                     onDispose {}
                 }
 
+                LaunchedEffect(Unit) {
+                    koin.koin.get<DesktopEpisodeNotificationPresenter>().clicks.collect { notification ->
+                        trayState.restoreWindow()
+                        window.extendedState = window.extendedState and Frame.ICONIFIED.inv()
+                        window.toFront()
+                        window.requestFocus()
+                        val destination = notification.destination ?: return@collect
+                        val episodeId = destination.episodeId
+                        navigator.awaitBackStack()
+                        if (episodeId == null) {
+                            navigator.navigateSubjectDetails(destination.subjectId, placeholder = null)
+                        } else {
+                            navigator.navigateEpisodeDetails(destination.subjectId, episodeId)
+                        }
+                    }
+                }
+
                 SideEffect {
                     // 防止闪眼
                     window.background = java.awt.Color.BLACK

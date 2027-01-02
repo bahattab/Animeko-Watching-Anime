@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_notification_group">الإرسال إلى هاتفك أو محادثتك</string>
+    <string name="remote_notification_description">تصلك رسالة في تطبيق آخر عند عرض حلقة جديدة أو اكتمال تنزيل. ولا تتأثر هذه الرسائل بمفاتيح إشعارات النظام.</string>
+    <string name="remote_notification_add">إضافة خدمة</string>
+    <string name="remote_notification_type_webhook">رابط Webhook مخصص</string>
+    <string name="remote_notification_save">حفظ</string>
+    <string name="remote_notification_delete">حذف</string>
+    <string name="remote_notification_show_secret">إظهار</string>
+    <string name="remote_notification_hide_secret">إخفاء</string>
+    <string name="remote_notification_test">إرسال رسالة تجريبية</string>
+    <string name="remote_notification_test_success">أُرسلت الرسالة. تأكد من وصولها.</string>
+    <string name="remote_notification_error_credentials">لم تقبل الخدمة الرمز أو المفتاح أو العنوان. انسخه مرة أخرى.</string>
+    <string name="remote_notification_error_unreachable">تعذر الوصول إلى الخدمة. تحقق من العنوان والاتصال بالإنترنت وإعدادات الوكيل.</string>
+    <string name="remote_notification_error_rejected">لم تقبل الخدمة الرسالة (الرمز %1$s). تأكد من صحة جميع القيم أو حاول لاحقًا.</string>
+    <string name="remote_notification_error_other">تعذر إرسال الرسالة. تأكد من صحة جميع القيم.</string>
+    <string name="remote_notification_invalid_url">أدخل عنوانًا كاملًا يبدأ بـ http أو https</string>
+    <string name="remote_notification_invalid_topic">استخدم الحروف الإنجليزية والأرقام و - و _ فقط، بحد أقصى 64 حرفًا</string>
+    <string name="remote_notification_telegram_token">رمز البوت</string>
+    <string name="remote_notification_telegram_token_hint">أنشئ بوتًا عبر BotFather في تيليجرام وانسخ الرمز الذي يعطيك إياه</string>
+    <string name="remote_notification_telegram_chat">معرّف المحادثة</string>
+    <string name="remote_notification_telegram_chat_hint">أرسل رسالة إلى البوت، ثم افتح api.telegram.org/bot&lt;token&gt;/getUpdates في المتصفح وانسخ قيمة id داخل chat</string>
+    <string name="remote_notification_discord_url">رابط Webhook</string>
+    <string name="remote_notification_discord_url_hint">افتح إعدادات القناة في ديسكورد، ثم Integrations ثم Webhooks، وانسخ الرابط</string>
+    <string name="remote_notification_ntfy_topic">الموضوع</string>
+    <string name="remote_notification_ntfy_topic_hint">الموضوع الذي اشتركت فيه في تطبيق ntfy. اختر اسمًا يصعب تخمينه، فكل من يعرفه يستطيع قراءة الرسائل</string>
+    <string name="remote_notification_server_optional">عنوان الخادم (اختياري)</string>
+    <string name="remote_notification_server_optional_hint">اتركه فارغًا إلا إذا كان لديك خادم خاص</string>
+    <string name="remote_notification_ntfy_token">رمز الوصول (اختياري)</string>
+    <string name="remote_notification_ntfy_token_hint">للمواضيع المحمية فقط. أنشئه من صفحة الحساب في موقع ntfy</string>
+    <string name="remote_notification_gotify_server">عنوان الخادم</string>
+    <string name="remote_notification_gotify_server_hint">العنوان الذي تفتح به Gotify في المتصفح</string>
+    <string name="remote_notification_gotify_token">رمز التطبيق</string>
+    <string name="remote_notification_gotify_token_hint">افتح Apps في Gotify وأنشئ تطبيقًا ثم انسخ رمزه</string>
+    <string name="remote_notification_pushover_user">مفتاح المستخدم</string>
+    <string name="remote_notification_pushover_user_hint">يظهر في pushover.net بعد تسجيل الدخول</string>
+    <string name="remote_notification_pushover_token">رمز API</string>
+    <string name="remote_notification_pushover_token_hint">أنشئ تطبيقًا في pushover.net/apps/build وانسخ رمزه</string>
+    <string name="remote_notification_bark_key">مفتاح الجهاز</string>
+    <string name="remote_notification_bark_key_hint">افتح Bark على iPhone وانسخ الرمز الذي يلي عنوان الخادم في الرابط النموذجي</string>
+    <string name="remote_notification_webhook_url">العنوان</string>
+    <string name="remote_notification_webhook_url_hint">يستقبل طلب POST بصيغة JSON يتضمن event وtitle وmessage وsubject_name وepisode وغيرها</string>
+    <string name="remote_notification_message_aired">صدرت الحلقة %1$s</string>
+    <string name="remote_notification_message_downloaded">اكتمل تنزيل الحلقة %1$s وأصبحت جاهزة للمشاهدة</string>
+    <string name="remote_notification_message_test">هذه رسالة تجريبية. ستصلك الإشعارات هنا.</string>
+</resources>

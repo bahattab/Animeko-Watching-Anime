@@ -257,6 +257,7 @@ enum class SettingsTab {
 
     //    CACHE, // 自动缓存, 4.10 删除
     STORAGE,
+    AUTO_DOWNLOAD,
 
     SETTINGS_BACKUP,
 

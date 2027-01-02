@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="episode_notification_aired">Episode %1$s is out</string>
+    <string name="episode_notification_aired_many">New episodes: %1$s</string>
+    <string name="episode_notification_aired_title">New episodes</string>
+    <string name="episode_notification_downloaded">Episode %1$s is downloaded</string>
+    <string name="episode_notification_downloaded_many">Downloaded episodes: %1$s</string>
+    <string name="episode_notification_downloaded_title">Downloads finished</string>
+    <string name="episode_notification_channel">Episodes</string>
+    <string name="settings_episode_notification">Notifications on this device</string>
+    <string name="settings_episode_notification_new">New episodes</string>
+    <string name="settings_episode_notification_new_description">Tell me when a new episode of a show I am watching comes out.</string>
+    <string name="settings_episode_notification_downloaded">Finished downloads</string>
+    <string name="settings_episode_notification_downloaded_description">Tell me when an episode is ready to watch offline.</string>
+    <string name="settings_episode_notification_blocked">Notifications are turned off for this app</string>
+    <string name="settings_episode_notification_blocked_description">You will not see these notifications until you allow them.</string>
+    <string name="settings_episode_notification_open_settings">Open system settings</string>
+    <string name="episode_notification_open">Open</string>
+</resources>
