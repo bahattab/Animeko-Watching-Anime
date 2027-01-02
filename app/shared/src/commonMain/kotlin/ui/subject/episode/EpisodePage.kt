@@ -151,7 +151,9 @@ import me.him188.ani.app.ui.foundation.theme.AniTheme
 import me.him188.ani.app.ui.foundation.theme.LocalThemeSettings
 import me.him188.ani.app.ui.foundation.theme.isSystemInDarkThemeDetected
 import me.him188.ani.app.ui.foundation.theme.weaken
+import me.him188.ani.app.ui.foundation.widgets.BackNavigationIconButton
 import me.him188.ani.app.ui.foundation.widgets.LocalToaster
+import me.him188.ani.app.ui.foundation.widgets.PageLoadingIndicator
 import me.him188.ani.app.ui.foundation.widgets.showLoadError
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.danmaku_send_hidden_by_quality
@@ -369,7 +371,11 @@ private fun EpisodeScreenContent(
 
         when (val page = pageState.value) {
             null -> {
-                // TODO: EpisodePage loading
+                val navigator = LocalNavigator.current
+                Box(Modifier.fillMaxSize().windowInsetsPadding(windowInsets)) {
+                    PageLoadingIndicator()
+                    BackNavigationIconButton({ navigator.popBackStack() })
+                }
             }
 
             else -> {
@@ -1199,6 +1205,7 @@ private fun EpisodeVideo(
         danmakuEnabled = page.danmakuEnabled,
         onToggleDanmaku = { vm.setDanmakuEnabled(!page.danmakuEnabled) },
         videoLoadingStateFlow = vm.videoStatisticsFlow.map { it.videoLoadingState },
+        isSelectingMediaFlow = vm.mediaSourceLoadingFlow,
         fullscreenState = fullscreenState,
         alwaysOnTop = window.isAlwaysOnTop,
         onToggleAlwaysOnTop = {

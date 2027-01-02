@@ -249,6 +249,9 @@ class TvPlaybackSemanticsUiTest {
                 playerState = PlayerState(MediaStatus.Ready, true, false),
             )
         }
+        // 播放进度开始变化之前还没有画面
+        assertMessage(Lang.subject_episode_video_loading_buffering)
+        runOnIdle { state = state.copy(positionMillis = state.positionMillis + 100) }
         onNodeWithTag("tv-player-loading").assertDoesNotExist()
         runOnIdle { state = state.copy(playerState = state.playerState.copy(isBuffering = true)) }
         assertMessage(Lang.subject_episode_video_loading_buffering)

@@ -16,6 +16,7 @@ import android.widget.Toast
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.R as AppCompatR
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -143,6 +144,7 @@ class MainActivity : AniComponentActivity(), PictureInPictureHost {
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(AppCompatR.style.Theme_AppCompat_DayNight_NoActionBar) // 启动画面只用到应用开始绘制为止
         super.onCreate(savedInstanceState)
         handleStartIntent(intent)
 

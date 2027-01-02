@@ -29,6 +29,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.take
+import me.him188.ani.app.ui.foundation.widgets.LaunchIndicatorColor
 import me.him188.ani.app.data.models.preference.EpisodeProgressSettings
 import me.him188.ani.app.data.models.preference.SubjectAppearanceSettings
 import me.him188.ani.app.data.models.preference.ThemeSettings
@@ -70,6 +71,7 @@ import me.him188.ani.app.ui.foundation.text.LocalContentTranslator
 import me.him188.ani.app.ui.foundation.text.rememberContentTranslator
 import me.him188.ani.app.ui.foundation.theme.AniTheme
 import me.him188.ani.app.ui.foundation.theme.LocalThemeSettings
+import me.him188.ani.app.ui.foundation.widgets.PageLoadingIndicator
 import me.him188.ani.app.ui.lang.isRtl
 import me.him188.ani.torrent.pikpak.PikPakNotEnoughSpaceException
 import me.him188.ani.utils.ktor.ScopedHttpClient
@@ -156,7 +158,11 @@ fun AniApp(
 ) {
     val viewModel = viewModel { AniAppViewModel() }
     // 主题读好再进入 APP, 防止黑白背景闪烁
-    val appState = viewModel.appState.collectAsStateWithLifecycle(null).value ?: return
+    val appState = viewModel.appState.collectAsStateWithLifecycle(null).value
+    if (appState == null) {
+        PageLoadingIndicator(modifier, color = LaunchIndicatorColor)
+        return
+    }
 
     CompositionLocalProvider(
         LocalSketch provides rememberAniSketchInstance(appState.imageLoaderClient),

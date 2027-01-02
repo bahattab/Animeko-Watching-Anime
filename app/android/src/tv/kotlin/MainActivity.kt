@@ -14,6 +14,7 @@ import android.widget.Toast
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.R as AppCompatR
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -48,6 +49,7 @@ class MainActivity : AniComponentActivity() {
     private val aniNavigator = AniNavigator()
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(AppCompatR.style.Theme_AppCompat_DayNight_NoActionBar) // 启动画面只用到应用开始绘制为止
         super.onCreate(savedInstanceState)
         // 全面屏: 内容画到系统栏后面 (对齐参考版沉浸效果)
         enableEdgeToEdge(
