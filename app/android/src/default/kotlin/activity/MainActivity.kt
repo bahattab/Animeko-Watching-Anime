@@ -30,10 +30,15 @@ import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import me.him188.ani.android.BuildConfig
 import me.him188.ani.app.data.repository.RepositoryException
 import me.him188.ani.app.data.repository.user.QrLoginRepository
+import me.him188.ani.app.data.repository.user.SettingsRepository
 import me.him188.ani.app.domain.episode.EpisodeLink
 import me.him188.ani.app.domain.episode.ResolveEpisodeLinkUseCase
 import me.him188.ani.app.domain.foundation.LoadError
@@ -42,6 +47,7 @@ import me.him188.ani.app.pip.PIPModeChangedListener
 import me.him188.ani.app.pip.PictureInPictureHost
 import me.him188.ani.app.pip.UserLeaveHintListener
 import me.him188.ani.app.platform.AniComponentActivity
+import me.him188.ani.app.platform.PermissionManager
 import me.him188.ani.app.platform.rememberPlatformWindow
 import me.him188.ani.app.ui.exprovider.ExternalContentProviderFactory
 import me.him188.ani.app.ui.exprovider.LocalExternalContentProvider
@@ -58,9 +64,18 @@ import org.koin.android.ext.android.inject
 import java.util.concurrent.CopyOnWriteArrayList
 
 class MainActivity : AniComponentActivity(), PictureInPictureHost {
+    companion object {
+        /**
+         * 剧集链接所属的条目 id. 提供时不需要联网查询, 离线也能打开已下载的剧集.
+         */
+        const val EXTRA_SUBJECT_ID = "me.him188.ani.extra.SUBJECT_ID"
+    }
+
     private val logger = logger<MainActivity>()
     private val aniNavigator = AniNavigator()
     private val resolveEpisodeLink: ResolveEpisodeLinkUseCase by inject()
+    private val settingsRepository: SettingsRepository by inject()
+    private val permissionManager: PermissionManager by inject()
     private var linkNavigationJob: Job? = null
     private val toaster = object : Toaster {
         override fun toast(text: String) {
@@ -106,6 +121,13 @@ class MainActivity : AniComponentActivity(), PictureInPictureHost {
             "subjects", "episodes" -> {
                 val link = EpisodeLink.parse(data.toString()) ?: return
                 linkNavigationJob?.cancel()
+                val subjectId = intent.getIntExtra(EXTRA_SUBJECT_ID, 0)
+                if (link is EpisodeLink.Episode && subjectId > 0) {
+                    linkNavigationJob = navigateWhenReady("episode link") {
+                        navigateEpisodeDetails(subjectId, link.episodeId)
+                    }
+                    return
+                }
                 linkNavigationJob = navigateWhenReady("episode link") {
                     val resolution = resolveEpisodeLink(link)
                     resolution.error?.let { toaster.showLoadError(it) }
@@ -124,6 +146,20 @@ class MainActivity : AniComponentActivity(), PictureInPictureHost {
                 linkNavigationJob?.cancel()
                 linkNavigationJob = navigateWhenReady("QR login confirm") { navigateQrLoginConfirm(requestId) }
             }
+        }
+    }
+
+    /**
+     * 第一个自动下载订阅出现时请求通知权限, 让用户知道后台下载的结果.
+     */
+    private fun requestNotificationPermissionOnFirstSubscription() {
+        lifecycleScope.launch {
+            settingsRepository.autoDownloadSettings.flow
+                .map { settings -> settings.subscriptions.any { it.enabled } }
+                .distinctUntilChanged()
+                .drop(1) // 启动时已有的状态
+                .filter { it }
+                .collect { permissionManager.requestNotificationPermission(this@MainActivity) }
         }
     }
 
@@ -147,6 +183,7 @@ class MainActivity : AniComponentActivity(), PictureInPictureHost {
         setTheme(AppCompatR.style.Theme_AppCompat_DayNight_NoActionBar) // 启动画面只用到应用开始绘制为止
         super.onCreate(savedInstanceState)
         handleStartIntent(intent)
+        requestNotificationPermissionOnFirstSubscription()
 
         enableEdgeToEdge(
             // 透明状态栏

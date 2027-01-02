@@ -30,6 +30,9 @@ import me.him188.ani.app.data.models.player.EpisodeHistory
 import me.him188.ani.app.data.models.preference.AnalyticsSettings
 import me.him188.ani.app.data.models.preference.AnitorrentConfig
 import me.him188.ani.app.data.models.preference.AutoBangumiConfig
+import me.him188.ani.app.data.models.preference.AutoDownloadSettings
+import me.him188.ani.app.data.models.preference.EpisodeNotificationSettings
+import me.him188.ani.app.data.models.preference.MediaLibrarySettings
 import me.him188.ani.app.data.models.preference.DanmakuSettings
 import me.him188.ani.app.data.models.preference.DebugSettings
 import me.him188.ani.app.data.models.preference.MediaCacheSettings
@@ -319,6 +322,9 @@ internal class FakeSettingsRepository : SettingsRepository {
     override val watchTogetherSettings: Settings<WatchTogetherSettings> get() = error("Not used")
     override val notificationSettings: Settings<NotificationSettings> get() = error("Not used")
     override val autoBangumiConfig: Settings<AutoBangumiConfig> get() = error("Not used")
+    override val autoDownloadSettings: Settings<AutoDownloadSettings> get() = error("Not used")
+    override val episodeNotificationSettings: Settings<EpisodeNotificationSettings> get() = error("Not used")
+    override val mediaLibrarySettings: Settings<MediaLibrarySettings> get() = error("Not used")
 }
 
 /**

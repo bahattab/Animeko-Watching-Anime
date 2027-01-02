@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_notification_group">Send to your phone or chat</string>
+    <string name="remote_notification_description">Get a message in another app when a new episode airs or a download finishes. The switches for system notifications do not affect it.</string>
+    <string name="remote_notification_add">Add a service</string>
+    <string name="remote_notification_type_webhook">Custom webhook</string>
+    <string name="remote_notification_save">Save</string>
+    <string name="remote_notification_delete">Delete</string>
+    <string name="remote_notification_show_secret">Show</string>
+    <string name="remote_notification_hide_secret">Hide</string>
+    <string name="remote_notification_test">Send a test message</string>
+    <string name="remote_notification_test_success">Sent. Check that the message arrived.</string>
+    <string name="remote_notification_error_credentials">The service did not accept the token, key or address. Copy it again.</string>
+    <string name="remote_notification_error_unreachable">Could not reach the service. Check the address, your connection and the proxy settings.</string>
+    <string name="remote_notification_error_rejected">The service did not accept the message (code %1$s). Check that every value is correct, or try again later.</string>
+    <string name="remote_notification_error_other">The message could not be sent. Check that every value is correct.</string>
+    <string name="remote_notification_invalid_url">Enter a full address that starts with http:// or https://</string>
+    <string name="remote_notification_invalid_topic">Use only English letters, digits, - and _, at most 64 characters</string>
+    <string name="remote_notification_telegram_token">Bot token</string>
+    <string name="remote_notification_telegram_token_hint">In Telegram, create a bot with BotFather and copy the token it gives you</string>
+    <string name="remote_notification_telegram_chat">Chat ID</string>
+    <string name="remote_notification_telegram_chat_hint">Send your bot a message, open api.telegram.org/bot&lt;token&gt;/getUpdates in a browser and copy the chat id</string>
+    <string name="remote_notification_discord_url">Webhook URL</string>
+    <string name="remote_notification_discord_url_hint">In Discord, open the channel settings, then Integrations &gt; Webhooks, and copy the webhook URL</string>
+    <string name="remote_notification_ntfy_topic">Topic</string>
+    <string name="remote_notification_ntfy_topic_hint">The topic you subscribed to in the ntfy app. Choose a name that is hard to guess: anyone who knows it can read the messages</string>
+    <string name="remote_notification_server_optional">Server address (optional)</string>
+    <string name="remote_notification_server_optional_hint">Leave empty unless you run your own server</string>
+    <string name="remote_notification_ntfy_token">Access token (optional)</string>
+    <string name="remote_notification_ntfy_token_hint">Only for protected topics. Create it on the account page of the ntfy web app</string>
+    <string name="remote_notification_gotify_server">Server address</string>
+    <string name="remote_notification_gotify_server_hint">The address you use to open Gotify in a browser</string>
+    <string name="remote_notification_gotify_token">Application token</string>
+    <string name="remote_notification_gotify_token_hint">In Gotify, open Apps, create an application and copy its token</string>
+    <string name="remote_notification_pushover_user">User key</string>
+    <string name="remote_notification_pushover_user_hint">Shown on pushover.net after you log in</string>
+    <string name="remote_notification_pushover_token">API token</string>
+    <string name="remote_notification_pushover_token_hint">Create an application on pushover.net/apps/build and copy its token</string>
+    <string name="remote_notification_bark_key">Device key</string>
+    <string name="remote_notification_bark_key_hint">Open Bark on your iPhone and copy the code after the server address in the example link</string>
+    <string name="remote_notification_webhook_url">Address</string>
+    <string name="remote_notification_webhook_url_hint">Receives a POST request with JSON: event, title, message, subject_name, episode and more</string>
+    <string name="remote_notification_message_aired">Episode %1$s is out</string>
+    <string name="remote_notification_message_downloaded">Episode %1$s is downloaded and ready to watch</string>
+    <string name="remote_notification_message_test">This is a test message. Notifications will arrive here.</string>
+</resources>

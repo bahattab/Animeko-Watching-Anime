@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="episode_notification_aired">第 %1$s 话已播出</string>
+    <string name="episode_notification_aired_many">新剧集：%1$s</string>
+    <string name="episode_notification_aired_title">新剧集</string>
+    <string name="episode_notification_downloaded">第 %1$s 话已下载完成</string>
+    <string name="episode_notification_downloaded_many">已下载：%1$s</string>
+    <string name="episode_notification_downloaded_title">下载完成</string>
+    <string name="episode_notification_channel">剧集</string>
+    <string name="settings_episode_notification">本机通知</string>
+    <string name="settings_episode_notification_new">新剧集</string>
+    <string name="settings_episode_notification_new_description">在看的番剧播出新一话时通知我。</string>
+    <string name="settings_episode_notification_downloaded">下载完成</string>
+    <string name="settings_episode_notification_downloaded_description">剧集下载完成、可以离线观看时通知我。</string>
+    <string name="settings_episode_notification_blocked">系统已关闭本应用的通知</string>
+    <string name="settings_episode_notification_blocked_description">允许通知后才能看到这些提醒。</string>
+    <string name="settings_episode_notification_open_settings">打开系统设置</string>
+    <string name="episode_notification_open">打开</string>
+</resources>

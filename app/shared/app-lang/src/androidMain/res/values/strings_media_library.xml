@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_library">Media library</string>
+    <string name="media_library_enable">Organise finished episodes</string>
+    <string name="media_library_enable_description">Puts each finished episode in a folder that Jellyfin, Emby, Plex and Kodi understand. The download itself stays where it is.</string>
+    <string name="media_library_folder">Library folder</string>
+    <string name="media_library_folder_not_chosen">Not chosen yet</string>
+    <string name="media_library_folder_description">On the same disk as your downloads, episodes take no extra space. On another disk, they are copied.</string>
+    <string name="media_library_choose_folder">Choose folder</string>
+    <string name="media_library_folder_invalid">This is not a valid full path</string>
+    <string name="media_library_folder_not_found">This folder does not exist. Is the disk connected?</string>
+    <string name="media_library_folder_not_writable">The app cannot write to this folder</string>
+    <string name="media_library_folder_inside_downloads">Choose a folder outside the app's download folder</string>
+    <string name="media_library_example">Example</string>
+    <string name="media_library_example_title">Frieren</string>
+    <string name="media_library_nfo">Save show details and cover</string>
+    <string name="media_library_nfo_description">Writes NFO files so the media server shows the right titles and descriptions</string>
+    <string name="media_library_server">Media server (optional)</string>
+    <string name="media_library_server_description">Asks the server to look for new episodes after they are organised</string>
+    <string name="media_library_server_none">None</string>
+    <string name="media_library_server_address">Server address</string>
+    <string name="media_library_server_key">API key</string>
+    <string name="media_library_server_token">Plex token</string>
+    <string name="media_library_server_test">Test connection</string>
+    <string name="media_library_server_testing">Testing…</string>
+    <string name="media_library_server_ok">Connected</string>
+    <string name="media_library_server_unauthorized">The server refused the key. It must belong to an administrator.</string>
+    <string name="media_library_server_unreachable">Could not reach the server. Check the address.</string>
+    <string name="media_library_server_unexpected">Unexpected answer from the server (%1$d). Check the address and type.</string>
+    <string name="media_library_organize">Organise everything already downloaded</string>
+    <string name="media_library_organize_progress">Organising: %1$d of %2$d</string>
+    <string name="media_library_organize_added">Added: %1$d</string>
+    <string name="media_library_organize_already">Already there: %1$d</string>
+    <string name="media_library_organize_conflicts">Another file is in the way: %1$d</string>
+    <string name="media_library_organize_failed">Failed: %1$d</string>
+    <string name="media_library_organize_skipped">Not a single episode file, skipped: %1$d</string>
+</resources>

@@ -29,6 +29,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
@@ -48,6 +49,11 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -57,16 +63,21 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import me.him188.ani.app.data.models.subject.SubjectInfo
 import me.him188.ani.app.data.repository.autobangumi.AutoBangumiRelease
 import me.him188.ani.app.data.repository.autobangumi.AutoBangumiSubscribeResult
 import me.him188.ani.app.domain.foundation.LoadError
+import me.him188.ani.app.domain.media.download.MediaDownloadManager
 import me.him188.ani.app.domain.usecase.GlobalKoin
 import me.him188.ani.app.ui.foundation.layout.desktopTitleBar
 import me.him188.ani.app.ui.foundation.layout.desktopTitleBarPadding
 import me.him188.ani.app.ui.foundation.layout.plus
 import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
+import me.him188.ani.app.ui.lang.auto_download_back
+import me.him188.ani.app.ui.lang.auto_download_use_server
 import me.him188.ani.app.ui.lang.subject_auto_download
 import me.him188.ani.app.ui.lang.subject_auto_download_added
 import me.him188.ani.app.ui.lang.subject_auto_download_added_no_episodes
@@ -90,13 +101,31 @@ import org.jetbrains.compose.resources.stringResource
 object AutoDownloadTestTags {
     const val SERVER = "AutoDownloadServer"
     const val TOKEN = "AutoDownloadToken"
+    const val BACK = "AutoDownloadBack"
+    const val USE_SERVER = "AutoDownloadUseServer"
+    const val ENABLE = "AutoDownloadEnable"
+    const val STATUS = "AutoDownloadStatus"
+    const val ALLIANCE = "AutoDownloadAlliance"
+    const val RESOLUTION = "AutoDownloadResolution"
+    const val SUBTITLE_LANGUAGE = "AutoDownloadSubtitleLanguage"
+    const val AIRED = "AutoDownloadAired"
 }
 
-/** Subscribes to a subject on the user's Auto-Bangumi server. */
+/**
+ * 条目的自动下载设置. 平台支持时由应用自己下载, 也可以改用用户的 Auto-Bangumi 服务器; 否则只有服务器.
+ */
 @Composable
 fun AutoDownloadSheet(info: SubjectInfo, onDismissRequest: () -> Unit) {
-    val vm = viewModel(key = "auto-download-${info.subjectId}") {
-        AutoDownloadViewModel(info.allNames, GlobalKoin.get())
+    val service = remember { getAutoDownloadServiceOrNull() }
+    val subscriptionViewModel = service?.let {
+        viewModel(key = "auto-download-subscription-${info.subjectId}") {
+            AutoDownloadSubscriptionViewModel(
+                info.subjectId, info.displayName, it,
+                GlobalKoin.getOrNull<MediaDownloadManager>()?.downloadsForSubject(info.subjectId)?.map { downloads ->
+                    downloads.map { it.cache.origin.properties.alliance }.filter { it.isNotBlank() }.distinct()
+                } ?: flowOf(emptyList()),
+            )
+        }
     }
     ModalBottomSheet(
         onDismissRequest,
@@ -108,12 +137,43 @@ fun AutoDownloadSheet(info: SubjectInfo, onDismissRequest: () -> Unit) {
                 .only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
         },
     ) {
-        AutoDownloadContent(vm)
+        AutoDownloadSheetContent(
+            subscriptionViewModel,
+            serverViewModel = {
+                viewModel(key = "auto-download-${info.subjectId}") {
+                    AutoDownloadViewModel(info.allNames, GlobalKoin.get())
+                }
+            },
+        )
     }
 }
 
+/**
+ * @param subscriptionViewModel 平台不支持由应用自己下载时为 `null`, 此时直接显示服务器模式
+ * @param serverViewModel 打开服务器模式时才创建, 因为它会立即连接服务器
+ */
 @Composable
-internal fun AutoDownloadContent(vm: AutoDownloadViewModel, modifier: Modifier = Modifier) {
+internal fun AutoDownloadSheetContent(
+    subscriptionViewModel: AutoDownloadSubscriptionViewModel?,
+    serverViewModel: @Composable () -> AutoDownloadViewModel,
+) {
+    var showServer by rememberSaveable { mutableStateOf(false) }
+    if (subscriptionViewModel == null) {
+        AutoDownloadContent(serverViewModel())
+    } else if (showServer) {
+        AutoDownloadContent(serverViewModel(), onBack = { showServer = false })
+    } else {
+        AutoDownloadSubscriptionContent(subscriptionViewModel, onUseServer = { showServer = true })
+    }
+}
+
+/** 在用户的 Auto-Bangumi 服务器上订阅条目. */
+@Composable
+internal fun AutoDownloadContent(
+    vm: AutoDownloadViewModel,
+    modifier: Modifier = Modifier,
+    onBack: (() -> Unit)? = null,
+) {
     LazyColumn(
         modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -122,8 +182,13 @@ internal fun AutoDownloadContent(vm: AutoDownloadViewModel, modifier: Modifier =
     ) {
         item("title") {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                if (onBack != null) {
+                    IconButton(onBack, Modifier.testTag(AutoDownloadTestTags.BACK)) {
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(Lang.auto_download_back))
+                    }
+                }
                 Text(
-                    stringResource(Lang.subject_auto_download),
+                    stringResource(if (onBack == null) Lang.subject_auto_download else Lang.auto_download_use_server),
                     Modifier.weight(1f),
                     style = MaterialTheme.typography.titleLarge,
                 )

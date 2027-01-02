@@ -67,6 +67,7 @@ import me.him188.ani.app.data.repository.user.QrLoginRepository
 import me.him188.ani.app.data.repository.user.SettingsRepository
 import me.him188.ani.app.data.repository.user.TokenRepository
 import me.him188.ani.app.data.repository.user.UserRepository
+import me.him188.ani.app.domain.autodownload.library.MediaLibraryRecordStore
 import me.him188.ani.app.domain.bangumi.BangumiConflictChecker
 import me.him188.ani.app.domain.danmaku.DanmakuRepository
 import me.him188.ani.app.domain.featureflag.FeatureFlag
@@ -260,6 +261,8 @@ fun KoinApplication.repositoryModules(
             onDirtyChanged = { get<PlaybackHistorySyncer>().requestSync() },
         )
     }
+
+    single { MediaLibraryRecordStore(getContext().dataStores.mediaLibraryStore) }
 
     single<PeerFilterSubscriptionRepository> {
         PeerFilterSubscriptionRepository(

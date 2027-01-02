@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_library">媒体库</string>
+    <string name="media_library_enable">整理下载完成的剧集</string>
+    <string name="media_library_enable_description">把每集放进 Jellyfin、Emby、Plex 和 Kodi 能识别的目录。原下载文件保持不变。</string>
+    <string name="media_library_folder">媒体库目录</string>
+    <string name="media_library_folder_not_chosen">尚未选择</string>
+    <string name="media_library_folder_description">与下载位于同一磁盘时不占用额外空间，位于其他磁盘时会复制文件。</string>
+    <string name="media_library_choose_folder">选择目录</string>
+    <string name="media_library_folder_invalid">这不是有效的完整路径</string>
+    <string name="media_library_folder_not_found">目录不存在，磁盘是否已连接？</string>
+    <string name="media_library_folder_not_writable">应用无法写入此目录</string>
+    <string name="media_library_folder_inside_downloads">请选择应用下载目录以外的目录</string>
+    <string name="media_library_example">示例</string>
+    <string name="media_library_example_title">葬送的芙莉莲</string>
+    <string name="media_library_nfo">保存作品信息和封面</string>
+    <string name="media_library_nfo_description">写入 NFO 文件，让媒体服务器显示正确的标题和简介</string>
+    <string name="media_library_server">媒体服务器（可选）</string>
+    <string name="media_library_server_description">整理后让服务器扫描新剧集</string>
+    <string name="media_library_server_none">无</string>
+    <string name="media_library_server_address">服务器地址</string>
+    <string name="media_library_server_key">API 密钥</string>
+    <string name="media_library_server_token">Plex 令牌</string>
+    <string name="media_library_server_test">测试连接</string>
+    <string name="media_library_server_testing">正在测试…</string>
+    <string name="media_library_server_ok">连接成功</string>
+    <string name="media_library_server_unauthorized">服务器拒绝了密钥，需要使用管理员的密钥。</string>
+    <string name="media_library_server_unreachable">无法连接服务器，请检查地址。</string>
+    <string name="media_library_server_unexpected">服务器返回了意外的结果（%1$d），请检查地址和类型。</string>
+    <string name="media_library_organize">整理所有已下载的剧集</string>
+    <string name="media_library_organize_progress">正在整理：%1$d / %2$d</string>
+    <string name="media_library_organize_added">已添加：%1$d</string>
+    <string name="media_library_organize_already">已存在：%1$d</string>
+    <string name="media_library_organize_conflicts">位置被其他文件占用：%1$d</string>
+    <string name="media_library_organize_failed">失败：%1$d</string>
+    <string name="media_library_organize_skipped">不是单集视频文件，已跳过：%1$d</string>
+</resources>

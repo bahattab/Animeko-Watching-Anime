@@ -34,6 +34,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.Feedback
+import androidx.compose.material.icons.outlined.DownloadForOffline
 import androidx.compose.material.icons.outlined.FilterList
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Palette
@@ -140,6 +141,7 @@ import me.him188.ani.app.ui.lang.settings_debug_mode_enabled
 import me.him188.ani.app.ui.lang.settings_tab_about
 import me.him188.ani.app.ui.lang.settings_tab_account
 import me.him188.ani.app.ui.lang.settings_tab_appearance
+import me.him188.ani.app.ui.lang.settings_tab_auto_download
 import me.him188.ani.app.ui.lang.settings_tab_bt
 import me.him188.ani.app.ui.lang.settings_tab_danmaku
 import me.him188.ani.app.ui.lang.settings_tab_debug
@@ -159,6 +161,10 @@ import me.him188.ani.app.ui.settings.account.ProfileGroup
 import me.him188.ani.app.ui.settings.account.SelfInfoBanner
 import me.him188.ani.app.ui.settings.framework.components.SettingsScope
 import me.him188.ani.app.ui.settings.rendering.P2p
+import me.him188.ani.app.ui.settings.tabs.autodownload.AutoDownloadGroup
+import me.him188.ani.app.ui.settings.tabs.autodownload.EpisodeNotificationGroup
+import me.him188.ani.app.ui.settings.tabs.autodownload.MediaLibraryGroup
+import me.him188.ani.app.ui.settings.tabs.autodownload.RemoteNotificationGroup
 import me.him188.ani.app.ui.settings.tabs.AniHelperDestination
 import me.him188.ani.app.ui.settings.tabs.DebugTab
 import me.him188.ani.app.ui.settings.tabs.about.AboutTab
@@ -302,6 +308,7 @@ fun SettingsScreen(
             Item(SettingsTab.BT)
 //            Item(SettingsTab.CACHE)
             Item(SettingsTab.STORAGE)
+            Item(SettingsTab.AUTO_DOWNLOAD)
 
             Title(stringResource(Lang.settings_category_others))
             Item(SettingsTab.UPDATE)
@@ -430,6 +437,13 @@ fun SettingsScreen(
                             }
 //                            SettingsTab.CACHE -> AutoCacheGroup(vm.mediaCacheSettingsState)
                             SettingsTab.STORAGE -> CacheDirectoryGroup(vm.cacheDirectoryGroupState)
+                            SettingsTab.AUTO_DOWNLOAD -> {
+                                AutoDownloadGroup()
+                                EpisodeNotificationGroup()
+                                RemoteNotificationGroup()
+                                MediaLibraryGroup()
+                            }
+
                             SettingsTab.SETTINGS_BACKUP -> BackupSettings(vm.cacheDirectoryGroupState)
                             SettingsTab.ABOUT -> {} // see above
                             SettingsTab.DEBUG -> {}
@@ -1201,6 +1215,7 @@ private fun getIcon(tab: SettingsTab): ImageVector {
         SettingsTab.BT -> Icons.Filled.P2p
 //        SettingsTab.CACHE -> Icons.Rounded.Download // Icons.Outlined.Download 太 sharp 了
         SettingsTab.STORAGE -> Icons.Outlined.Storage
+        SettingsTab.AUTO_DOWNLOAD -> Icons.Outlined.DownloadForOffline
         SettingsTab.SETTINGS_BACKUP -> Icons.Outlined.Settings
         SettingsTab.ABOUT -> Icons.Outlined.Info
         SettingsTab.LOG -> Icons.Outlined.Feedback
@@ -1223,6 +1238,7 @@ private fun getName(tab: SettingsTab): String {
         SettingsTab.BT -> stringResource(Lang.settings_tab_bt)
 //        SettingsTab.CACHE -> stringResource(Lang.settings_tab_cache)
         SettingsTab.STORAGE -> stringResource(Lang.settings_tab_storage)
+        SettingsTab.AUTO_DOWNLOAD -> stringResource(Lang.settings_tab_auto_download)
         SettingsTab.SETTINGS_BACKUP -> stringResource(Lang.settings_tab_settings_backup)
         SettingsTab.LOG -> stringResource(Lang.settings_tab_log)
         SettingsTab.UPDATE -> stringResource(Lang.settings_tab_update)

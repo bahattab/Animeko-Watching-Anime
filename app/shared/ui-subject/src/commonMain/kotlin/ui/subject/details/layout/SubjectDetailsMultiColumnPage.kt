@@ -141,6 +141,7 @@ internal fun SubjectDetailsMultiColumnPage(
     onClickCache: () -> Unit,
     onClickAutoDownload: () -> Unit,
     modifier: Modifier = Modifier,
+    isAutoDownloadOn: Boolean = false,
     showTopBar: Boolean = true,
     windowInsets: WindowInsets = TopAppBarDefaults.windowInsets,
     backgroundPalette: Palette? = null,
@@ -230,7 +231,11 @@ internal fun SubjectDetailsMultiColumnPage(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            SectionHeaderAutoDownloadButton(onClickAutoDownload, showLabel = layoutParams.showCacheButtonLabel)
+                            SectionHeaderAutoDownloadButton(
+                                onClickAutoDownload,
+                                showLabel = layoutParams.showCacheButtonLabel,
+                                isOn = isAutoDownloadOn,
+                            )
                             SectionHeaderCacheButton(onClickCache, showLabel = layoutParams.showCacheButtonLabel)
                             // 分页时分页控件替代集数文案; 不足一页时恢复 (定稿 1610:1003)
                             pager?.invoke() ?: ProvideContentColor(MaterialTheme.colorScheme.onSurfaceVariant) {

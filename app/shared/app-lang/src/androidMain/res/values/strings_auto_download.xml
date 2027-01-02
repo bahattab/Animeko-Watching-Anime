@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_tab_auto_download">Auto download</string>
+    <string name="auto_download_enable">Download new episodes automatically</string>
+    <string name="auto_download_enable_description">The app looks for each new episode and downloads it. No server needed.</string>
+    <string name="auto_download_is_on">Auto download is on</string>
+    <string name="auto_download_group">Release group (optional)</string>
+    <string name="auto_download_group_hint">Leave empty to accept any group</string>
+    <string name="auto_download_resolution">Resolution</string>
+    <string name="auto_download_subtitle_language">Subtitle language</string>
+    <string name="auto_download_any">Any</string>
+    <string name="auto_download_aired">Also download earlier episodes I have not watched</string>
+    <string name="auto_download_check_now">Check now</string>
+    <string name="auto_download_last_checked">Last check: %1$s</string>
+    <string name="auto_download_use_server">Use my Auto-Bangumi server</string>
+    <string name="auto_download_back">Back</string>
+    <string name="auto_download_status_paused">Paused</string>
+    <string name="auto_download_status_up_to_date">Up to date</string>
+    <string name="auto_download_status_checking">Looking for new episodes…</string>
+    <string name="auto_download_status_added">Episodes added to downloads: %1$d</string>
+    <string name="auto_download_status_waiting_release">Episodes waiting for a matching release: %1$d</string>
+    <string name="auto_download_status_waiting_wifi">Waiting for Wi-Fi</string>
+    <string name="auto_download_status_failed">Check failed. The app will try again later.</string>
+    <string name="auto_download_status_failed_reason">Check failed: %1$s</string>
+    <string name="settings_auto_download_shows">Shows that download automatically</string>
+    <string name="settings_auto_download_empty">No shows yet. Open a show and press Auto download to add it.</string>
+    <string name="settings_auto_download_check_all">Check all now</string>
+    <string name="settings_auto_download_switch">Auto download for %1$s</string>
+    <string name="settings_auto_download_remove">Remove %1$s</string>
+    <string name="settings_auto_download_remove_title">Stop downloading this show?</string>
+    <string name="settings_auto_download_remove_description">New episodes of %1$s will no longer download. Episodes you already have are kept.</string>
+    <string name="settings_auto_download_remove_confirm">Remove</string>
+    <string name="settings_auto_download_options">Auto download options</string>
+    <string name="settings_auto_download_interval">Hours between checks</string>
+    <string name="settings_auto_download_metered">Allow mobile data</string>
+    <string name="settings_auto_download_metered_description">When off, new episodes wait for Wi-Fi.</string>
+    <string name="settings_auto_download_revision">Replace with corrected versions</string>
+    <string name="settings_auto_download_revision_description">When a group releases a corrected episode (v2), download it and delete the old one.</string>
+    <string name="settings_auto_download_excluded">Words to exclude</string>
+    <string name="settings_auto_download_excluded_description">Releases with one of these words in the title are never downloaded automatically.</string>
+    <string name="settings_auto_download_excluded_add">Add a word</string>
+</resources>

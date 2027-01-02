@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="episode_notification_aired">第 %1$s 集已播出</string>
+    <string name="episode_notification_aired_many">新劇集：%1$s</string>
+    <string name="episode_notification_aired_title">新劇集</string>
+    <string name="episode_notification_downloaded">第 %1$s 集已下載完成</string>
+    <string name="episode_notification_downloaded_many">已下載：%1$s</string>
+    <string name="episode_notification_downloaded_title">下載完成</string>
+    <string name="episode_notification_channel">劇集</string>
+    <string name="settings_episode_notification">本機通知</string>
+    <string name="settings_episode_notification_new">新劇集</string>
+    <string name="settings_episode_notification_new_description">在看的動畫播出新一集時通知我。</string>
+    <string name="settings_episode_notification_downloaded">下載完成</string>
+    <string name="settings_episode_notification_downloaded_description">劇集下載完成、可以離線觀看時通知我。</string>
+    <string name="settings_episode_notification_blocked">系統已關閉本應用程式的通知</string>
+    <string name="settings_episode_notification_blocked_description">允許通知後才能看到這些提醒。</string>
+    <string name="settings_episode_notification_open_settings">開啟系統設定</string>
+    <string name="episode_notification_open">開啟</string>
+</resources>

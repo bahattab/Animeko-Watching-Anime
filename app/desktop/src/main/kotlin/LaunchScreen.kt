@@ -98,7 +98,7 @@ internal object LaunchScreen {
         }
     }
 
-    private const val ICON = "composeResources/me.him188.ani.desktop.generated.resources/drawable/a_round.png"
+    const val ICON = "composeResources/me.him188.ani.desktop.generated.resources/drawable/a_round.png"
     private const val ICON_SIZE = 96
     private val BACKGROUND = Color(0x1B, 0x22, 0x29)
     private val TRACK = Color(0x2F, 0x39, 0x43)

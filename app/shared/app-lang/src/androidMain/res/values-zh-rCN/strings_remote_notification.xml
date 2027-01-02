@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_notification_group">发送到手机或聊天软件</string>
+    <string name="remote_notification_description">新剧集播出或下载完成时，在其他应用中收到消息。系统通知的开关不影响这里。</string>
+    <string name="remote_notification_add">添加服务</string>
+    <string name="remote_notification_type_webhook">自定义 Webhook</string>
+    <string name="remote_notification_save">保存</string>
+    <string name="remote_notification_delete">删除</string>
+    <string name="remote_notification_show_secret">显示</string>
+    <string name="remote_notification_hide_secret">隐藏</string>
+    <string name="remote_notification_test">发送测试消息</string>
+    <string name="remote_notification_test_success">已发送，请确认是否收到消息。</string>
+    <string name="remote_notification_error_credentials">服务不接受这个令牌、密钥或地址，请重新复制。</string>
+    <string name="remote_notification_error_unreachable">无法连接到服务，请检查地址、网络和代理设置。</string>
+    <string name="remote_notification_error_rejected">服务没有接受消息（代码 %1$s）。请检查每一项是否正确，或稍后再试。</string>
+    <string name="remote_notification_error_other">无法发送消息，请检查每一项是否正确。</string>
+    <string name="remote_notification_invalid_url">请输入以 http:// 或 https:// 开头的完整地址</string>
+    <string name="remote_notification_invalid_topic">只能使用英文字母、数字、- 和 _，最多 64 个字符</string>
+    <string name="remote_notification_telegram_token">Bot 令牌</string>
+    <string name="remote_notification_telegram_token_hint">在 Telegram 中通过 BotFather 创建 Bot，并复制它给出的令牌</string>
+    <string name="remote_notification_telegram_chat">聊天 ID</string>
+    <string name="remote_notification_telegram_chat_hint">先给 Bot 发一条消息，再用浏览器打开 api.telegram.org/bot&lt;token&gt;/getUpdates，复制 chat 中的 id</string>
+    <string name="remote_notification_discord_url">Webhook 地址</string>
+    <string name="remote_notification_discord_url_hint">在 Discord 中打开频道设置 &gt; 整合 &gt; Webhook，复制 Webhook URL</string>
+    <string name="remote_notification_ntfy_topic">主题</string>
+    <string name="remote_notification_ntfy_topic_hint">在 ntfy 应用中订阅的主题。请使用不容易猜到的名称，知道名称的人都能看到消息</string>
+    <string name="remote_notification_server_optional">服务器地址（可选）</string>
+    <string name="remote_notification_server_optional_hint">没有自建服务器时请留空</string>
+    <string name="remote_notification_ntfy_token">访问令牌（可选）</string>
+    <string name="remote_notification_ntfy_token_hint">仅受保护的主题需要，可在 ntfy 网页的账户页面创建</string>
+    <string name="remote_notification_gotify_server">服务器地址</string>
+    <string name="remote_notification_gotify_server_hint">在浏览器中打开 Gotify 时使用的地址</string>
+    <string name="remote_notification_gotify_token">应用令牌</string>
+    <string name="remote_notification_gotify_token_hint">在 Gotify 中打开 Apps，创建应用并复制令牌</string>
+    <string name="remote_notification_pushover_user">用户密钥</string>
+    <string name="remote_notification_pushover_user_hint">登录 pushover.net 后可以看到</string>
+    <string name="remote_notification_pushover_token">API 令牌</string>
+    <string name="remote_notification_pushover_token_hint">在 pushover.net/apps/build 创建应用并复制令牌</string>
+    <string name="remote_notification_bark_key">设备密钥</string>
+    <string name="remote_notification_bark_key_hint">在 iPhone 上打开 Bark，复制示例链接中服务器地址后面的一串字符</string>
+    <string name="remote_notification_webhook_url">地址</string>
+    <string name="remote_notification_webhook_url_hint">接收 POST 请求，JSON 内容包括 event、title、message、subject_name、episode 等</string>
+    <string name="remote_notification_message_aired">第 %1$s 话已播出</string>
+    <string name="remote_notification_message_downloaded">第 %1$s 话已下载，可以观看</string>
+    <string name="remote_notification_message_test">这是一条测试消息，提醒会发送到这里。</string>
+</resources>

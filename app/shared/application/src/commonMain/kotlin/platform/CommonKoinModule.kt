@@ -59,6 +59,9 @@ import me.him188.ani.app.data.repository.torrent.peer.PeerFilterSubscriptionRepo
 import me.him188.ani.app.data.repository.user.AccessTokenSession
 import me.him188.ani.app.data.repository.user.SettingsRepository
 import me.him188.ani.app.data.repository.user.UserRepository
+import me.him188.ani.app.domain.autodownload.EpisodeAutomation
+import me.him188.ani.app.domain.autodownload.episodeAutomationModules
+import me.him188.ani.app.domain.autodownload.event.EpisodeMonitorStore
 import me.him188.ani.app.domain.bilibili.BilibiliImporter
 import me.him188.ani.app.domain.cast.CastDanmakuSupport
 import me.him188.ani.app.domain.cast.CastDeviceDiscovery
@@ -145,6 +148,7 @@ import me.him188.ani.utils.coroutines.childScope
 import me.him188.ani.utils.coroutines.childScopeContext
 import me.him188.ani.utils.httpdownloader.HttpDownloader
 import me.him188.ani.utils.io.resolve
+import me.him188.ani.utils.logging.error
 import me.him188.ani.utils.logging.logger
 import me.him188.ani.utils.logging.warn
 import org.koin.core.KoinApplication
@@ -168,7 +172,7 @@ fun KoinApplication.getCommonKoinModule(
     useCaseModules(),
     repositoryModules(getContext, coroutineScope),
     otherModules(getContext, coroutineScope, enableMediaCache),
-)
+) + if (enableMediaCache) episodeAutomationModules(getContext) else emptyList()
 
 private fun KoinApplication.otherModules(
     getContext: () -> Context,
@@ -558,6 +562,8 @@ private fun KoinApplication.otherModules(
         )
     }
 
+    single { EpisodeMonitorStore(getContext().dataStores.episodeMonitorStore) }
+
     // Caching
     single<MeteredNetworkDetector> { createMeteredNetworkDetector(getContext()) }
     single<SubjectDetailsStateFactory> { DefaultSubjectDetailsStateFactory() }
@@ -635,6 +641,18 @@ fun KoinApplication.startCommonKoinModule(
         // 如果当前的数据源列表的 instance ids 都在默认列表里, 说明用户没有自定义过数据源, 直接写入默认源
         if (currentSaves.instances.all { it.instanceId in defaultInstanceIds }) {
             context.dataStores.mediaSourceSaveStore.updateData { MediaSourceSaves.Default }
+        }
+    }
+
+    for (automation in koin.getAll<EpisodeAutomation>()) {
+        coroutineScope.launch {
+            try {
+                automation.run()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logger("ani-startup").error(e) { "${automation::class.simpleName} stopped" }
+            }
         }
     }
 

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_library">媒體庫</string>
+    <string name="media_library_enable">整理下載完成的劇集</string>
+    <string name="media_library_enable_description">把每集放進 Jellyfin、Emby、Plex 和 Kodi 能識別的資料夾。原下載檔案保持不變。</string>
+    <string name="media_library_folder">媒體庫資料夾</string>
+    <string name="media_library_folder_not_chosen">尚未選擇</string>
+    <string name="media_library_folder_description">與下載位於同一磁碟時不佔用額外空間，位於其他磁碟時會複製檔案。</string>
+    <string name="media_library_choose_folder">選擇資料夾</string>
+    <string name="media_library_folder_invalid">這不是有效的完整路徑</string>
+    <string name="media_library_folder_not_found">資料夾不存在，磁碟是否已連接？</string>
+    <string name="media_library_folder_not_writable">應用程式無法寫入此資料夾</string>
+    <string name="media_library_folder_inside_downloads">請選擇應用程式下載資料夾以外的資料夾</string>
+    <string name="media_library_example">範例</string>
+    <string name="media_library_example_title">葬送的芙莉蓮</string>
+    <string name="media_library_nfo">儲存作品資訊和封面</string>
+    <string name="media_library_nfo_description">寫入 NFO 檔案，讓媒體伺服器顯示正確的標題和簡介</string>
+    <string name="media_library_server">媒體伺服器（選填）</string>
+    <string name="media_library_server_description">整理後讓伺服器掃描新劇集</string>
+    <string name="media_library_server_none">無</string>
+    <string name="media_library_server_address">伺服器位址</string>
+    <string name="media_library_server_key">API 金鑰</string>
+    <string name="media_library_server_token">Plex 權杖</string>
+    <string name="media_library_server_test">測試連線</string>
+    <string name="media_library_server_testing">正在測試…</string>
+    <string name="media_library_server_ok">連線成功</string>
+    <string name="media_library_server_unauthorized">伺服器拒絕了金鑰，需要使用管理員的金鑰。</string>
+    <string name="media_library_server_unreachable">無法連線到伺服器，請檢查位址。</string>
+    <string name="media_library_server_unexpected">伺服器回傳了意外的結果（%1$d），請檢查位址和類型。</string>
+    <string name="media_library_organize">整理所有已下載的劇集</string>
+    <string name="media_library_organize_progress">正在整理：%1$d / %2$d</string>
+    <string name="media_library_organize_added">已加入：%1$d</string>
+    <string name="media_library_organize_already">已存在：%1$d</string>
+    <string name="media_library_organize_conflicts">位置被其他檔案佔用：%1$d</string>
+    <string name="media_library_organize_failed">失敗：%1$d</string>
+    <string name="media_library_organize_skipped">不是單集影片檔案，已略過：%1$d</string>
+</resources>

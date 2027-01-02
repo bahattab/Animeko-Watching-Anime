@@ -18,11 +18,11 @@ on:
       tag:
         description: 'Release tag. It must not start with "v": those tags start release.yml'
         required: true
-        default: 'EnAr-v1.6'
+        default: 'EnAr-v1.7'
       title:
         description: 'Release title'
         required: true
-        default: 'Animeko English + Arabic v1.6'
+        default: 'Animeko English + Arabic v1.7'
       run_id:
         description: 'Build run ID. Empty: the latest successful Build on main'
         required: false
@@ -138,7 +138,9 @@ jobs:
           - Online content is translated automatically into the interface language.
           - Adult content is always hidden.
           - No advertisements: the ad cards among the related shows and the announcements of the upstream server are never shown.
-          - "Auto download" on a show's page subscribes to it on your own Auto-Bangumi 4 server.
+          - "Auto download" on a show's page downloads its new episodes by itself, with the release group and quality you choose, without any server. Manage the shows in Settings → Auto download. Phones and computers only. Your own Auto-Bangumi 4 server still works.
+          - Notifications when a new episode of a show you are watching is out and when a download finishes. They can also go to Telegram, Discord, ntfy, Gotify, Pushover, Bark or your own webhook.
+          - On a computer, finished episodes can be organised into a folder that Jellyfin, Emby, Plex and Kodi recognise.
           - Android phones and TVs, Windows x64 and Linux: live dubbing into Arabic or English with an AI-generated voice (trial). Tap Arabic or English under "Dubbing" below the video (on a TV, the Dubbing button in the player). The first time, this downloads the voice models over Wi-Fi (about 630 MB), then dubbing turns on. Choose the translation method in the dubbing settings: a model on the device (1.8 GB more), your own AI service through an API key, or free online translation. Arabic is fully vocalised Modern Standard Arabic.
           - A loading indicator shows that the app is working while it starts and while an episode loads, instead of an empty black screen.
           - The app does not update itself. New versions are published on the releases page.
@@ -161,7 +163,9 @@ jobs:
           - يُترجم محتوى الإنترنت آليًا إلى لغة الواجهة.
           - محتوى البالغين مخفي دائمًا.
           - لا إعلانات: لا تظهر البطاقات الإعلانية بين الأعمال المقترحة ولا إعلانات خادم المشروع الأصلي.
-          - زر «تنزيل تلقائي» في صفحة العمل يضيفه إلى خادم Auto-Bangumi 4 الخاص بك.
+          - زر «تنزيل تلقائي» في صفحة العمل ينزّل حلقاته الجديدة وحده، بفريق الترجمة والجودة اللذين تختارهما، دون أي خادم. أدِر الأعمال من الإعدادات ← التنزيل التلقائي. للهواتف وأجهزة الكمبيوتر فقط. وما زال خادم Auto-Bangumi 4 الخاص بك مدعومًا.
+          - تنبيه عند صدور حلقة جديدة من عمل تتابعه وعند اكتمال التنزيل. ويمكن إرساله أيضًا إلى Telegram أو Discord أو ntfy أو Gotify أو Pushover أو Bark أو Webhook خاص بك.
+          - على الكمبيوتر، يمكن ترتيب الحلقات المكتملة في مجلد يتعرّف عليه Jellyfin وEmby وPlex وKodi.
           - هواتف Android وتلفازاته وWindows x64 وLinux: دبلجة فورية إلى العربية أو الإنجليزية بصوت مولَّد بالذكاء الاصطناعي (نسخة تجريبية). اضغط «العربية» أو «الإنجليزية» بجوار «الدبلجة» أسفل الفيديو (وعلى التلفاز زر «الدبلجة» في المشغّل). في المرة الأولى تُنزَّل نماذج الصوت عبر Wi-Fi (نحو 630 م.ب) ثم تعمل الدبلجة. اختر طريقة الترجمة من إعدادات الدبلجة: نموذج داخل الجهاز (1.8 غ.ب إضافية)، أو خدمة ذكاء اصطناعي خاصة بك بمفتاح API، أو ترجمة مجانية عبر الإنترنت. والعربية فصحى مشكولة ومنوّنة.
           - يظهر مؤشر تحميل عند بدء البرنامج وعند تحميل الحلقة بدل الشاشة السوداء الفارغة.
           - لا يحدّث البرنامج نفسه. تُنشر الإصدارات الجديدة في صفحة الإصدارات.

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="media_library">مكتبة الوسائط</string>
+    <string name="media_library_enable">تنظيم الحلقات المكتملة</string>
+    <string name="media_library_enable_description">يضع كل حلقة مكتملة في مجلد تفهمه برامج Jellyfin وEmby وPlex وKodi. يبقى الملف المنزَّل في مكانه.</string>
+    <string name="media_library_folder">مجلد المكتبة</string>
+    <string name="media_library_folder_not_chosen">لم يُختر بعد</string>
+    <string name="media_library_folder_description">إذا كان على القرص نفسه مع التنزيلات فلن تشغل الحلقات مساحة إضافية. وعلى قرص آخر تُنسخ الملفات.</string>
+    <string name="media_library_choose_folder">اختيار مجلد</string>
+    <string name="media_library_folder_invalid">هذا ليس مسارًا كاملًا صالحًا</string>
+    <string name="media_library_folder_not_found">هذا المجلد غير موجود. هل القرص متصل؟</string>
+    <string name="media_library_folder_not_writable">لا يستطيع التطبيق الكتابة في هذا المجلد</string>
+    <string name="media_library_folder_inside_downloads">اختر مجلدًا خارج مجلد تنزيلات التطبيق</string>
+    <string name="media_library_example">مثال</string>
+    <string name="media_library_example_title">Frieren</string>
+    <string name="media_library_nfo">حفظ معلومات العمل وصورة الغلاف</string>
+    <string name="media_library_nfo_description">يكتب ملفات NFO ليعرض خادم الوسائط العناوين والأوصاف الصحيحة</string>
+    <string name="media_library_server">خادم الوسائط (اختياري)</string>
+    <string name="media_library_server_description">يطلب من الخادم البحث عن الحلقات الجديدة بعد تنظيمها</string>
+    <string name="media_library_server_none">بدون</string>
+    <string name="media_library_server_address">عنوان الخادم</string>
+    <string name="media_library_server_key">مفتاح API</string>
+    <string name="media_library_server_token">رمز Plex</string>
+    <string name="media_library_server_test">اختبار الاتصال</string>
+    <string name="media_library_server_testing">جارٍ الاختبار…</string>
+    <string name="media_library_server_ok">تم الاتصال</string>
+    <string name="media_library_server_unauthorized">رفض الخادم المفتاح. يجب أن يكون المفتاح لمسؤول الخادم.</string>
+    <string name="media_library_server_unreachable">تعذّر الوصول إلى الخادم. تحقق من العنوان.</string>
+    <string name="media_library_server_unexpected">ردّ غير متوقع من الخادم (%1$d). تحقق من العنوان والنوع.</string>
+    <string name="media_library_organize">تنظيم كل ما سبق تنزيله</string>
+    <string name="media_library_organize_progress">جارٍ التنظيم: %1$d من %2$d</string>
+    <string name="media_library_organize_added">أُضيف: %1$d</string>
+    <string name="media_library_organize_already">موجود مسبقًا: %1$d</string>
+    <string name="media_library_organize_conflicts">مكانه مشغول بملف آخر: %1$d</string>
+    <string name="media_library_organize_failed">تعذّر: %1$d</string>
+    <string name="media_library_organize_skipped">ليس ملف حلقة واحدًا، تم تخطيه: %1$d</string>
+</resources>

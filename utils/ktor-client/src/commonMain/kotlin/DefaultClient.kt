@@ -20,6 +20,7 @@ import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.plugins.cookies.HttpCookies
 import io.ktor.client.plugins.plugin
+import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.statement.HttpResponse
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
@@ -28,6 +29,7 @@ import io.ktor.http.HttpStatusCode
 import io.ktor.http.isSuccess
 import io.ktor.serialization.ContentConverter
 import io.ktor.serialization.kotlinx.json.json
+import io.ktor.util.AttributeKey
 import kotlinx.io.IOException
 import kotlinx.serialization.json.Json
 import me.him188.ani.utils.ktor.HttpLogger.logHttp
@@ -118,6 +120,15 @@ fun createDefaultHttpClient(
     clientConfig()
 }
 
+private val HideUrlInLogKey = AttributeKey<Unit>("HideUrlInLog")
+
+/**
+ * 让 [registerLogging] 不记录这个请求的地址. 用于地址本身包含凭据的请求.
+ */
+fun HttpRequestBuilder.hideUrlInLog() {
+    attributes.put(HideUrlInLogKey, Unit)
+}
+
 fun HttpClient.registerLogging(
     logger: Logger = logger("ktor"),
 ) {
@@ -128,7 +139,7 @@ fun HttpClient.registerLogging(
 
         logger.logHttp(
             method = request.method,
-            url = request.url.toString(),
+            url = if (HideUrlInLogKey in request.attributes) "<hidden>" else request.url.toString(),
             isAuthorized = request.headers.contains(HttpHeaders.Authorization),
             responseStatus = result.map { it.response.status },
             duration = duration,

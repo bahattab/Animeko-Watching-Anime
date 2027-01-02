@@ -26,6 +26,8 @@ import me.him188.ani.app.data.repository.media.MikanIndexes
 import me.him188.ani.app.data.repository.player.EpisodeHistories
 import me.him188.ani.app.data.repository.torrent.peer.PeerFilterSubscriptionsSaveData
 import me.him188.ani.app.data.repository.user.TokenSave
+import me.him188.ani.app.domain.autodownload.event.EpisodeMonitorState
+import me.him188.ani.app.domain.autodownload.library.MediaLibraryRecords
 import me.him188.ani.app.domain.featureflag.FeatureFlagSnapshot
 import me.him188.ani.app.domain.install.InstallInfo
 import me.him188.ani.app.domain.media.cache.storage.MediaCacheSave
@@ -174,6 +176,17 @@ abstract class PlatformDataStoreManager {
         )
     }
 
+    /**
+     * 供 [me.him188.ani.app.domain.autodownload.event.EpisodeEventMonitor]. 不参与设置备份.
+     */
+    val episodeMonitorStore by lazy {
+        DataStoreFactory.create(
+            serializer = EpisodeMonitorState.serializer().asDataStoreSerializer({ EpisodeMonitorState.Initial }),
+            produceFile = { resolveDataStoreFile("episodeMonitor") },
+            corruptionHandler = ReplaceFileCorruptionHandler { EpisodeMonitorState.Initial },
+        )
+    }
+
     abstract val legacyTokenStore: DataStore<Preferences>
     abstract val preferencesStore: DataStore<Preferences>
     abstract val preferredAllianceStore: DataStore<Preferences>
@@ -182,6 +195,17 @@ abstract class PlatformDataStoreManager {
      * On Android, we use `MultiProcessDataStoreFactory` to create a [DataStore] that can be shared between torrent service and app process.
      */
     abstract val mediaCacheMetadataStore: DataStore<List<MediaCacheSave>>
+
+    /**
+     * 供 [me.him188.ani.app.domain.autodownload.library.MediaLibrary] 记录自己在媒体库里创建的文件. 不参与设置备份.
+     */
+    val mediaLibraryStore by lazy {
+        DataStoreFactory.create(
+            serializer = MediaLibraryRecords.serializer().asDataStoreSerializer({ MediaLibraryRecords.Empty }),
+            produceFile = { resolveDataStoreFile("mediaLibrary") },
+            corruptionHandler = ReplaceFileCorruptionHandler { MediaLibraryRecords.Empty },
+        )
+    }
 
     abstract fun resolveDataStoreFile(name: String): SystemPath
 

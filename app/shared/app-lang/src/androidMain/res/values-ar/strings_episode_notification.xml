@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="episode_notification_aired">صدرت الحلقة %1$s</string>
+    <string name="episode_notification_aired_many">حلقات جديدة: %1$s</string>
+    <string name="episode_notification_aired_title">حلقات جديدة</string>
+    <string name="episode_notification_downloaded">اكتمل تنزيل الحلقة %1$s</string>
+    <string name="episode_notification_downloaded_many">الحلقات المنزّلة: %1$s</string>
+    <string name="episode_notification_downloaded_title">اكتملت التنزيلات</string>
+    <string name="episode_notification_channel">الحلقات</string>
+    <string name="settings_episode_notification">الإشعارات على هذا الجهاز</string>
+    <string name="settings_episode_notification_new">الحلقات الجديدة</string>
+    <string name="settings_episode_notification_new_description">أخبرني عند صدور حلقة جديدة من عمل أشاهده.</string>
+    <string name="settings_episode_notification_downloaded">التنزيلات المكتملة</string>
+    <string name="settings_episode_notification_downloaded_description">أخبرني عندما تصبح الحلقة جاهزة للمشاهدة دون اتصال.</string>
+    <string name="settings_episode_notification_blocked">الإشعارات متوقفة لهذا التطبيق</string>
+    <string name="settings_episode_notification_blocked_description">لن ترى هذه الإشعارات حتى تسمح بها.</string>
+    <string name="settings_episode_notification_open_settings">فتح إعدادات النظام</string>
+    <string name="episode_notification_open">فتح</string>
+</resources>

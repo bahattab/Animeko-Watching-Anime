@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.CloudDone
 import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -41,6 +42,7 @@ import me.him188.ani.app.data.models.subject.SubjectInfo
 import me.him188.ani.app.data.models.subject.Tag
 import me.him188.ani.app.ui.foundation.text.Text
 import me.him188.ani.app.ui.lang.Lang
+import me.him188.ani.app.ui.lang.auto_download_is_on
 import me.him188.ani.app.ui.lang.subject_auto_download
 import me.him188.ani.app.ui.lang.subject_details_episodes
 import me.him188.ani.app.ui.lang.subject_details_info
@@ -85,6 +87,7 @@ internal fun CompactDetailsTabContent(
     onClickCache: () -> Unit,
     onClickAutoDownload: () -> Unit,
     modifier: Modifier = Modifier,
+    isAutoDownloadOn: Boolean = false,
     listState: LazyListState = rememberLazyListState(),
     contentPadding: PaddingValues = PaddingValues(0.dp),
     horizontalPadding: Dp = 16.dp,
@@ -142,8 +145,15 @@ internal fun CompactDetailsTabContent(
 
         item("auto-download") {
             FilledTonalButton(onClickAutoDownload, horizontalPaddingModifier.fillMaxWidth()) {
-                Icon(Icons.Rounded.CloudDownload, contentDescription = null, Modifier.size(18.dp))
-                Text(stringResource(Lang.subject_auto_download), Modifier.padding(start = 8.dp))
+                Icon(
+                    if (isAutoDownloadOn) Icons.Rounded.CloudDone else Icons.Rounded.CloudDownload,
+                    contentDescription = null,
+                    Modifier.size(18.dp),
+                )
+                Text(
+                    stringResource(if (isAutoDownloadOn) Lang.auto_download_is_on else Lang.subject_auto_download),
+                    Modifier.padding(start = 8.dp),
+                )
             }
         }
 
