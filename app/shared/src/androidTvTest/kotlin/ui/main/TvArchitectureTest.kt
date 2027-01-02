@@ -50,6 +50,7 @@ class TvArchitectureTest {
         // Playback shares semantic mappings and the platform-neutral loading indicator, with TV typography.
         "me.him188.ani.app.ui.search.renderLoadErrorMessage",
         "me.him188.ani.app.ui.subject.episode.video.loading.EpisodeVideoLoadingIndicator",
+        "me.him188.ani.app.ui.subject.episode.video.loading.rememberIsPlaybackStarting",
         "me.him188.ani.app.ui.subject.episode.video.loading.shouldShowVideoLoadingIndicator",
         "me.him188.ani.app.ui.watchtogether.WatchTogetherMemberPresentation",
         "me.him188.ani.app.ui.watchtogether.WatchTogetherMemberPresence",
