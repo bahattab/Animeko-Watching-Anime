@@ -10,7 +10,7 @@
     <string name="media_library_folder_invalid">This is not a valid full path</string>
     <string name="media_library_folder_not_found">This folder does not exist. Is the disk connected?</string>
     <string name="media_library_folder_not_writable">The app cannot write to this folder</string>
-    <string name="media_library_folder_inside_downloads">Choose a folder outside the app's download folder</string>
+    <string name="media_library_folder_inside_downloads">Choose a folder outside the download folder of the app</string>
     <string name="media_library_example">Example</string>
     <string name="media_library_example_title">Frieren</string>
     <string name="media_library_nfo">Save show details and cover</string>
