@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.dp
 import androidx.paging.PagingData
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flowOf
+import me.him188.ani.app.data.models.preference.DubbingLanguage
 import me.him188.ani.app.data.models.episode.EpisodeComment
 import me.him188.ani.app.data.models.episode.EpisodeCommentSource
 import me.him188.ani.app.data.network.WatchTogetherJoinFailure
@@ -85,6 +86,7 @@ import me.him188.ani.app.ui.lang.video_player_off
 import me.him188.ani.app.ui.lang.video_player_performance
 import me.him188.ani.app.ui.lang.video_player_quality
 import me.him188.ani.app.ui.lang.video_player_video_enhancement
+import me.him188.ani.app.ui.lang.subject_episode_dubbing
 import me.him188.ani.app.ui.lang.watch_together_error_invalid_name
 import me.him188.ani.app.ui.lang.watch_together_error_temporary
 import me.him188.ani.app.ui.lang.watch_together_error_wrong_password
@@ -399,6 +401,41 @@ class TvPlayerI18nUiTest {
             }
             key(Key.DirectionRight)
             onNodeWithTag("tv-enhancement-QUALITY").assertIsFocused()
+        }
+    }
+
+    @Test
+    fun dubbingPanelOffersBothLanguages() = withPlayerTestLocale("en-US") {
+        runAniComposeUiTest {
+            val fixture = Fixture("en-US")
+            showPlayer(fixture) { intent ->
+                if (intent is TvEpisodeIntent.SetDubbing) {
+                    val dubbing = fixture.state.options.dubbing
+                    fixture.state = fixture.state.copy(options = fixture.state.options.copy(dubbing = dubbing.copy(
+                        settings = intent.language?.let { dubbing.settings.copy(enabled = true, language = it) }
+                            ?: dubbing.settings.copy(enabled = false),
+                    )))
+                }
+                true
+            }
+            onNodeWithTag("tv-player-chip-Dubbing").assertTextContains(playerTestString(Lang.subject_episode_dubbing))
+                .performSemanticsAction(SemanticsActions.RequestFocus) { it() }
+            key(Key.DirectionCenter)
+            onNodeWithTag("tv-dubbing-OFF").assertIsFocused()
+            key(Key.DirectionDown)
+            onNodeWithTag("tv-dubbing-ARABIC").assertIsFocused()
+            key(Key.DirectionCenter)
+            runOnIdle { assertEquals(DubbingLanguage.ARABIC, fixture.state.options.dubbing.settings.language) }
+            onNodeWithTag("tv-dubbing-ARABIC").assertIsFocused()
+            onNodeWithTag("tv-dubbing-message").assertIsDisplayed()
+            key(Key.DirectionDown)
+            key(Key.DirectionCenter)
+            onNodeWithTag("tv-dubbing-ENGLISH").assertIsFocused()
+            runOnIdle {
+                assertEquals(DubbingLanguage.ENGLISH, fixture.state.options.dubbing.settings.language)
+                fixture.back.onBackPressed()
+            }
+            onNodeWithTag("tv-player-chip-Dubbing").assertIsFocused()
         }
     }
 

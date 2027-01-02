@@ -130,6 +130,7 @@ import me.him188.ani.tv.ui.episode.presentation.rememberTvPlayerPresentationStat
 import me.him188.ani.tv.ui.episode.presentation.title
 import me.him188.ani.tv.ui.episode.recommendation.TvPlayerRecommendationsRow
 import me.him188.ani.tv.ui.episode.settings.TvPlayerCollectionPanel
+import me.him188.ani.tv.ui.episode.settings.TvPlayerDubbingPanel
 import me.him188.ani.tv.ui.episode.settings.TvPlayerVideoSettingsPanel
 import me.him188.ani.tv.ui.episode.source.TvPlayerSourceDialog
 import me.him188.ani.tv.ui.episode.source.rememberTvSourceDialogState
@@ -320,6 +321,13 @@ internal fun TvEpisodeScreen(
                 busy = uiState.options.collectionBusy,
                 collectionPrompt = collectionPrompt,
                 onCollectionPromptChange = { collectionPrompt = it },
+                onIntent = dispatch,
+                listState = panelListState,
+                entryModifier = entry,
+                modifier = panelModifier,
+            )
+            TvPlayerPanel.Dubbing -> TvPlayerDubbingPanel(
+                state = uiState.options.dubbing,
                 onIntent = dispatch,
                 listState = panelListState,
                 entryModifier = entry,

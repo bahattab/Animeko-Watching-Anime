@@ -257,8 +257,6 @@ internal fun TvPlayerControlsOverlay(
             textMeasurer.measure(label, labelStyle, softWrap = false, maxLines = 1).size.width.toDp()
         }
         // Use the translated text and current font scale without subcomposing focusable controls.
-        val chipWidth = chipLabels.values.fold(8.dp) { width, label -> width + TvOptionsRowDefaults.ChipDimensions.widthWithLabel(labelWidth(label)) } +
-            12.dp * (chipLabels.size - 1)
         val leftWidth = 44.dp + 8.dp + labelButtonDimensions.widthWithLabel(labelWidth(episodesLabel)) +
             labelButtonDimensions.widthWithLabel(labelWidth(danmakuLabel)) + 8.dp +
             if (hasNextEpisode) 44.dp + 8.dp else 0.dp
@@ -274,8 +272,18 @@ internal fun TvPlayerControlsOverlay(
             ((maxWidth - compactRowWidth) / 2).coerceAtLeast(16.dp),
         )
         val availableWidth = maxWidth - horizontalPadding * 2
-        // Both rows collapse together. Keep enough room to separate the two bottom action groups.
-        val showButtonLabels = chipWidth <= availableWidth && leftWidth + 16.dp + rightWidth <= availableWidth
+        // Keep enough room to separate the two bottom action groups.
+        val showButtonLabels = leftWidth + 16.dp + rightWidth <= availableWidth
+        // The chips collapse with the bottom row. Otherwise only the longest labels give way until the rest fit.
+        val labeledChips = if (showButtonLabels) {
+            panelsWithLabels(
+                chipLabels.mapValues { (_, label) -> TvOptionsRowDefaults.ChipDimensions.contentSpacing + labelWidth(label) },
+                availableWidth - 8.dp - TvOptionsRowDefaults.Spacing * (chipLabels.size - 1) -
+                    (TvOptionsRowDefaults.ChipDimensions.sidePadding * 2 + TvOptionsRowDefaults.ChipDimensions.iconSize) * chipLabels.size,
+            )
+        } else {
+            emptySet()
+        }
         val optionAnchors = rememberTvOptionAnchors()
         Column(
             Modifier
@@ -353,7 +361,7 @@ internal fun TvPlayerControlsOverlay(
                             modifier = capsuleAnchor(panel)
                                 .tvOptionAnchor(optionAnchors, panel)
                                 .testTag("tv-player-chip-${panel.name}"),
-                            showLabel = showButtonLabels,
+                            showLabel = panel in labeledChips,
                         )
                     }
                 }
@@ -608,4 +616,12 @@ internal fun TvPlayerProgress(
         showPreviewTimeTextOnThumb = false,
         modifier = modifier.clearAndSetSemantics {},
     )
+}
+
+/** Drops the widest labels until the remaining ones fit into [availableWidth]. */
+internal fun panelsWithLabels(labelWidths: Map<TvPlayerPanel, Dp>, availableWidth: Dp): Set<TvPlayerPanel> {
+    var usedWidth = 0.dp
+    return labelWidths.entries.sortedBy { it.value }
+        .takeWhile { (_, width) -> usedWidth += width; usedWidth <= availableWidth }
+        .mapTo(mutableSetOf()) { it.key }
 }

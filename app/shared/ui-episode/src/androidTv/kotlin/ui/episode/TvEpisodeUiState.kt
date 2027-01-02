@@ -9,6 +9,7 @@
 
 package me.him188.ani.tv.ui.episode
 
+import me.him188.ani.app.data.models.preference.DubbingLanguage
 import me.him188.ani.app.domain.episode.EpisodeCollections
 import me.him188.ani.app.domain.episode.SubjectRecommendation
 import me.him188.ani.app.domain.media.player.MediaCacheProgressInfo
@@ -102,6 +103,11 @@ sealed interface TvEpisodeIntent {
     data object ToggleRememberSpeed : TvEpisodeIntent
     data class SelectSubtitle(val id: String?, val requestId: Long = 0) : TvEpisodeIntent
     data class SetEnhancement(val mode: VideoEnhancementMode) : TvEpisodeIntent
+
+    /** @property language 为 `null` 时关闭配音. */
+    data class SetDubbing(val language: DubbingLanguage?) : TvEpisodeIntent
+    data object DownloadDubbingOnMeteredNetwork : TvEpisodeIntent
+    data object RetryDubbingDownload : TvEpisodeIntent
     data class ViewportChanged(val width: Int, val height: Int) : TvEpisodeIntent
     data class ForegroundChanged(val foreground: Boolean) : TvEpisodeIntent
     data class AdjustDanmaku(val property: TvDanmakuProperty, val direction: Int) : TvEpisodeIntent

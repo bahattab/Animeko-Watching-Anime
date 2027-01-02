@@ -231,6 +231,10 @@ fun EpisodeDetails(
     onSetDanmakuTextConversion: (DanmakuServiceId, DanmakuTextConversion?) -> Unit = { _, _ -> },
     onSetDanmakuTextConversionGlobal: (DanmakuTextConversion) -> Unit = {},
     onResetDanmakuTextConversionOverrides: () -> Unit = {},
+    /**
+     * 配音按钮. 当前平台不支持配音或正在投屏时为 `null`.
+     */
+    liveDubbingSection: (@Composable () -> Unit)? = null,
 ) {
     var showSubjectDetails by rememberSaveable {
         mutableStateOf(false)
@@ -398,6 +402,7 @@ fun EpisodeDetails(
                 )
             }
         },
+        liveDubbingSection = liveDubbingSection,
         danmakuStatisticsSummary = {
             DanmakuMatchInfoSummaryBanner(
                 danmakuStatistics,
@@ -833,6 +838,7 @@ fun EpisodeDetailsScaffold(
     contentPadding: PaddingValues = PaddingValues(all = 16.dp),
     episodeInfo: (@Composable () -> Unit)? = null,
     danmakuListSection: (@Composable () -> Unit)? = null,
+    liveDubbingSection: (@Composable () -> Unit)? = null,
 ) {
     val contentPaddingState by rememberUpdatedState(contentPadding)
     val layoutDirection by rememberUpdatedState(LocalLayoutDirection.current)
@@ -918,6 +924,14 @@ fun EpisodeDetailsScaffold(
         item("episode_detail_exposed_episode_item") {
             Row(Modifier) {
                 mediaSelectorItem(horizontalPaddingValues)
+            }
+        }
+
+        if (liveDubbingSection != null) {
+            item("episode_detail_live_dubbing") {
+                Box(Modifier.padding(horizontalPaddingValues).padding(top = 8.dp)) {
+                    liveDubbingSection()
+                }
             }
         }
 

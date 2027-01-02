@@ -33,7 +33,6 @@ import me.him188.ani.app.data.models.preference.DubbingLanguage
 import me.him188.ani.app.data.models.preference.DubbingTranslation
 import me.him188.ani.app.data.models.preference.DubbingVoice
 import me.him188.ani.app.data.models.preference.LiveDubbingSettings
-import me.him188.ani.app.domain.dubbing.DubbingFailure
 import me.him188.ani.app.domain.dubbing.DubbingModelState
 import me.him188.ani.app.domain.dubbing.LiveDubbingService
 import me.him188.ani.app.domain.dubbing.LiveDubbingStatus
@@ -61,18 +60,8 @@ import me.him188.ani.app.ui.lang.settings_live_dubbing_download_failed
 import me.him188.ani.app.ui.lang.settings_live_dubbing_downloading
 import me.him188.ani.app.ui.lang.settings_live_dubbing_enable
 import me.him188.ani.app.ui.lang.settings_live_dubbing_language
-import me.him188.ani.app.ui.lang.settings_live_dubbing_language_arabic
-import me.him188.ani.app.ui.lang.settings_live_dubbing_language_english
 import me.him188.ani.app.ui.lang.settings_live_dubbing_original_volume
 import me.him188.ani.app.ui.lang.settings_live_dubbing_retry
-import me.him188.ani.app.ui.lang.settings_live_dubbing_status_active
-import me.him188.ani.app.ui.lang.settings_live_dubbing_status_api_failed
-import me.him188.ani.app.ui.lang.settings_live_dubbing_status_engine_failed
-import me.him188.ani.app.ui.lang.settings_live_dubbing_status_media_failed
-import me.him188.ani.app.ui.lang.settings_live_dubbing_status_output_failed
-import me.him188.ani.app.ui.lang.settings_live_dubbing_status_preparing
-import me.him188.ani.app.ui.lang.settings_live_dubbing_status_too_slow
-import me.him188.ani.app.ui.lang.settings_live_dubbing_status_translation_failed
 import me.him188.ani.app.ui.lang.settings_live_dubbing_translation
 import me.him188.ani.app.ui.lang.settings_live_dubbing_translation_api
 import me.him188.ani.app.ui.lang.settings_live_dubbing_translation_api_description
@@ -92,6 +81,8 @@ import me.him188.ani.app.ui.lang.settings_live_dubbing_voice_female
 import me.him188.ani.app.ui.lang.settings_live_dubbing_voice_male
 import me.him188.ani.app.ui.lang.settings_live_dubbing_waiting_wifi
 import me.him188.ani.app.ui.lang.settings_live_dubbing_waiting_wifi_description
+import me.him188.ani.app.ui.media.renderDubbingLanguage
+import me.him188.ani.app.ui.media.renderLiveDubbingStatus
 import me.him188.ani.app.ui.settings.framework.components.DropdownItem
 import me.him188.ani.app.ui.settings.framework.components.RowButtonItem
 import me.him188.ani.app.ui.settings.framework.components.SettingsScope
@@ -185,7 +176,7 @@ internal fun SettingsScope.LiveDubbingGroup(
                 modifier = Modifier.testTag(LiveDubbingGroupTestTags.SWITCH),
                 title = { Text(stringResource(Lang.settings_live_dubbing_enable)) },
                 description = {
-                    Text(renderStatus(status) ?: stringResource(Lang.settings_live_dubbing_description))
+                    Text(renderLiveDubbingStatus(status) ?: stringResource(Lang.settings_live_dubbing_description))
                 },
             )
 
@@ -458,10 +449,7 @@ private fun SettingsScope.OptionItems(
             values = { DubbingLanguage.entries },
             itemText = {
                 Text(
-                    when (it) {
-                        DubbingLanguage.ARABIC -> stringResource(Lang.settings_live_dubbing_language_arabic)
-                        DubbingLanguage.ENGLISH -> stringResource(Lang.settings_live_dubbing_language_english)
-                    },
+                    renderDubbingLanguage(it),
                 )
             },
             onSelect = { onUpdate(settings.copy(language = it)) },
@@ -490,22 +478,5 @@ private fun SettingsScope.OptionItems(
             title = { Text(stringResource(Lang.settings_live_dubbing_original_volume)) },
             valueLabel = { Text("${(volume * 100).roundToInt()}%") },
         )
-    }
-}
-
-@Composable
-private fun renderStatus(status: LiveDubbingStatus): String? = when (status) {
-    LiveDubbingStatus.Idle -> null
-    LiveDubbingStatus.Preparing -> stringResource(Lang.settings_live_dubbing_status_preparing)
-    is LiveDubbingStatus.Active ->
-        if (status.isTooSlow) stringResource(Lang.settings_live_dubbing_status_too_slow)
-        else stringResource(Lang.settings_live_dubbing_status_active)
-
-    is LiveDubbingStatus.Failed -> when (status.failure) {
-        DubbingFailure.MEDIA -> stringResource(Lang.settings_live_dubbing_status_media_failed)
-        DubbingFailure.TRANSLATION -> stringResource(Lang.settings_live_dubbing_status_translation_failed)
-        DubbingFailure.API -> stringResource(Lang.settings_live_dubbing_status_api_failed)
-        DubbingFailure.ENGINE -> stringResource(Lang.settings_live_dubbing_status_engine_failed)
-        DubbingFailure.OUTPUT -> stringResource(Lang.settings_live_dubbing_status_output_failed)
     }
 }

@@ -81,6 +81,8 @@ class TvArchitectureTest {
         "me.him188.ani.app.ui.subject.SubjectProgressState",
         "me.him188.ani.app.ui.subject.rememberSubjectStatusStrings",
         "me.him188.ani.app.ui.media.renderSubtitleLanguage",
+        "me.him188.ani.app.ui.media.renderDubbingLanguage",
+        "me.him188.ani.app.ui.media.renderLiveDubbingMessage",
         "me.him188.ani.app.ui.media.rememberMediaDetailsStrings",
         // Shared palette, selector demonstration and about metadata are independent of page layouts.
         "me.him188.ani.app.ui.foundation.theme.AniThemeDefaults",

@@ -460,6 +460,16 @@ class TvEpisodeViewModel(
                 events.trySend(TvEpisodeEvent.SubtitleSelected(intent.requestId))
             }
 
+            is TvEpisodeIntent.SetDubbing -> {
+                val settings = playerOptions.value.videoConfig.liveDubbing
+                setLiveDubbing(
+                    intent.language?.let { settings.copy(enabled = true, language = it) } ?: settings.copy(enabled = false),
+                )
+            }
+
+            TvEpisodeIntent.DownloadDubbingOnMeteredNetwork -> liveDubbingService?.autoDownloader?.useMeteredNetwork()
+            TvEpisodeIntent.RetryDubbingDownload -> liveDubbingService?.autoDownloader?.retry()
+
             is TvEpisodeIntent.SetEnhancement -> {
                 videoEnhancement?.setMode(intent.mode)
             }
@@ -744,6 +754,18 @@ class TvEpisodeViewModel(
                     it.copy(videoConfig = video, danmakuEnabled = enabled, danmakuConfig = danmaku, danmakuQuality = quality)
                 }
             }.collect()
+        }
+        liveDubbingService?.let { service ->
+            backgroundScope.launch {
+                combine(
+                    settingsRepository.videoScaffoldConfig.flow.map { it.liveDubbing }.distinctUntilChanged(),
+                    service.models.state,
+                    service.autoDownloader.isWaitingForWifi,
+                    service.status,
+                ) { settings, modelState, isWaitingForWifi, status ->
+                    TvDubbingState(settings, modelState, isWaitingForWifi, status, service.models.totalSize)
+                }.collect { dubbing -> playerOptions.update { it.copy(dubbing = dubbing) } }
+            }
         }
         backgroundScope.launch {
             videoEnhancement?.let { controller ->

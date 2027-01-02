@@ -139,7 +139,7 @@ jobs:
           - Adult content is always hidden.
           - No advertisements: the ad cards among the related shows and the announcements of the upstream server are never shown.
           - "Auto download" on a show's page subscribes to it on your own Auto-Bangumi 4 server.
-          - Android phones, Windows x64 and Linux: live dubbing into Arabic or English with an AI-generated voice (trial). One tap on the dubbing button in the player, or in Settings → Player, downloads the voice models over Wi-Fi (about 630 MB) and turns it on. Choose the translation method in the dubbing settings: a model on the device (1.8 GB more), your own AI service through an API key, or free online translation. Arabic is fully vocalised Modern Standard Arabic.
+          - Android phones and TVs, Windows x64 and Linux: live dubbing into Arabic or English with an AI-generated voice (trial). Tap Arabic or English under "Dubbing" below the video (on a TV, the Dubbing button in the player). The first time, this downloads the voice models over Wi-Fi (about 630 MB), then dubbing turns on. Choose the translation method in the dubbing settings: a model on the device (1.8 GB more), your own AI service through an API key, or free online translation. Arabic is fully vocalised Modern Standard Arabic.
           - A loading indicator shows that the app is working while it starts and while an episode loads, instead of an empty black screen.
           - The app does not update itself. New versions are published on the releases page.
 
@@ -162,7 +162,7 @@ jobs:
           - محتوى البالغين مخفي دائمًا.
           - لا إعلانات: لا تظهر البطاقات الإعلانية بين الأعمال المقترحة ولا إعلانات خادم المشروع الأصلي.
           - زر «تنزيل تلقائي» في صفحة العمل يضيفه إلى خادم Auto-Bangumi 4 الخاص بك.
-          - هواتف Android وWindows x64 وLinux: دبلجة فورية إلى العربية أو الإنجليزية بصوت مولَّد بالذكاء الاصطناعي (نسخة تجريبية). ضغطة واحدة على زر الدبلجة في المشغّل، أو في الإعدادات ← المشغّل، تنزّل نماذج الصوت عبر Wi-Fi (نحو 630 م.ب) ثم تفعّلها. اختر طريقة الترجمة من إعدادات الدبلجة: نموذج داخل الجهاز (1.8 غ.ب إضافية)، أو خدمة ذكاء اصطناعي خاصة بك بمفتاح API، أو ترجمة مجانية عبر الإنترنت. والعربية فصحى مشكولة ومنوّنة.
+          - هواتف Android وتلفازاته وWindows x64 وLinux: دبلجة فورية إلى العربية أو الإنجليزية بصوت مولَّد بالذكاء الاصطناعي (نسخة تجريبية). اضغط «العربية» أو «الإنجليزية» بجوار «الدبلجة» أسفل الفيديو (وعلى التلفاز زر «الدبلجة» في المشغّل). في المرة الأولى تُنزَّل نماذج الصوت عبر Wi-Fi (نحو 630 م.ب) ثم تعمل الدبلجة. اختر طريقة الترجمة من إعدادات الدبلجة: نموذج داخل الجهاز (1.8 غ.ب إضافية)، أو خدمة ذكاء اصطناعي خاصة بك بمفتاح API، أو ترجمة مجانية عبر الإنترنت. والعربية فصحى مشكولة ومنوّنة.
           - يظهر مؤشر تحميل عند بدء البرنامج وعند تحميل الحلقة بدل الشاشة السوداء الفارغة.
           - لا يحدّث البرنامج نفسه. تُنشر الإصدارات الجديدة في صفحة الإصدارات.
 
