@@ -625,6 +625,10 @@ open class EpisodeViewModel(
         backgroundScope,
     ).videoStatisticsFlow
 
+    /** 是否还在查询当前剧集的数据源. */
+    @OptIn(UnsafeEpisodeSessionApi::class)
+    val mediaSourceLoadingFlow: Flow<Boolean> = fetchPlayState.episodeSessionFlow.flatMapLatest { it.mediaSourceLoadingFlow }
+
     val videoScaffoldConfig: VideoScaffoldConfig by settingsRepository.videoScaffoldConfig
         .flow.produceState(VideoScaffoldConfig.Default)
 

@@ -2025,6 +2025,8 @@
     <string name="media_selector_summary_querying">Querying sources</string>
     <string name="media_selector_summary_select">Select a source</string>
     <string name="media_selector_summary_switch">Switch source</string>
+    <string name="subject_episode_dubbing">Dubbing</string>
+    <string name="subject_episode_dubbing_hint">Tap a language to hear this episode in it. The first time downloads the voice models (%1$s) over Wi-Fi.</string>
     <string name="subject_episode_dubbing_downloading">Downloading the voice models (%1$s / %2$s). Dubbing starts by itself when it finishes.</string>
 </resources>
 

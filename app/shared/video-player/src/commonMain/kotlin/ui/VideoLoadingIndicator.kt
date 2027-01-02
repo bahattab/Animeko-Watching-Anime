@@ -18,9 +18,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import me.him188.ani.app.ui.foundation.text.ProvideTextStyleContentColor
+
+const val TAG_VIDEO_LOADING_PROGRESS = "VideoLoadingProgress"
 
 @Composable
 fun VideoLoadingIndicator(
@@ -31,7 +34,7 @@ fun VideoLoadingIndicator(
 ) {
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         if (showProgress) {
-            CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 3.dp)
+            CircularProgressIndicator(Modifier.size(40.dp).testTag(TAG_VIDEO_LOADING_PROGRESS), strokeWidth = 4.dp)
         }
 
         Row(Modifier.padding(top = 8.dp)) {

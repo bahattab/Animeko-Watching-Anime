@@ -89,6 +89,7 @@ import me.him188.ani.app.ui.lang.video_player_skip_countdown
 import me.him188.ani.app.ui.lang.video_player_speed
 import me.him188.ani.app.ui.lang.video_player_subtitle
 import me.him188.ani.app.ui.subject.episode.video.loading.EpisodeVideoLoadingIndicator
+import me.him188.ani.app.ui.subject.episode.video.loading.rememberIsPlaybackStarting
 import me.him188.ani.app.ui.subject.episode.video.loading.shouldShowVideoLoadingIndicator
 import me.him188.ani.app.videoplayer.ui.PlayerStatsOverlay
 import me.him188.ani.app.videoplayer.ui.renderAspectRatioMode
@@ -129,6 +130,7 @@ import me.him188.ani.tv.ui.episode.presentation.rememberTvPlayerPresentationStat
 import me.him188.ani.tv.ui.episode.presentation.title
 import me.him188.ani.tv.ui.episode.recommendation.TvPlayerRecommendationsRow
 import me.him188.ani.tv.ui.episode.settings.TvPlayerCollectionPanel
+import me.him188.ani.tv.ui.episode.settings.TvPlayerDubbingPanel
 import me.him188.ani.tv.ui.episode.settings.TvPlayerVideoSettingsPanel
 import me.him188.ani.tv.ui.episode.source.TvPlayerSourceDialog
 import me.him188.ani.tv.ui.episode.source.rememberTvSourceDialogState
@@ -324,6 +326,13 @@ internal fun TvEpisodeScreen(
                 entryModifier = entry,
                 modifier = panelModifier,
             )
+            TvPlayerPanel.Dubbing -> TvPlayerDubbingPanel(
+                state = uiState.options.dubbing,
+                onIntent = dispatch,
+                listState = panelListState,
+                entryModifier = entry,
+                modifier = panelModifier,
+            )
             TvPlayerPanel.DanmakuSettings -> TvPlayerDanmakuSettingsPanel(
                 config = uiState.options.danmakuConfig,
                 qualityFilter = uiState.options.danmakuQuality,
@@ -394,12 +403,14 @@ internal fun TvEpisodeScreen(
             val sourceError = uiState.sources.error
             val noResults =
                 !uiState.sources.loading && uiState.sources.groups.none { group -> group.items.any { it.excludedReason == null } } && selectedMedia == null
-            if (shouldShowVideoLoadingIndicator(loading, playerState.isBuffering, playerError)) {
+            val isStarting = rememberIsPlaybackStarting(loading, playerState) { positionMillis }
+            if (shouldShowVideoLoadingIndicator(loading, playerState.isBuffering || isStarting, playerError)) {
                 EpisodeVideoLoadingIndicator(
                     state = loading,
                     speedProvider = { FileSize.Unspecified },
                     optimizeForFullscreen = true,
                     playerError = playerError,
+                    isSelectingMedia = !noResults,
                     modifier = Modifier
                         .align(Alignment.Center)
                         .background(Color.Black.copy(alpha = 0.55f), RoundedCornerShape(8.dp))

@@ -16,14 +16,17 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import me.him188.ani.app.domain.cast.isCastDeviceUnreachable
 import me.him188.ani.app.domain.media.cache.engine.MediaCacheEngineKey
 import me.him188.ani.app.domain.player.VideoLoadingState
@@ -57,6 +60,7 @@ import me.him188.ani.datasources.api.topic.FileSize.Companion.bytes
 import org.jetbrains.compose.resources.stringResource
 import org.openani.mediamp.MediaStatus
 import org.openani.mediamp.MediampPlayer
+import org.openani.mediamp.PlayerState
 import org.openani.mediamp.errorOrNull
 import kotlin.time.Duration.Companion.seconds
 
@@ -66,6 +70,8 @@ fun EpisodeVideoLoadingIndicator(
     videoLoadingState: VideoLoadingState,
     optimizeForFullscreen: Boolean,
     modifier: Modifier = Modifier,
+    /** 是否还在查询数据源. 查询完毕而没有选择资源时, 需要用户自己选择. */
+    isSelectingMedia: Boolean = true,
 ) {
     val state by playerState.state.collectAsStateWithLifecycle()
 
@@ -73,16 +79,53 @@ fun EpisodeVideoLoadingIndicator(
         playerState.downloadSpeedFlow()
     }.collectAsStateWithLifecycle(FileSize.Unspecified)
 
-    if (shouldShowVideoLoadingIndicator(videoLoadingState, state.isBuffering, state.mediaStatus is MediaStatus.Error)) {
+    val position = playerState.currentPositionMillis.collectAsStateWithLifecycle()
+    val isStarting = rememberIsPlaybackStarting(videoLoadingState, state) { position.value }
+
+    if (
+        shouldShowVideoLoadingIndicator(
+            videoLoadingState,
+            buffering = state.isBuffering || isStarting,
+            playerError = state.mediaStatus is MediaStatus.Error,
+        )
+    ) {
         EpisodeVideoLoadingIndicator(
             videoLoadingState,
             speedProvider = { speed },
             optimizeForFullscreen = optimizeForFullscreen,
             playerError = state.mediaStatus is MediaStatus.Error,
             castDeviceUnreachable = state.errorOrNull?.isCastDeviceUnreachable == true,
+            isSelectingMedia = isSelectingMedia,
             modifier = modifier,
         )
     }
+}
+
+/**
+ * 视频已经打开, 但还没有开始播放, 画面仍是黑色.
+ *
+ * 播放器从打开视频到显示第一帧期间不一定报告缓冲, 因此以播放进度开始变化为准. 用户暂停时不算.
+ */
+@Composable
+fun rememberIsPlaybackStarting(
+    videoLoadingState: VideoLoadingState,
+    playerState: PlayerState,
+    positionMillis: () -> Long,
+): Boolean {
+    val isOpened = videoLoadingState is VideoLoadingState.Succeed
+    val currentPositionMillis by rememberUpdatedState(positionMillis)
+    var awaitingProgress by remember { mutableStateOf(!isOpened) }
+    LaunchedEffect(isOpened) {
+        if (isOpened) {
+            val initial = currentPositionMillis()
+            snapshotFlow { currentPositionMillis() }.first { it != initial }
+            awaitingProgress = false
+        } else {
+            awaitingProgress = true
+        }
+    }
+    return isOpened && awaitingProgress && playerState.playWhenReady &&
+            (playerState.mediaStatus is MediaStatus.Opening || playerState.mediaStatus is MediaStatus.Ready)
 }
 
 fun shouldShowVideoLoadingIndicator(state: VideoLoadingState, buffering: Boolean, playerError: Boolean): Boolean =
@@ -98,6 +141,8 @@ fun EpisodeVideoLoadingIndicator(
     textStyle: TextStyle = MaterialTheme.typography.labelLarge,
     /** [playerError] 是投屏设备在播放中掉线造成的. */
     castDeviceUnreachable: Boolean = false,
+    /** 是否还在查询数据源. 查询完毕而没有选择资源时, 需要用户自己选择. */
+    isSelectingMedia: Boolean = true,
 ) {
     val playerErrorText = stringResource(Lang.subject_episode_video_loading_player_error)
     val autoSelectingText = stringResource(Lang.subject_episode_video_loading_auto_selecting)
@@ -122,7 +167,8 @@ fun EpisodeVideoLoadingIndicator(
         networkError = stringResource(Lang.subject_episode_video_loading_cause_network_error),
     )
     VideoLoadingIndicator(
-        showProgress = state is VideoLoadingState.Progressing,
+        showProgress = !playerError &&
+                (state is VideoLoadingState.Progressing || (state == VideoLoadingState.Initial && isSelectingMedia)),
         text = {
             if (playerError) {
                 TextWithBorder(

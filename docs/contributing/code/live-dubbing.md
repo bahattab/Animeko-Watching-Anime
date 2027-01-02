@@ -1,7 +1,7 @@
 # 即时配音
 
-播放时把日语对白换成阿拉伯语或英语的合成语音。支持 Android 手机、Windows x64、Linux 和 macOS；Koin 中没有 `LiveDubbingService` 的平台不显示，也不运行。
-Windows ARM64 没有 ONNX Runtime 的 Java 构件，不支持。Android 电视没有设置入口。
+播放时把日语对白换成阿拉伯语或英语的合成语音。支持 Android 手机和电视、Windows x64、Linux 和 macOS；Koin 中没有 `LiveDubbingService` 的平台不显示，也不运行。
+Windows ARM64 没有 ONNX Runtime 的 Java 构件，不支持。
 
 ## 流程
 
@@ -63,7 +63,13 @@ Windows ARM64 没有 ONNX Runtime 的 Java 构件，不支持。Android 电视�
 `DubbingModels` 列出全部文件、固定版本的地址、大小和 SHA-256。用户在设置中下载，约 630 MB，不随应用安装包提供。
 `DubbingModelManager` 支持断点续传，校验通过的文件才会改为正式名字。
 
-用户只需要打开配音：设置中的 “下载并开启” 和播放器上的 `LiveDubbingButton` 都只是把 `LiveDubbingSettings.enabled` 设为 `true`。
+用户只需要打开配音，以下入口都只修改 `LiveDubbingSettings`：
+
+- 播放页视频下方的 `LiveDubbingSection`：阿拉伯语和英语各一个按钮，同时显示下载进度和配音状态。投屏时不显示。
+- 播放器上的 `LiveDubbingButton`：用当前语言开关，全屏时也可用。
+- 电视播放器的 `TvPlayerPanel.Dubbing`。电视上没有声音、音量和翻译方式的设置。
+- 设置中的 “下载并开启”。
+
 `DubbingModelAutoDownloader` 据此下载缺少的模型，在按流量计费的网络上等待，失败后自动重试几次；模型就绪后 `LiveDubbingExtension` 开始配音。
 
 | 用途 | 模型 | 许可证 |

@@ -36,6 +36,7 @@ data class TvPlayerOptionsState(
     val enhancementMode: VideoEnhancementMode? = null,
     /** The modes the player's video enhancement offers, empty while the player has none. */
     val enhancementModes: List<VideoEnhancementMode> = emptyList(),
+    val dubbing: TvDubbingState = TvDubbingState(),
     val stats: PlayerStatsSnapshot? = null,
     val preview: ImageBitmap? = null,
     val previewAvailable: Boolean = false,

@@ -2025,6 +2025,8 @@
     <string name="media_selector_summary_querying">جارٍ الاستعلام من المصادر</string>
     <string name="media_selector_summary_select">اختر مصدرًا</string>
     <string name="media_selector_summary_switch">تبديل المصدر</string>
+    <string name="subject_episode_dubbing">الدبلجة</string>
+    <string name="subject_episode_dubbing_hint">اختر لغة لتسمع الحلقة بها. في المرة الأولى تُنزَّل نماذج الصوت (%1$s) عبر Wi-Fi.</string>
     <string name="subject_episode_dubbing_downloading">جارٍ تنزيل نماذج الصوت (%1$s / %2$s). تبدأ الدبلجة تلقائيًا عند اكتماله.</string>
 </resources>
 

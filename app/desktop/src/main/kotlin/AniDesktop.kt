@@ -25,6 +25,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.InternalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -297,6 +298,9 @@ object AniDesktop {
 
         SingleInstanceChecker.instance.ensureSingleInstance()
         startupTimeMonitor.mark(StepName.SingletonChecker)
+        if (System.getenv("ANIMEKO_DESKTOP_TEST_TASK") == null) {
+            LaunchScreen.show()
+        }
 
         coroutineScope.launch(Dispatchers.IO) {
             // since 3.4.0, anitorrent 增加后不兼容 QB 数据
@@ -545,6 +549,12 @@ object AniDesktop {
                 val lifecycleOwner = LocalLifecycleOwner.current
                 val backPressedDispatcherOwner = remember(backPressedDispatcher, lifecycleOwner) {
                     SkikoOnBackPressedDispatcherOwner(backPressedDispatcher, lifecycleOwner)
+                }
+
+                LaunchedEffect(Unit) {
+                    // 主窗口出现时还是黑色, 第二帧开始时第一帧已经画好
+                    repeat(2) { withFrameNanos { } }
+                    LaunchScreen.close()
                 }
 
                 DisposableEffect(Unit) {

@@ -62,6 +62,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import me.him188.ani.app.data.models.preference.DarkMode
 import me.him188.ani.app.data.models.preference.VideoScaffoldConfig
@@ -212,6 +213,7 @@ internal const val TAG_EPISODE_SELECTOR_SHEET = "EpisodeSelectorSheet"
 /**
  * 剧集详情页面顶部的视频控件.
  * @param title 仅在全屏时显示的标题
+ * @param isSelectingMediaFlow 是否还在查询数据源, 见 [EpisodeVideoLoadingIndicator]
  * @param fullscreenState 全屏状态与全屏请求. 控制栏按钮、双击、F 键、上下滑手势全部走它
  * @param onClickScreenshot 点击截图按钮. 为 null 时不显示截图按钮, 即当前平台或播放器不支持截图
  * @param castState 投屏状态. 为 null 时不显示投屏入口, 即当前平台不支持投屏.
@@ -234,6 +236,7 @@ internal fun EpisodeVideoImpl(
     danmakuEnabled: Boolean,
     onToggleDanmaku: () -> Unit,
     videoLoadingStateFlow: Flow<VideoLoadingState>,
+    isSelectingMediaFlow: Flow<Boolean> = flowOf(true),
     fullscreenState: PlayerFullscreenState,
     alwaysOnTop: Boolean = false,
     onToggleAlwaysOnTop: (() -> Unit)? = null,
@@ -471,10 +474,12 @@ internal fun EpisodeVideoImpl(
                         )
                     }
                     val videoLoadingState by videoLoadingStateFlow.collectAsStateWithLifecycle(VideoLoadingState.Initial)
+                    val isSelectingMedia by isSelectingMediaFlow.collectAsStateWithLifecycle(true)
                     EpisodeVideoLoadingIndicator(
                         playerState,
                         videoLoadingState,
                         optimizeForFullscreen = expanded, // TODO: 这对 PC 其实可能不太好
+                        isSelectingMedia = isSelectingMedia,
                     )
                     val debugViewModel = rememberDebugSettingsViewModel()
                     @OptIn(TestOnly::class)

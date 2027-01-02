@@ -151,7 +151,9 @@ import me.him188.ani.app.ui.foundation.theme.AniTheme
 import me.him188.ani.app.ui.foundation.theme.LocalThemeSettings
 import me.him188.ani.app.ui.foundation.theme.isSystemInDarkThemeDetected
 import me.him188.ani.app.ui.foundation.theme.weaken
+import me.him188.ani.app.ui.foundation.widgets.BackNavigationIconButton
 import me.him188.ani.app.ui.foundation.widgets.LocalToaster
+import me.him188.ani.app.ui.foundation.widgets.PageLoadingIndicator
 import me.him188.ani.app.ui.foundation.widgets.showLoadError
 import me.him188.ani.app.ui.lang.Lang
 import me.him188.ani.app.ui.lang.danmaku_send_hidden_by_quality
@@ -175,6 +177,7 @@ import me.him188.ani.app.ui.subject.episode.comments.EpisodeCommentColumn
 import me.him188.ani.app.ui.subject.episode.comments.EpisodeEditCommentSheet
 import me.him188.ani.app.ui.subject.episode.details.EpisodeDetails
 import me.him188.ani.app.ui.subject.episode.notif.VideoNotifEffect
+import me.him188.ani.app.ui.subject.episode.details.components.LiveDubbingSection
 import me.him188.ani.app.ui.subject.episode.video.LiveDubbingButton
 import me.him188.ani.app.ui.subject.episode.video.components.EpisodeVideoSideSheetPage
 import me.him188.ani.app.ui.subject.episode.video.components.EpisodeVideoSideSheets
@@ -369,7 +372,11 @@ private fun EpisodeScreenContent(
 
         when (val page = pageState.value) {
             null -> {
-                // TODO: EpisodePage loading
+                val navigator = LocalNavigator.current
+                Box(Modifier.fillMaxSize().windowInsetsPadding(windowInsets)) {
+                    PageLoadingIndicator()
+                    BackNavigationIconButton({ navigator.popBackStack() })
+                }
             }
 
             else -> {
@@ -722,6 +729,7 @@ private fun EpisodeScreenSidebar(
                             },
                             danmakuListState = vm.danmakuListState.collectAsStateWithLifecycle().value,
                             onSetDanmakuQuality = vm::setDanmakuQualityFilter,
+                            liveDubbingSection = liveDubbingSectionOrNull(vm),
                             onBeforeOpenMediaSelector = {
                                 if (vm.mediaSelectorMode == null && !page.isLoading) {
                                     vm.mediaSelectorMode = page.initialMediaSelectorMode
@@ -750,6 +758,15 @@ private fun EpisodeScreenSidebar(
             }
         }
     }
+}
+
+/** 当前平台不支持配音, 或声音正在电视上播放时为 `null`. */
+@Composable
+private fun liveDubbingSectionOrNull(vm: EpisodeViewModel): (@Composable () -> Unit)? {
+    val service = vm.liveDubbingService ?: return null
+    val castingDevice = vm.castState?.device?.collectAsStateWithLifecycle()?.value
+    if (castingDevice != null) return null
+    return { LiveDubbingSection(service, vm.videoScaffoldConfig.liveDubbing, vm::setLiveDubbing) }
 }
 
 @Composable
@@ -885,6 +902,7 @@ private fun EpisodeScreenPhoneDetails(
                     modifier = Modifier.fillMaxSize(),
                     danmakuListState = vm.danmakuListState.collectAsStateWithLifecycle().value,
                     onSetDanmakuQuality = vm::setDanmakuQualityFilter,
+                    liveDubbingSection = liveDubbingSectionOrNull(vm),
                     onBeforeOpenMediaSelector = {
                         if (vm.mediaSelectorMode == null && !page.isLoading) {
                             vm.mediaSelectorMode = page.initialMediaSelectorMode
@@ -1199,6 +1217,7 @@ private fun EpisodeVideo(
         danmakuEnabled = page.danmakuEnabled,
         onToggleDanmaku = { vm.setDanmakuEnabled(!page.danmakuEnabled) },
         videoLoadingStateFlow = vm.videoStatisticsFlow.map { it.videoLoadingState },
+        isSelectingMediaFlow = vm.mediaSourceLoadingFlow,
         fullscreenState = fullscreenState,
         alwaysOnTop = window.isAlwaysOnTop,
         onToggleAlwaysOnTop = {

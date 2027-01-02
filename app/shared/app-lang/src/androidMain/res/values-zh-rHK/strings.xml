@@ -2028,6 +2028,8 @@
     <string name="media_selector_summary_querying">正在查詢數據源</string>
     <string name="media_selector_summary_select">請選擇數據源</string>
     <string name="media_selector_summary_switch">切換數據源</string>
+    <string name="subject_episode_dubbing">配音</string>
+    <string name="subject_episode_dubbing_hint">點擊一種語言即可聽到配音。首次使用時透過 Wi-Fi 下載語音模型（%1$s）。</string>
     <string name="subject_episode_dubbing_downloading">正在下載語音模型（%1$s / %2$s），完成後自動開始配音。</string>
 </resources>
 
